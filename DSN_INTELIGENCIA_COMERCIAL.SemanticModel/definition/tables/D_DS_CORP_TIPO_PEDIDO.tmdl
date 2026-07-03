@@ -1,0 +1,37 @@
+table D_DS_CORP_TIPO_PEDIDO
+	lineageTag: 11ce7862-c7e6-4775-bbc5-7c4b9820085c
+
+	column TP_PEDIDO
+		dataType: string
+		lineageTag: 5455f7f4-a9e8-4333-bc0c-a779200162d0
+		summarizeBy: none
+		sourceColumn: TP_PEDIDO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_ATUALIZACAO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1716009e-4ae8-449a-9bae-bd0f83d19f71
+		summarizeBy: none
+		sourceColumn: DATA_ATUALIZACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition D_DS_CORP_TIPO_PEDIDO = m
+		mode: import
+		queryGroup: Dimensoes
+		source =
+				let
+				    Fonte = PowerPlatform.Dataflows(null),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"6bf4cc89-6fb2-433c-b81a-62e2d81dd871" = Workspaces{[workspaceId="6bf4cc89-6fb2-433c-b81a-62e2d81dd871"]}[Data],
+				    #"069fbb89-ed67-4448-9beb-68796c1a16fb" = #"6bf4cc89-6fb2-433c-b81a-62e2d81dd871"{[dataflowId="069fbb89-ed67-4448-9beb-68796c1a16fb"]}[Data],
+				    D_DS_CORP_TIPO_PEDIDO_ = #"069fbb89-ed67-4448-9beb-68796c1a16fb"{[entity="D_DS_CORP_TIPO_PEDIDO",version=""]}[Data]
+				in
+				    D_DS_CORP_TIPO_PEDIDO_
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

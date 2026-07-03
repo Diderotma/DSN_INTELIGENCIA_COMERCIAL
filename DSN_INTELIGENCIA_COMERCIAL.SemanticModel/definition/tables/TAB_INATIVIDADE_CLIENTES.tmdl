@@ -1,0 +1,190 @@
+table TAB_INATIVIDADE_CLIENTES
+	lineageTag: 0bbe1cd0-7395-485c-9e36-2ec1bd11ede2
+
+	column CLI_EXT
+		dataType: string
+		lineageTag: 1b8817ba-ba47-4eec-8158-28a344d8fc8f
+		summarizeBy: none
+		sourceColumn: CLI_EXT
+
+		annotation SummarizationSetBy = Automatic
+
+	column REP_EXT
+		dataType: string
+		lineageTag: 2f245060-5938-4997-84aa-60df9235e099
+		summarizeBy: none
+		sourceColumn: REP_EXT
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e6415f1d-612c-438c-bc10-47bc0e469ee2
+		summarizeBy: none
+		sourceColumn: DATA
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLUSTER_INATIVIDADE
+		dataType: string
+		lineageTag: 0a363b8e-c1b3-4183-aceb-3d570a3dcadf
+		summarizeBy: none
+		sourceColumn: CLUSTER_INATIVIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MEDIA_FATURAMENTO_3_MESES
+		dataType: double
+		lineageTag: 6b1fffca-2a18-4d5b-a54f-f64d197a924d
+		summarizeBy: sum
+		sourceColumn: MEDIA_FATURAMENTO_3_MESES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition TAB_INATIVIDADE_CLIENTES = m
+		mode: import
+		queryGroup: Dimensoes
+		source = ```
+				let
+				Source = Value.NativeQuery(
+				    Snowflake.Databases(ServidorTorre,WarehouseTorre,[CommandTimeout=360]){[Name=RoleTorre]}[Data], 
+				    "
+				-- Etapa 1: Captura da última data de venda por cliente + regional
+				WITH ultima_venda AS (
+				    SELECT
+				        cod_cliente,
+				        cod_regional,
+				        CONCAT(cod_cliente, cod_regional) AS chave,
+				        MAX(data_emissao_nota) AS data_ultima_venda
+				    FROM prd_coe_db.mercador.fat_comercial_nf nf
+				    LEFT JOIN prd_coe_db.mercador.dim_rep_comercial rep
+				        ON nf.id_rep_comercial = rep.id_rep_comercial
+				    WHERE 
+				        data_emissao_nota BETWEEN CURRENT_DATE - INTERVAL '3 years' AND CURRENT_DATE
+				        AND val_fat_liq_rs > 0
+				    GROUP BY cod_cliente,cod_regional, chave
+				),
+				
+				-- Etapa 2: Faturamento dos 3 meses anteriores à última venda
+				vendas_filtradas AS (
+				    SELECT
+				        v.cod_cliente,
+				        CONCAT(v.cod_cliente, rep.cod_regional) AS chave,
+				        DATE_TRUNC('month', v.data_emissao_nota) AS mes_venda,
+				        v.val_fat_liq_rs AS valor_faturado,
+				        u.data_ultima_venda
+				    FROM prd_coe_db.mercador.fat_comercial_nf v
+				    LEFT JOIN prd_coe_db.mercador.dim_rep_comercial rep 
+				        ON v.id_rep_comercial = rep.id_rep_comercial
+				    INNER JOIN ultima_venda u 
+				        ON CONCAT(v.cod_cliente, rep.cod_regional) = u.chave
+				    WHERE 
+				        v.data_emissao_nota >= DATE_TRUNC('month', DATEADD(month, -3, u.data_ultima_venda))
+				        AND v.data_emissao_nota <= u.data_ultima_venda
+				        AND v.val_fat_liq_rs > 0
+				),
+				
+				-- Etapa 3: Soma do faturamento por mês
+				faturamento_mensal AS (
+				    SELECT
+				        chave,
+				        mes_venda,
+				        SUM(valor_faturado) AS total_mes
+				    FROM vendas_filtradas
+				    GROUP BY chave, mes_venda
+				),
+				
+				-- Etapa 4: Cálculo da média mensal de faturamento nos 3 meses anteriores
+				media_faturamento_mensal AS (
+				    SELECT
+				        chave,
+				        ROUND(AVG(total_mes), 2) AS media_faturamento_3_meses
+				    FROM faturamento_mensal
+				    GROUP BY chave
+				),
+				
+				-- Etapa 5: Extensão Comercial — base de relacionamento cliente-representante
+				extensao AS (
+				    SELECT DISTINCT 
+				        id_cliente AS cod_cliente,
+				        id_repres AS id_rep_comercial,
+				        CONCAT(cod_cliente, cod_regional) AS chave_ext,
+				        regional,
+				        flag_sit_venda
+				    FROM PRD_COE_DB.mercador.dim_cliente_repres ext
+				    INNER JOIN prd_coe_db.mercador.dim_rep_comercial rep
+				        ON ext.id_repres = rep.id_rep_comercial
+				),
+				
+				-- Etapa 6: Histórico de faturamento — captura do último faturamento por cliente e diretor
+				faturado AS (
+				    SELECT
+				        cod_cliente,
+				        rep.id_rep_comercial,
+				        data_emissao_nota AS data,
+				        regional,
+				        CONCAT(cod_cliente, rep.cod_regional) AS chave_fat,
+				        ROW_NUMBER() OVER (
+				            PARTITION BY nome_diretor, cod_cliente
+				            ORDER BY data_emissao_nota DESC
+				        ) AS rn
+				    FROM prd_coe_db.mercador.fat_comercial_nf nf
+				    INNER JOIN prd_coe_db.mercador.dim_rep_comercial rep
+				        ON nf.id_rep_comercial = rep.id_rep_comercial
+				    WHERE 
+				           data_emissao_nota BETWEEN CURRENT_DATE - INTERVAL '3 years' AND CURRENT_DATE
+				        AND val_fat_liq_rs > 0
+				),
+				
+				-- Etapa 7: Seleção apenas do último faturamento por cliente
+				fat AS (
+				    SELECT * 
+				    FROM faturado 
+				    WHERE rn = 1
+				)
+				
+				-- Etapa final: Comparação entre a extensão comercial, último faturamento e média dos 3 meses anteriores
+				SELECT 
+				    ext.cod_cliente AS cli_ext,
+				    ext.id_rep_comercial AS rep_ext,
+				    fat.data,
+				    
+				    -- Clusterização de inatividade
+				    CASE 
+				        WHEN fat.data IS NULL THEN 'Sem Faturamento'
+				        WHEN DATEDIFF(DAY, DATE(fat.data), CURRENT_DATE) <= 30 THEN '1 a 30D'
+				        WHEN DATEDIFF(DAY, DATE(fat.data), CURRENT_DATE) <= 60 THEN '31 a 60D'
+				        WHEN DATEDIFF(DAY, DATE(fat.data), CURRENT_DATE) <= 90 THEN '61 a 90D'
+				        ELSE '91D+'
+				    END AS cluster_inatividade,
+				    
+				    -- Média de faturamento nos 3 meses anteriores à última venda
+				    media_faturamento_3_meses
+				
+				FROM extensao ext
+				
+				LEFT JOIN fat
+				    ON ext.chave_ext = fat.chave_fat
+				
+				LEFT JOIN prd_coe_db.mercador.dim_cli_comercial cli
+				    ON ext.cod_cliente = cli.cod_cliente
+				
+				LEFT JOIN media_faturamento_mensal Med
+				    ON ext.chave_ext = Med.chave
+				WHERE 
+				    num_cnpj_fatura <> 'Via CD'
+				AND ext.regional <> 'VEND FILIAL'
+				", 
+				    null,[EnableFolding=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Source,{{"CLI_EXT", type text}, {"REP_EXT", type text}})
+				in
+				    #"Tipo Alterado"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

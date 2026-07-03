@@ -1,0 +1,34 @@
+table TAB_AUX_SELLOUT
+	lineageTag: e78274ca-d0dd-47c6-89a5-e731d488bf8f
+
+	column Categoria
+		dataType: string
+		lineageTag: 9b5bca82-d1a3-4434-be87-448b40ebe213
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ec91cdf-02ca-4ad1-90f1-baf2f10f7311
+		summarizeBy: sum
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_SELLOUT = m
+		mode: import
+		queryGroup: Auxiliares
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCk7NydH1Ly1R0AhS0VTSUTJSitVBFvVOB4maIEQ982BKDVEFISqNwYIB+cWZJZlliYeXH16cDxQ1B4s65yfpKThnpiSmpALFLMBiIZnJ2aklCr6HV6ZkglRaQgz1DtUPcAkDWWIAMbAo9fDyfIQyQ4jlrsUl+YWlqTDLTcGCLv4eQLaZUmwsAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Categoria = _t, Ordem = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Categoria", type text}, {"Ordem", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

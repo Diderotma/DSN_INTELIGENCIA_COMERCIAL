@@ -1,0 +1,47 @@
+table TAB_DATAFIX_FVREP
+	lineageTag: a5c27055-3bf3-4e50-9fba-574b0140dca1
+
+	column COD_FVENDA
+		dataType: string
+		lineageTag: 0e222da9-ab6d-4042-a731-813aa2ed8445
+		summarizeBy: none
+		sourceColumn: COD_FVENDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REPCOMERCIAL
+		dataType: string
+		lineageTag: 05aa2f37-453e-4825-8951-36ae3afe527f
+		summarizeBy: none
+		sourceColumn: COD_REPCOMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column REGIONAL
+		dataType: string
+		lineageTag: c292d444-c8a9-40b7-96c8-0a1eab422357
+		summarizeBy: none
+		sourceColumn: REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_DATAFIX_FVREP = m
+		mode: import
+		queryGroup: Dimensoes
+		source =
+				let
+				    Fonte = Oracle.Database(OBIDB19C, [HierarchicalNavigation=true, CommandTimeout=#duration(0, 6, 0, 0), Query="
+				SELECT COD_FORCA_VENDA,
+				        ID_REP_COMERCIAL AS MAX_COD_REP_COMERCIAL,
+				        NOM_REGIONAL as Regional FROM MDB_DW_DMT.MDB_D_REP_COMERCIAL
+				where COD_FORCA_VENDA in ('307','605','623','642','728','751','899','926','927')
+				AND ID_REP_COMERCIAL IN ('13081','12368','1128','13302','12304','13018','19087','6739','8821')"]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"COD_FORCA_VENDA", "COD_FVENDA"}, {"MAX_COD_REP_COMERCIAL", "COD_REPCOMERCIAL"}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"COD_REPCOMERCIAL", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

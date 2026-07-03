@@ -1,0 +1,63 @@
+table TAB_PORTIFOLIO_PRIORITARIO
+	lineageTag: e9fbdd05-6824-4819-8da0-23a971448ab5
+
+	column COD_SKU
+		dataType: double
+		lineageTag: 0e5af0c5-88d2-46a2-9b1f-35159df6921c
+		summarizeBy: sum
+		sourceColumn: COD_SKU
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COD_UF
+		dataType: string
+		lineageTag: 2cf05d53-fe33-4d44-a518-cd0b9ba1cecf
+		summarizeBy: none
+		sourceColumn: COD_UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column CANAL
+		dataType: string
+		lineageTag: 9307bc34-756f-47d7-9281-338727e2ab34
+		summarizeBy: none
+		sourceColumn: CANAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column PORTIFOLIO_PRIORITARIO_TIPO
+		dataType: string
+		lineageTag: 516d18c8-35e9-4662-9dc6-f851f7ce8994
+		summarizeBy: none
+		sourceColumn: PORTIFOLIO_PRIORITARIO_TIPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PORTIFOLIO_PRIORITARIO
+		dataType: string
+		lineageTag: 99d52e02-4b3e-4a1f-9622-ea78ae4868a8
+		summarizeBy: none
+		sourceColumn: PORTIFOLIO_PRIORITARIO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_PORTIFOLIO_PRIORITARIO = m
+		mode: import
+		queryGroup: Dimensoes
+		source = ```
+				let
+				    Source = Value.NativeQuery(
+				        Snowflake.Databases(#"ServidorTorre",#"WarehouseTorre",[CommandTimeout=360]){[Name=#"RoleTorre"]}[Data], 
+				        "SELECT COD_SKU, COD_UF, CANAL, PORTIFOLIO_PRIORITARIO_TIPO, PORTIFOLIO_PRIORITARIO
+				        FROM PRD_COE_DB.COM_DADOS_MANUAIS.PORTIFOLIO_PRIORITARIO", 
+				        null, [EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

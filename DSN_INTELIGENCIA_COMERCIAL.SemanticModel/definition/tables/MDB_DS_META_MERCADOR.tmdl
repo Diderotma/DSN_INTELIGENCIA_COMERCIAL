@@ -1,0 +1,101 @@
+table MDB_DS_META_MERCADOR
+	lineageTag: 7d486236-75bb-4991-b02e-1a64a6000398
+
+	column COD_REP_COMERCIAL
+		dataType: string
+		lineageTag: e7bfa45f-b77a-4984-8c9e-65d926a3a927
+		summarizeBy: none
+		sourceColumn: COD_REP_COMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_PROD
+		dataType: string
+		lineageTag: 1762d3ea-aab2-49f1-ad14-c897cb9695d7
+		summarizeBy: none
+		sourceColumn: COD_PROD
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_ITEM
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9bdd7435-0ce4-4bf0-9f50-1afddcf8832b
+		summarizeBy: none
+		sourceColumn: DATA_ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column VAL_KG
+		dataType: double
+		lineageTag: cdd88023-6047-4f65-a7df-2d6665710c0d
+		summarizeBy: sum
+		sourceColumn: VAL_KG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_RS
+		dataType: double
+		lineageTag: fa90ff92-7638-4a13-aabb-d79af523f68e
+		summarizeBy: sum
+		sourceColumn: VAL_RS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COD_REP_COD_SKU = [DATA_ITEM]&MDB_DS_META_MERCADOR[COD_REP_COMERCIAL]&MDB_DS_META_MERCADOR[COD_PROD]
+		lineageTag: cb9cf33a-50d8-4622-820a-01a637d0aa12
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MDB_DS_META_MERCADOR = m
+		mode: import
+		queryGroup: Metas
+		source = ```
+				let
+				Source = Value.NativeQuery(
+				    Snowflake.Databases(ServidorTorre,WarehouseTorre,[CommandTimeout=360]){[Name=RoleTorre]}[Data], 
+				"SELECT
+				    TRUNC(ID_REPRES) as COD_REP_COMERCIAL,
+					ID_PRODUTO AS cod_prod,
+					DATA_ANOMES AS DATA_ITEM,
+					SUM(QTD_QTDE) AS VAL_KG,
+					SUM(VAL_VALOR) AS VAL_RS
+				FROM MERCADOR.FAT_COMERCIAL_META_MERC
+				WHERE DATA_ANOMES >= TO_DATE('" & 
+				      Text.PadStart(Text.From(Date.Day(RangeStart)), 2, "0") & "/" & 
+				      Text.PadStart(Text.From(Date.Month(RangeStart)), 2, "0") & "/" & 
+				      Text.From(Date.Year(RangeStart)) & " " & 
+				      Text.PadStart(Text.From(Time.Hour(RangeStart)), 2, "0") & ":" & 
+				      Text.PadStart(Text.From(Time.Minute(RangeStart)), 2, "0") & ":" & 
+				      Text.PadStart(Text.From(Time.Second(RangeStart)), 2, "0") & 
+				      "', 'DD/MM/YYYY HH24:MI:SS')
+				AND DATA_ANOMES < TO_DATE('" & 
+				      Text.PadStart(Text.From(Date.Day(RangeEnd)), 2, "0") & "/" & 
+				      Text.PadStart(Text.From(Date.Month(RangeEnd)), 2, "0") & "/" & 
+				      Text.From(Date.Year(RangeEnd)) & " " & 
+				      Text.PadStart(Text.From(Time.Hour(RangeEnd)), 2, "0") & ":" & 
+				      Text.PadStart(Text.From(Time.Minute(RangeEnd)), 2, "0") & ":" & 
+				      Text.PadStart(Text.From(Time.Second(RangeEnd)), 2, "0") & 
+				      "', 'DD/MM/YYYY HH24:MI:SS')
+				    GROUP BY
+				    ID_REPRES,
+				    ID_PRODUTO,
+				    DATA_ANOMES
+				", 
+				    null,[EnableFolding=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Source,{{"COD_REP_COMERCIAL", type text}})
+				in
+				    #"Tipo Alterado"
+				```
+
+	annotation PBI_IsMQueryFoldable = True
+
+	annotation PBI_NavigationStepName = Navegação
+

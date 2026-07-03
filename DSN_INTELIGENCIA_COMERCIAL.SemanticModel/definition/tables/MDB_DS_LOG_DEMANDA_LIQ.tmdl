@@ -1,0 +1,171 @@
+table MDB_DS_LOG_DEMANDA_LIQ
+	lineageTag: d6acd3ba-f9f5-403b-b1f7-0b65e007073e
+
+	column DATA_ITEM
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e95cd355-e2d7-4704-9d60-88418f5956e0
+		summarizeBy: none
+		sourceColumn: DATA_ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_FORCA_VENDAS
+		dataType: string
+		lineageTag: fcc1dfac-3d0b-43cc-b58d-fc63f6be075c
+		summarizeBy: none
+		sourceColumn: COD_FORCA_VENDAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_PROD
+		dataType: string
+		lineageTag: d0e28c6d-d375-4b6a-8af4-6f21c0b554b2
+		summarizeBy: none
+		sourceColumn: COD_PROD
+
+		annotation SummarizationSetBy = Automatic
+
+	column VAL_KG
+		dataType: double
+		lineageTag: f0b9ec8f-5a5f-4019-9891-d9390a2f489d
+		summarizeBy: sum
+		sourceColumn: VAL_KG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_RS
+		dataType: double
+		lineageTag: fb71bb2e-de2e-415c-ab49-50efd5fcf135
+		summarizeBy: sum
+		sourceColumn: VAL_RS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COD_CANAL
+		dataType: string
+		lineageTag: f0680f26-a40d-4565-b528-152c92dd733a
+		summarizeBy: none
+		sourceColumn: COD_CANAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_UNID
+		dataType: string
+		lineageTag: 2bb48254-161e-4842-b387-4fa0651a3bf0
+		summarizeBy: none
+		sourceColumn: COD_UNID
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: cd6a4ab6-8722-44f1-96b8-ec9b0178a2db
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_CANAL
+		dataType: string
+		lineageTag: 042c3794-f656-443c-8e61-972c1ed468fc
+		summarizeBy: none
+		sourceColumn: DESC_CANAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TAB_AUX_FV_REP.COD_REPCOMERCIAL'
+		dataType: double
+		lineageTag: 011348e6-0dd2-46c6-88d0-a08e9c5f306e
+		summarizeBy: none
+		sourceColumn: TAB_AUX_FV_REP.COD_REPCOMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition MDB_DS_LOG_DEMANDA_LIQ = m
+		mode: import
+		queryGroup: Fatos
+		source = ```
+				let
+				    Fonte = Oracle.Database(OBIDB19C, [HierarchicalNavigation=true, Query="
+				WITH filtered_base AS (
+				  SELECT 
+				    a.*,
+				    ROW_NUMBER() OVER (PARTITION BY data_item ORDER BY data_criacao DESC) as rn
+				  FROM 
+				    mdb_ldw_sandbox.mdb_ds_log_demanda_liq a
+				  WHERE 
+				    data_item >= TO_DATE('"&Text.From(Date.Day(RangeStart))&"/"&Text.From(Date.Month(RangeStart))&"/"&Text.From(Date.Year(RangeStart))&"','DD/MM/YYYY hh24:mi:ss') 
+				    AND data_item < TO_DATE('"&Text.From(Date.Day(RangeEnd))&"/"&Text.From(Date.Month(RangeEnd))&"/"&Text.From(Date.Year(RangeEnd))&"','DD/MM/YYYY hh24:mi:ss')
+				    AND EXTRACT(YEAR FROM data_item) >= EXTRACT(YEAR FROM sysdate) - 1
+				),
+				recent_months AS (
+				  SELECT 
+				    TRUNC(ADD_MONTHS(sysdate, -1), 'MM') AS recent_month1
+				  FROM 
+				    dual
+				)
+				SELECT 
+				  CASE 
+				    WHEN a.data_item >= rm.recent_month1 THEN a.data_item
+				    ELSE TRUNC(a.data_item, 'MM')
+				  END AS data_item,
+				  a.COD_FORCA_VENDAS,
+				  a.cod_prod,
+				  SUM(a.VAL_KG) AS val_kg,
+				  SUM(a.VAL_RS) AS val_rs,
+				  a.DESC_CANAL,
+				  a.COD_CANAL,
+				  a.COD_UNID,
+				  a.UF
+				FROM 
+				  filtered_base a
+				CROSS JOIN 
+				  recent_months rm
+				WHERE 
+				  a.rn = 1
+				  AND EXISTS (
+				    SELECT 1 
+				    FROM MDB_DW_DMT.MDB_D_PRODUTO b 
+				    WHERE 
+				      b.DESC_TPPROD_MERC NOT IN ('SUBPRODUTOS MARG/GOR', 'IMOBILIZADO', 'NAO CLASSIFICADO', 'OUTROS PRODUTOS - REC.OPERACIO')
+				      AND b.COD_PRODUTO NOT LIKE '%G%'
+				      AND b.COD_PRODUTO NOT LIKE '%INC%'
+				      -- Correção aplicada aqui: Relacionando a dimensão com a coluna existente na Fato
+				      AND b.COD_PRODUTO = a.cod_prod
+				  )
+				GROUP BY 
+				  CASE 
+				    WHEN a.data_item >= rm.recent_month1 THEN a.data_item
+				    ELSE TRUNC(a.data_item, 'MM')
+				  END,
+				  a.COD_FORCA_VENDAS,
+				  a.cod_prod,
+				  a.DESC_CANAL,
+				  a.COD_CANAL,
+				  a.COD_UNID,
+				  a.UF
+				ORDER BY 
+				  data_item DESC
+				", CommandTimeout=#duration(0, 6, 0, 0)]),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(Fonte, "DESC_CANAL_C", each if [DESC_CANAL] = "ECOMMERCE" then "E-COMMERCE" else if [DESC_CANAL] = "CASH CARRY" then "Cash & Carry" else [DESC_CANAL]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna Condicional Adicionada",{{"DESC_CANAL_C", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"DESC_CANAL"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas",{{"DESC_CANAL_C", "DESC_CANAL"}}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Colunas Renomeadas", {"COD_FORCA_VENDAS"}, TAB_AUX_FV_REP, {"COD_FVENDA"}, "TAB_AUX_FV_REP", JoinKind.LeftOuter),
+				    #"TAB_AUX_FV_REP Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "TAB_AUX_FV_REP", {"COD_REPCOMERCIAL"}, {"TAB_AUX_FV_REP.COD_REPCOMERCIAL"}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"TAB_AUX_FV_REP Expandido", each true)
+				in
+				    #"Linhas Filtradas"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

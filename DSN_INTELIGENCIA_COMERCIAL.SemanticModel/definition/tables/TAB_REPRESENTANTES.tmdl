@@ -1,0 +1,129 @@
+table TAB_REPRESENTANTES
+	lineageTag: 10d7a736-8d3c-4f91-9a6a-a5f9cf40ba70
+
+	column Cod_FV
+		dataType: string
+		lineageTag: 959ab56a-2d5b-401b-a036-65737dcf2fe3
+		summarizeBy: none
+		sourceColumn: Cod_FV
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_FV
+		dataType: string
+		lineageTag: 79158162-8bbf-4fd6-9663-42f624e9c746
+		summarizeBy: none
+		sourceColumn: Nome_FV
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_GV
+		dataType: string
+		lineageTag: 06c4b9e0-bb0b-4dc2-a156-3d3b572fced8
+		summarizeBy: none
+		sourceColumn: Nome_GV
+
+		annotation SummarizationSetBy = Automatic
+
+	column REGIONAL
+		dataType: string
+		lineageTag: 67d962aa-337e-450c-aaed-9f8f733d4598
+		summarizeBy: none
+		sourceColumn: REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_GC
+		dataType: string
+		lineageTag: 56eae751-78e6-45b0-9d55-ee58e53a8fd3
+		summarizeBy: none
+		sourceColumn: Nome_GC
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REP_COMERCIAL
+		dataType: string
+		lineageTag: e29c3bf9-ac99-4390-95f5-92343e8070f8
+		summarizeBy: none
+		sourceColumn: COD_REP_COMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column AREA
+		dataType: string
+		lineageTag: 1ac231a4-5e29-41bb-955d-128cfda5ac6a
+		summarizeBy: none
+		sourceColumn: AREA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_REPRESENTANTES = m
+		mode: import
+		queryGroup: Dimensoes
+		source = ```
+				let
+				    TAB_REPRESENTANTES = Oracle.Database(OBIDB19C, [HierarchicalNavigation=true, CommandTimeout=#duration(0, 6, 0, 0), Query="
+				    SELECT
+				DKY_REP_COMERCIAL,
+				ID_REP_COMERCIAL,
+				COD_REP_COMERCIAL,
+				NOM_REP_COMERCIAL,
+				FLAG_ATIVO,
+				COD_FORCA_VENDA,
+				NOM_FORCA_VENDA,
+				COD_REGIONAL,
+				NOM_REGIONAL,
+				COD_AREA_GEOGRAFICA,
+				NOM_AREA_GEOGRAFICA,
+				COD_SUPERVISOR,
+				NOM_SUPERVISOR,
+				COD_GERENTE_COMERCIAL,
+				NOM_GERENTE_COMERCIAL,
+				COD_GERENTE_REGIONAL,
+				NOM_GERENTE_REGIONAL,
+				COD_DIRETOR,
+				NOM_DIRETOR,
+				COD_VICE_PRESIDENTE,
+				NOM_VICE_PRESIDENTE,
+				QTD_CLIENTES,
+				USUARIO_AD,
+				QTD_CLIENTES,
+				FLAG_SIT_VENDA
+				
+				FROM MDB_DW_DMT.MDB_D_REP_COMERCIAL
+				WHERE COD_FORCA_VENDA not in ('286','719','363', 'N/A', 'N/I')
+				"]),
+				    #"Linhas Filtradas" = Table.SelectRows(TAB_REPRESENTANTES, each ([COD_REP_COMERCIAL] <> "16888") ),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Linhas Filtradas",{"COD_FORCA_VENDA", "NOM_FORCA_VENDA", "NOM_GERENTE_COMERCIAL", "NOM_REGIONAL", "NOM_DIRETOR",  "NOM_GERENTE_REGIONAL", "DKY_REP_COMERCIAL",  "ID_REP_COMERCIAL", "COD_REP_COMERCIAL", "NOM_REP_COMERCIAL", "FLAG_ATIVO", "COD_REGIONAL", "COD_AREA_GEOGRAFICA", "NOM_AREA_GEOGRAFICA", "COD_SUPERVISOR", "NOM_SUPERVISOR", "COD_GERENTE_COMERCIAL", "COD_GERENTE_REGIONAL", "COD_DIRETOR", "COD_VICE_PRESIDENTE", "NOM_VICE_PRESIDENTE", "QTD_CLIENTES"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Colunas Reordenadas",{"DKY_REP_COMERCIAL", "ID_REP_COMERCIAL", "FLAG_ATIVO", "COD_REGIONAL", "COD_AREA_GEOGRAFICA", "NOM_AREA_GEOGRAFICA", "COD_SUPERVISOR", "NOM_SUPERVISOR", "COD_GERENTE_COMERCIAL", "COD_GERENTE_REGIONAL", "COD_DIRETOR", "COD_VICE_PRESIDENTE", "QTD_CLIENTES"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas",{{"COD_FORCA_VENDA", "Cod_FV"}, {"NOM_FORCA_VENDA", "Nome_FV"}, {"NOM_GERENTE_COMERCIAL", "Nome_GV"},  {"NOM_REGIONAL", "REGIONAL"}, {"NOM_DIRETOR", "DIRETORIA"}, {"NOM_GERENTE_REGIONAL", "Nome_GC"}}),
+				    #"Consulta Acrescentada" = Table.Combine({#"Colunas Renomeadas", TAB_AUX_DATAFIX_REPRESENTANTES}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Consulta Acrescentada", "AREA", each if Text.Contains([NOM_VICE_PRESIDENTE], "ATAQUE") then "ATAQUE" else if Text.Contains([NOM_VICE_PRESIDENTE], "DEFESA") then "DEFESA" else if Text.Contains([NOM_VICE_PRESIDENTE], "FILIAL") then "FILIAL" else if Text.Contains([NOM_VICE_PRESIDENTE], "EXPORTACAO") then "EXPORTACAO" else if [NOM_VICE_PRESIDENTE] = "NULL" then "NÃO IDENTIFICADO" else if Text.Contains([NOM_VICE_PRESIDENTE], "SAUDAVEIS") then "SAUDAVEIS" else "NÃO IDENTIFICADO"),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Coluna Condicional Adicionada", each ([Nome_GV] <> "NÃO IDENTIFICADO")),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Linhas Filtradas1",{{"NOM_REP_COMERCIAL", "NOME_REP_COMERCIAL"}, {"NOM_VICE_PRESIDENTE", "NOME_DIRETOR"}}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Colunas Renomeadas1", {"Cod_FV"}),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Duplicatas Removidas",{{"DIRETORIA", "NOME_GR"}}),
+				    #"Consulta Acrescentada1" = Table.Combine({#"Colunas Renomeadas2", TAB_AUX_DATAFIX_REPRESENTANTE_2}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Consulta Acrescentada1",{{"AREA", type text}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Tipo Alterado", "REGIONAL_PRIORIDADE", each if [REGIONAL] = "UN PE/PB/AL/RN" then 1 else if [REGIONAL] = "UN CE/PI/MA" then 2 else if [REGIONAL] = "UN BA/SE" then 3 else if [REGIONAL] = "UN NO" then 4 else if [REGIONAL] = "UN SP" then 5 else if [REGIONAL] = "UN RJ/ES" then 6 else if [REGIONAL] = "UN SUL" then 7 else if [REGIONAL] = "UN MG/CO" then 8 else if [REGIONAL] = "UN SAUDABILIDADE" then 9 else if [REGIONAL] = "UN EXPORTAÇÃO" then 10 else if [REGIONAL] = "UN MOINHOS NORT/NORD" then 11 else if [REGIONAL] = "UN MOINHOS SUL/SUD/CO" then 12 else 100),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"REGIONAL_PRIORIDADE", Int64.Type}}),
+				    #"Consulta Acrescentada2" = Table.Combine({#"Tipo Alterado1", TAB_DEPARA_REP}),
+				    #"Coluna Condicional Adicionada1" = Table.AddColumn(#"Consulta Acrescentada2", "TESTE", each if Text.Contains([REGIONAL], "UN SP") then "UN SP" else [REGIONAL]),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Coluna Condicional Adicionada1",{{"TESTE", type text}}),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Tipo Alterado2",{"REGIONAL"}),
+				    #"Colunas Reordenadas1" = Table.ReorderColumns(#"Colunas Removidas1",{"Cod_FV", "Nome_FV", "Nome_GV", "TESTE", "NOME_GR", "Nome_GC", "COD_REP_COMERCIAL", "NOME_REP_COMERCIAL", "NOME_DIRETOR", "USUARIO_AD", "QTD_CLIENTES2", "FLAG_SIT_VENDA", "AREA", "REGIONAL_PRIORIDADE"}),
+				    #"Colunas Renomeadas3" = Table.RenameColumns(#"Colunas Reordenadas1",{{"TESTE", "REGIONAL"}}),
+				    #"Duplicatas Removidas1" = Table.Distinct(#"Colunas Renomeadas3", {"Cod_FV"}),
+				    #"Duplicatas Removidas2" = Table.Distinct(#"Duplicatas Removidas1", {"COD_REP_COMERCIAL"}),
+				    
+				    // NOVOS PASSOS: Remoção das colunas não utilizadas e reordenação final
+				    #"Colunas Finais Removidas" = Table.RemoveColumns(#"Duplicatas Removidas2", {"USUARIO_AD", "REGIONAL_PRIORIDADE", "QTD_CLIENTES2", "NOME_REP_COMERCIAL", "NOME_GR", "NOME_DIRETOR", "FLAG_SIT_VENDA"}),
+				    #"Colunas Finais Reordenadas" = Table.ReorderColumns(#"Colunas Finais Removidas", {"Cod_FV", "Nome_FV", "Nome_GV", "REGIONAL", "Nome_GC", "COD_REP_COMERCIAL", "AREA"})
+				in
+				    #"Colunas Finais Reordenadas"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,1760 @@
+createOrReplace
+
+	ref table '01 Medidas'
+
+		measure AdPreco_Classificacao =
+				
+				SWITCH(
+				    TRUE(),
+				    [AdPreco_Preco_Medio] < [AdPreco_PPC_Promo] && [AdPreco_PPC_Promo]<>BLANK() && [AdPreco_Preco_Medio]<>BLANK(), "0: Abaixo do Promo",
+				    [AdPreco_Preco_Medio] > [AdPreco_PPC_Regular] && [AdPreco_PPC_Regular]<>BLANK() && [AdPreco_Preco_Medio]<>BLANK(), "3: Acima do Regular",
+				    [AdPreco_Preco_Medio] >= [AdPreco_PPC_Promo] && [AdPreco_Preco_Medio] < [AdPreco_PPC_Pond] && [AdPreco_PPC_Promo]<>BLANK() && [AdPreco_PPC_Pond]<>BLANK() && [AdPreco_Preco_Medio]<>BLANK(), "1: Operando no Promo",
+				    [AdPreco_Preco_Medio] >= [AdPreco_PPC_Pond] && [AdPreco_Preco_Medio] <= [AdPreco_PPC_Regular] && [AdPreco_PPC_Regular]<>BLANK() && [AdPreco_PPC_Pond]<>BLANK() && [AdPreco_Preco_Medio]<>BLANK(), "2: Aderente",
+				    BLANK()
+				)
+			lineageTag: 0196bb8a-b323-4973-b5d7-6308f39f5035
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure AdPreco_Percentual_Aderente = ```
+				
+				VAR aderencia = [AdPreco_Qtd_Aderente]+[AdPreco_Qtd_Promo]
+				VAR total = 
+				[AdPreco_Qtd_Aderente]+[AdPreco_Qtd_Promo]+[AdPreco_Qtd_Abaixo_Promo]+[AdPreco_Qtd_Acima_Regular]
+				
+				/*SUMX(
+				    VALUES(TAB_GABARITO_SHARE[Chave Aderência]),
+				    SWITCH(
+				        TRUE(),
+				        [AdPreco_Classificacao]<>BLANK(),1,
+				        0
+				    )
+				)*/
+				
+				RETURN
+				DIVIDE(aderencia,total,0)
+				```
+			formatString: 0%;-0%;0%
+			lineageTag: 3a2cde9f-02ca-4f0e-b920-c8b3316b5dae
+
+		measure AdPreco_PPC_Pond = ```
+				
+				SWITCH(
+				    TRUE(),
+				    [PPC_Pond]<>BLANK() && [AdPreco_Vendas]<>BLANK(), [PPC_Pond],
+				    BLANK()
+				    
+				)
+				```
+			lineageTag: 61d4143d-00af-441c-8c2d-ac2599d8baea
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure AdPreco_PPC_Promo = ```
+				
+				SWITCH(
+				    TRUE(),
+				    [PPC_Promo]<>BLANK() && [AdPreco_Vendas]<>BLANK(), [PPC_Promo],
+				    BLANK()
+				    
+				)
+				```
+			lineageTag: 61f6c434-a254-4c1a-b1dd-f464883464b2
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure AdPreco_PPC_Regular = ```
+				
+				SWITCH(
+				    TRUE(),
+				    [PPC_Regular]<>BLANK() && [AdPreco_Vendas]<>BLANK(), [PPC_Regular],
+				    BLANK()
+				    
+				)
+				```
+			lineageTag: ac606400-2b2b-4254-9a89-e7df3243920a
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure AdPreco_Preco_Medio = ```
+				
+				VAR unid_total =  
+				CALCULATE(
+				    SUM(MDB_NIELSEN_SCANTRACK[VENDAS_UNIDADES]),
+				    MDB_NIELSEN_SCANTRACK[FABRICANTE] = "MDIAS",
+				    MDB_NIELSEN_SCANTRACK[LOCAL] IN {"PERNAMBUCO","PARAÍBA","ALAGOAS","RIO GRANDE DO NORTE","CEARÁ","PIAUÍ","MARANHÃO","BAHIA","SERGIPE","SÃO PAULO","RIO DE JANEIRO","ESPÍRITO SANTO","MINAS GERAIS","PARANÁ","SANTA CATARINA","RIO GRANDE DO SUL","DISTRITO FEDERAL","GOIÁS","MATO GROSSO","MATO GROSSO DO SUL","NORTE"},
+				    TREATAS(VALUES(TAB_GABARITO_SHARE[EAN M.Dias]),MDB_NIELSEN_SCANTRACK[ITEM]),
+				    TREATAS(VALUES(TAB_GABARITO_SHARE[UF]),MDB_NIELSEN_SCANTRACK[CODIGO_UF]),
+				    TREATAS(VALUES(TAB_GABARITO_SHARE[CANAL AJUSTE]),MDB_NIELSEN_SCANTRACK[CANAL]),
+				    TREATAS(VALUES(TAB_GABARITO_SHARE[Categoria]),MDB_NIELSEN_SCANTRACK[GRUPO_NEGOCIO]),
+				    TREATAS(VALUES(TAB_GABARITO_SHARE[Ano_Mes]),MDB_NIELSEN_SCANTRACK[ANO_MES])
+				)
+				
+				VAR valor_total = [AdPreco_Vendas]
+				
+				RETURN 
+				DIVIDE(valor_total,unid_total,BLANK())
+				```
+			lineageTag: d752da33-208c-4f04-abcd-428ab6bd0388
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure AdPreco_Qtd_Abaixo_Promo =
+				
+				SUMX(
+				    VALUES(TAB_GABARITO_SHARE[Chave Aderência]),
+				    SWITCH(
+				        TRUE(),
+				        [AdPreco_Classificacao]="0: Abaixo do Promo",1,
+				        0
+				    )
+				)
+			lineageTag: 3b39885f-19be-49c6-9d08-a71f92806657
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure AdPreco_Qtd_Acima_Regular =
+				
+				SUMX(
+				    VALUES(TAB_GABARITO_SHARE[Chave Aderência]),
+				    SWITCH(
+				        TRUE(),
+				        [AdPreco_Classificacao]="3: Acima do Regular",1,
+				        0
+				    )
+				)
+			lineageTag: b9416e04-2511-4d34-ad0d-5a5bd826931e
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure AdPreco_Qtd_Aderente =
+				
+				SUMX(
+				    VALUES(TAB_GABARITO_SHARE[Chave Aderência]),
+				    SWITCH(
+				        TRUE(),
+				        [AdPreco_Classificacao]="2: Aderente",1,
+				        0
+				    )
+				)
+			formatString: #,0
+			lineageTag: 08a0c19c-9aa8-4795-96d5-07b8b7b9e4d5
+
+		measure AdPreco_Qtd_Promo =
+				
+				SUMX(
+				    VALUES(TAB_GABARITO_SHARE[Chave Aderência]),
+				    SWITCH(
+				        TRUE(),
+				        [AdPreco_Classificacao]="1: Operando no Promo",1,
+				        0
+				    )
+				)
+			lineageTag: 4f904c1e-2867-4353-8433-dfc6df54cb90
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure AdPreco_Venda_Abaixo_Promo =
+				
+				SUMX(
+				    VALUES(TAB_GABARITO_SHARE[Chave Aderência]),
+				    SWITCH(
+				        TRUE(),
+				        [AdPreco_Classificacao]="0: Abaixo do Promo",[AdPreco_Vendas],
+				        0
+				    )
+				)
+			lineageTag: a2c12624-54c8-4520-9f9c-ce84222d86c9
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure AdPreco_Vendas = ```
+				
+				VAR valor_total =  
+				CALCULATE(
+				    SUM(MDB_NIELSEN_SCANTRACK[VENDAS_EM_VALOR]),
+				    MDB_NIELSEN_SCANTRACK[FABRICANTE] = "MDIAS",
+				    MDB_NIELSEN_SCANTRACK[LOCAL] IN {"PERNAMBUCO","PARAÍBA","ALAGOAS","RIO GRANDE DO NORTE","CEARÁ","PIAUÍ","MARANHÃO","BAHIA","SERGIPE","SÃO PAULO","RIO DE JANEIRO","ESPÍRITO SANTO","MINAS GERAIS","PARANÁ","SANTA CATARINA","RIO GRANDE DO SUL","DISTRITO FEDERAL","GOIÁS","MATO GROSSO","MATO GROSSO DO SUL","NORTE"},
+				    TREATAS(VALUES(TAB_GABARITO_SHARE[EAN M.Dias]),MDB_NIELSEN_SCANTRACK[ITEM]),
+				    TREATAS(VALUES(TAB_GABARITO_SHARE[UF]),MDB_NIELSEN_SCANTRACK[CODIGO_UF]),
+				    TREATAS(VALUES(TAB_GABARITO_SHARE[CANAL AJUSTE]),MDB_NIELSEN_SCANTRACK[CANAL]),
+				    TREATAS(VALUES(TAB_GABARITO_SHARE[Categoria]),MDB_NIELSEN_SCANTRACK[GRUPO_NEGOCIO]),
+				    TREATAS(VALUES(TAB_GABARITO_SHARE[Ano_Mes]),MDB_NIELSEN_SCANTRACK[ANO_MES])
+				)
+				
+				RETURN 
+				SWITCH(
+				    TRUE(),
+				    valor_total=0,BLANK(),
+				    valor_total<>0,valor_total
+				)
+				
+				```
+			lineageTag: 1f917225-8fb3-4891-bec7-e2098aa6711c
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure AdPreco_Vendas_Acima_Regular = ```
+				
+				/*COUNTROWS(
+				    SUMMARIZE(
+				        FILTER(MDB_D_PRODUTO, [AdPreco_Classificacao]="3: Acima do Regular"),
+				        MDB_D_PRODUTO[EAN]
+				    )
+				)*/
+				 
+				SUMX(
+				    VALUES(TAB_GABARITO_SHARE[Chave Aderência]),
+				    SWITCH(
+				        TRUE(),
+				        [AdPreco_Classificacao]="3: Acima do Regular",[AdPreco_Vendas],
+				        0
+				    )
+				)
+				```
+			lineageTag: a3521e49-8ff4-4021-81dc-fe4d98723fe4
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure AdPreco_Vendas_Aderente = ```
+				
+				/*COUNTROWS(
+				    SUMMARIZE(
+				        FILTER(MDB_D_PRODUTO, [AdPreco_Classificacao]="2: Aderente"),
+				        MDB_D_PRODUTO[EAN]
+				    )
+				)*/
+				 
+				SUMX(
+				    VALUES(TAB_GABARITO_SHARE[Chave Aderência]),
+				    SWITCH(
+				        TRUE(),
+				        [AdPreco_Classificacao]="2: Aderente",[AdPreco_Vendas],
+				        0
+				    )
+				)
+				```
+			lineageTag: a0a81804-9846-42a0-a606-9294166f5e5f
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure AdPreco_Vendas_Promo =
+				
+				/*COUNTROWS(
+				    SUMMARIZE(
+				        FILTER(MDB_D_PRODUTO, [AdPreco_Classificacao]="1: Operando no Promo"),
+				        MDB_D_PRODUTO[EAN]
+				    )
+				)*/
+				SUMX(
+				    VALUES(TAB_GABARITO_SHARE[Chave Aderência]),
+				    SWITCH(
+				        TRUE(),
+				        [AdPreco_Classificacao]="1: Operando no Promo",[AdPreco_Vendas],
+				        0
+				    )
+				)
+			lineageTag: ae56e695-d2e8-4789-b144-0a8dda92b64b
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure 'Carteira Ton' = DIVIDE(sum(MDB_DS_LOG_PEDIDOS_PENDENTES[QTD_SOlIC_KG]),1000)
+			formatString: #,0
+			lineageTag: 7e648466-53c5-4320-94bb-2f929ec62d4d
+
+			changedProperty = FormatString
+
+			changedProperty = IsHidden
+
+			annotation PBI_FormatHint = {"isDecimal":true}
+
+		measure 'Data dos Dados' =
+				
+				"Data da Atualização: "
+				    & CALCULATE (
+				        RIGHT ( "00" & DAY ( MAX ( DataAtualizacao[DataAtualizacao] ) ), 2 ) & "/"
+				            & RIGHT ( "00" & MONTH ( MAX ( DataAtualizacao[DataAtualizacao] ) ), 2 ) & "/"
+				            & RIGHT ( "00" & YEAR ( MAX ( DataAtualizacao[DataAtualizacao] ) ), 2 ) & " "
+				            & RIGHT ( "00" & HOUR ( MAX ( DataAtualizacao[DataAtualizacao] ) ), 2 ) & ":"
+				            & RIGHT ( "00" & MINUTE ( MAX ( DataAtualizacao[DataAtualizacao] ) ), 2 ) & ":"
+				            & RIGHT ( "00" & SECOND ( MAX ( DataAtualizacao[DataAtualizacao] ) ), 2 ),
+				        ISBLANK ( DataAtualizacao[DADO] ) = TRUE ()
+				    ) & " - [Faturamento: "
+				    & CALCULATE (
+				        RIGHT ( "00" & DAY ( MAX ( DataAtualizacao[DataAtualizacao] ) ), 2 ) & "/"
+				            & RIGHT ( "00" & MONTH ( MAX ( DataAtualizacao[DataAtualizacao] ) ), 2 ) & "/"
+				            & RIGHT ( "00" & YEAR ( MAX ( DataAtualizacao[DataAtualizacao] ) ), 2 ) & " "
+				            & RIGHT ( "00" & HOUR ( MAX ( DataAtualizacao[DataAtualizacao] ) ), 2 ) & ":"
+				            & RIGHT ( "00" & MINUTE ( MAX ( DataAtualizacao[DataAtualizacao] ) ), 2 ) & ":"
+				            & RIGHT ( "00" & SECOND ( MAX ( DataAtualizacao[DataAtualizacao] ) ), 2 ),
+				        DataAtualizacao[DADO] = "Faturamento"
+				    ) & "] - [Carteira: "
+				    & CALCULATE (
+				        RIGHT ( "00" & DAY ( MAX ( DataAtualizacao[DataAtualizacao] ) ), 2 ) & "/"
+				            & RIGHT ( "00" & MONTH ( MAX ( DataAtualizacao[DataAtualizacao] ) ), 2 ) & "/"
+				            & RIGHT ( "00" & YEAR ( MAX ( DataAtualizacao[DataAtualizacao] ) ), 2 ) & " "
+				            & RIGHT ( "00" & HOUR ( MAX ( DataAtualizacao[DataAtualizacao] ) ), 2 ) & ":"
+				            & RIGHT ( "00" & MINUTE ( MAX ( DataAtualizacao[DataAtualizacao] ) ), 2 ) & ":"
+				            & RIGHT ( "00" & SECOND ( MAX ( DataAtualizacao[DataAtualizacao] ) ), 2 ),
+				        DataAtualizacao[DADO] = "Carteira"
+				    ) & "]"
+			lineageTag: a7e36809-6134-468e-a978-4efeac427163
+
+			changedProperty = IsHidden
+
+		measure DOH_Delta_Estoque_Mercado =
+				
+				VAR data_max = LASTNONBLANK(MDB_D_TEMPO[DATA_DIA],[DOH_Vendas_Vol_SO_Ajustado])
+				
+				RETURN
+				IF(
+				    SELECTEDVALUE(MDB_D_TEMPO[DATA_DIA])<=data_max,
+				    [DOH_Vendas_Vol_SI_Total] - [DOH_Vendas_Vol_SO_Ajustado],
+				    BLANK()
+				)
+			lineageTag: 611f7f1e-387d-4d63-9a5a-c731b3e02a37
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure DOH_Delta_Mercado = DIVIDE([DOH_Delta_Estoque_Mercado], [DOH_Giro_Diario],0)
+			lineageTag: d873bc48-ff79-4fb3-8dba-1322ae05ed28
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure DOH_Dias_Totais_Mes =
+				
+				VAR ano =
+				    VALUE ( SELECTEDVALUE ( MDB_D_TEMPO[NUM_ANO] ) )
+				VAR mes =
+				    VALUE ( SELECTEDVALUE ( MDB_D_TEMPO[NUM_MES] ) )
+				RETURN
+				    DAY ( EOMONTH ( DATE ( ano, mes, 1 ), 0 ) )
+			lineageTag: 5cf1b4fa-cc2b-4bfe-80b5-81be4611b5b3
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure DOH_Final = ```
+				
+				VAR mes = SELECTEDVALUE(MDB_D_TEMPO[NUM_MES])
+				VAR ano = SELECTEDVALUE(MDB_D_TEMPO[NUM_ANO])
+				VAR data_max = LASTNONBLANK(MDB_D_TEMPO[DATA_DIA],[DOH_Vendas_Vol_SO_Ajustado])
+				VAR delta =
+				/*CALCULATE(
+				   [Delta_estoque],
+				    FILTER(ALL(MDB_D_TEMPO),MDB_D_TEMPO[NUM_MES]<=mes && MDB_D_TEMPO[NUM_ANO]=ano)
+				)*/ CALCULATE(
+				    SUMX(
+				        VALUES(MDB_D_TEMPO[DESC_MES_ANO]), [DOH_Delta_Estoque_Mercado]),
+				    FILTER(ALL(MDB_D_TEMPO),MDB_D_TEMPO[NUM_MES]<=mes && MDB_D_TEMPO[NUM_ANO]=ano))
+				 
+				VAR giro =
+				[DOH_Giro_Diario]
+				 
+				VAR delta_mercado =
+				CALCULATE(
+				    SUMX(
+				        VALUES(MDB_D_TEMPO[DESC_MES_ANO]), [DOH_Delta_Mercado]),
+				    FILTER(ALL(MDB_D_TEMPO),MDB_D_TEMPO[NUM_MES]<=mes && MDB_D_TEMPO[NUM_ANO]=ano))
+				 
+				RETURN
+				IF(
+				    SELECTEDVALUE(MDB_D_TEMPO[DATA_DIA])<=data_max,
+				    [DOH_Inicial]+delta_mercado,
+				    BLANK()
+				)
+				```
+			lineageTag: 5c757f0f-2939-445b-81d6-57751ea8f4ce
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure DOH_Giro_Diario = ```
+				VAR fatur = 
+				    CALCULATE (
+				        [FAT LIQ REAL TON],
+				            DATESINPERIOD(MDB_D_TEMPO[DATA_DIA], 
+				            CALCULATE(
+				                MAX(MDB_D_TEMPO[Data_max]),
+				                 PARALLELPERIOD(MDB_D_TEMPO[DATA_DIA],-1,MONTH)
+				                 ),-3,MONTH))
+				VAR dia =
+				    CALCULATE (
+				        DISTINCTCOUNT(MDB_D_TEMPO[DATA_DIA]),
+				DATESINPERIOD(MDB_D_TEMPO[DATA_DIA], CALCULATE(MAX(MDB_D_TEMPO[Data_max]), PARALLELPERIOD(MDB_D_TEMPO[DATA_DIA],-1,MONTH)),-3,MONTH))
+				RETURN
+				DIVIDE ( fatur, dia, 0 )
+				```
+			lineageTag: 5e4ed4a3-5956-4685-974d-e512b9b9bc77
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure DOH_Inicial =
+				
+				VAR data_max = LASTNONBLANK(TAB_AUX_D_TEMPO[DATA],[DOH_Vendas_Vol_SO_Ajustado])
+				
+				RETURN
+				IF(
+				    SELECTEDVALUE(TAB_AUX_D_TEMPO[DATA])<=data_max,
+				    IF(
+				        HASONEVALUE('Parâmetro_DOH_Inicial'[Parâmetro_DOH_Inicial])=FALSE(),
+				        45,
+				        SELECTEDVALUE('Parâmetro_DOH_Inicial'[Parâmetro_DOH_Inicial])
+				    ),
+				    BLANK()
+				)
+			lineageTag: 5d292ba3-6890-444a-b486-b8fe22374375
+
+		measure DOH_Valor_Ajuste = ```
+				VAR sellout = 
+				    CALCULATE (
+				        [DOH_Vendas_Vol_SO_Total],
+				            DATESINPERIOD(MDB_D_TEMPO[DATA_DIA], 
+				                 CALCULATE(
+				                MAX(MDB_D_TEMPO[Data_max]),
+				                 PARALLELPERIOD(MDB_D_TEMPO[DATA_DIA],-1,MONTH)
+				                 ),-3,MONTH)
+				    )
+				VAR sellin =
+				    CALCULATE (
+				        [DOH_Vendas_Vol_SI_Total],
+				        DATESINPERIOD(MDB_D_TEMPO[DATA_DIA], 
+				            CALCULATE(
+				                MAX(MDB_D_TEMPO[Data_max]), 
+				                PARALLELPERIOD(MDB_D_TEMPO[DATA_DIA],-1,MONTH)),-3,MONTH)
+				    )
+				RETURN
+				DIVIDE ( sellin, sellout, 0 )
+				```
+			lineageTag: 9a28438d-6674-4de3-b6ed-9b96fd9249c5
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure DOH_Vendas_Vol_SI_Total =
+				
+				CALCULATE (
+				    [FAT LIQ REAL TON],
+				    USERELATIONSHIP ( MDB_D_TEMPO[DATA_DIA], MDB_DS_LOG_FATUR_LT_CLIENTE[DATA_DIA_CUT_AGR] ),
+				    MDB_DS_LOG_FATUR_LT_CLIENTE[Canal_DOH] IN { "CASH", "AS" }
+				)
+			lineageTag: a83b731d-4fac-4e75-afec-0f3ec07f4973
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure DOH_Vendas_Vol_SO_Ajustado = [DOH_Vendas_Vol_SO_Total]*[DOH_Valor_Ajuste]
+			lineageTag: 240ee294-0d39-46e6-886a-c402299d3a06
+
+		measure DOH_Vendas_Vol_SO_Total =
+				
+				CALCULATE(
+				    SUM(MDB_NIELSEN_SCANTRACK_SUMARIZADA[vendas_em_volume]),
+				    MDB_NIELSEN_SCANTRACK_SUMARIZADA[SEGMENTO]=".TODOS OS SEGMENTOS",
+				    MDB_NIELSEN_SCANTRACK_SUMARIZADA[FABRICANTE] = "MDIAS"
+				)
+			lineageTag: d4653b31-9d74-4957-9f62-cea14ac110af
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure 'EMISSAO_FAT LIQ CX' = ```
+				
+				CALCULATE(
+				    SUMX(
+				        MDB_DS_LOG_FATUR_LT_CLIENTE,
+				        DIVIDE(
+				            MDB_DS_LOG_FATUR_LT_CLIENTE[QTD_VENDA_KG], 
+				            MAX(MDB_D_PRODUTO[QTDE_PESO_LIQ]), 
+				            0
+				        )
+				    ),
+				    USERELATIONSHIP(MDB_D_TEMPO[DATA_DIA], MDB_DS_LOG_FATUR_LT_CLIENTE[DATA_EMISSAO_NOTA])
+				)
+				```
+			formatString: #,0
+			lineageTag: 5968afd1-5532-4319-aa63-239c1a83e765
+
+			annotation PBI_FormatHint = {"isDecimal":true}
+
+		measure 'EMISSAO_FAT LIQ KG' =
+				
+				CALCULATE (
+				    SUM ( MDB_DS_LOG_FATUR_LT_CLIENTE[QTD_VENDA_KG] ),
+				    USERELATIONSHIP ( MDB_D_TEMPO[DATA_DIA], MDB_DS_LOG_FATUR_LT_CLIENTE[DATA_EMISSAO_NOTA] )
+				)
+			formatString: #,0
+			lineageTag: 4c6aa398-6977-445c-9a0a-37c764dc6cd4
+
+			annotation PBI_FormatHint = {"isDecimal":true}
+
+		measure 'EMISSAO_FAT LIQ MIL/R$' =
+				
+				CALCULATE (
+				    DIVIDE ( [EMISSAO_FAT LIQ R$], 1000, BLANK () ),
+				    USERELATIONSHIP ( MDB_D_TEMPO[DATA_DIA], MDB_DS_LOG_FATUR_LT_CLIENTE[DATA_EMISSAO_NOTA] )
+				)
+			formatString: #,0
+			lineageTag: 56544ab4-7f3a-48d4-841f-77efa717a353
+
+			annotation PBI_FormatHint = {"isDecimal":true}
+
+		measure 'EMISSAO_FAT LIQ R$' =
+				
+				CALCULATE (
+				    SUM ( MDB_DS_LOG_FATUR_LT_CLIENTE[VAL_FATUR_LIQUIDO_FINANC] ),
+				    USERELATIONSHIP ( MDB_D_TEMPO[DATA_DIA], MDB_DS_LOG_FATUR_LT_CLIENTE[DATA_EMISSAO_NOTA] )
+				)
+			formatString: #,0
+			lineageTag: 4f4bd276-0ba5-4322-b093-9066c0291fa3
+
+			annotation PBI_FormatHint = {"isDecimal":true}
+
+		measure 'EMISSAO_FAT LIQ TON' =
+				
+				CALCULATE (
+				    DIVIDE ( [EMISSAO_FAT LIQ KG], 1000, BLANK () ),
+				    USERELATIONSHIP ( MDB_D_TEMPO[DATA_DIA], MDB_DS_LOG_FATUR_LT_CLIENTE[DATA_EMISSAO_NOTA] )
+				)
+			formatString: #,0
+			lineageTag: 836cf0cb-4423-4c03-8b76-1ca02df08c38
+
+			annotation PBI_FormatHint = {"isDecimal":true}
+
+		measure EMISSAO_FAT_SELECT =
+				
+				-- Calcula o valor faturado
+				VAR Volume = [EMISSAO_FAT LIQ KG]
+				VAR Financeiro = [EMISSAO_FAT LIQ MIL/R$]
+				VAR FinanceiroRs = [EMISSAO_FAT LIQ R$]
+				VAR Ton = [EMISSAO_FAT LIQ TON]
+				VAR Caixa = [EMISSAO_FAT LIQ CX]
+				RETURN
+				    SWITCH (
+				        SELECTEDVALUE ( TAB_AUX_MODO_VISUALIZACAO_2[Categoria] ),
+				        "FIN/MIL", Financeiro,
+				        "FIN/R$", FinanceiroRs,
+				        "TON.", Ton,
+				        "KG", Volume,
+				        "CAIXA", Caixa,
+				        Financeiro -- Seta Financeiro como padrão
+				    )
+			formatString: #,0
+			lineageTag: 78f1032a-c2cd-4357-a5c0-f369f0dc473b
+
+			annotation PBI_FormatHint = {"isDecimal":true}
+
+		measure 'FAT LIQ REAL CAIXA' = ```
+				
+				SUMX(
+				    MDB_DS_LOG_FATUR_LT_CLIENTE,
+				    DIVIDE(
+				        MDB_DS_LOG_FATUR_LT_CLIENTE[QTD_VENDA_KG], 
+				        MAX(MDB_D_PRODUTO[QTDE_PESO_LIQ]), 
+				        0
+				    )
+				)
+				```
+			formatString: #,0
+			lineageTag: bbd12c83-8ebb-488c-9dba-ea690e392469
+
+			changedProperty = IsHidden
+
+			annotation PBI_FormatHint = {"isDecimal":true}
+
+		measure 'FAT LIQ REAL KG' = ```
+				
+				IF (
+				    [ModoTendencia] = 1,
+				    DIVIDE(
+				        CALCULATE(
+				            SUM ( MDB_DS_LOG_FATUR_LT_CLIENTE[QTD_VENDA_KG] ),
+				            ALL ( MDB_D_TEMPO )
+				        ),
+				        [FatoCorrecaoDiasCorridos], 
+				        0
+				    ),
+				    SUM ( MDB_DS_LOG_FATUR_LT_CLIENTE[QTD_VENDA_KG] )
+				)
+				```
+			formatString: #,0
+			lineageTag: 29b82ec8-5fb0-4c69-9e96-d436897ce7d3
+
+			changedProperty = IsHidden
+
+			annotation PBI_FormatHint = {"isDecimal":true}
+
+		measure 'FAT LIQ REAL MIL/R$' = ```
+				
+				IF (
+				    [ModoTendencia] = 1,
+				    DIVIDE(
+				        CALCULATE(
+				            SUM ( MDB_DS_LOG_FATUR_LT_CLIENTE[VAL_FATUR_LIQUIDO_FINANC] ),
+				            ALL ( MDB_D_TEMPO )
+				        ),
+				        [FatoCorrecaoDiasCorridos], 
+				        0
+				    ),
+				    DIVIDE(
+				        SUM ( MDB_DS_LOG_FATUR_LT_CLIENTE[VAL_FATUR_LIQUIDO_FINANC] ), 
+				        1000, 
+				        0
+				    )
+				)
+				```
+			lineageTag: b6a3fd21-a90f-4d84-afb6-707caa3135a8
+
+			changedProperty = FormatString
+
+			changedProperty = IsHidden
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure 'FAT LIQ REAL MIL/R$ (DIAS CORRIDOS)' =
+				
+				VAR FatuReaTon = DIVIDE([FAT LIQ REAL MIL/R$],[FatoCorrecaoDiasCorridos],0)
+				
+				RETURN
+				FatuReaTon
+			formatString: #,0.00
+			lineageTag: 872878a8-8039-4dba-85f4-6d24d90112ac
+
+			changedProperty = IsHidden
+
+			changedProperty = FormatString
+
+		measure 'FAT LIQ REAL TON' =
+				
+				IF (
+				    [ModoTendencia] = 1,
+				    DIVIDE(
+				        DIVIDE(
+				            CALCULATE(
+				                SUM ( MDB_DS_LOG_FATUR_LT_CLIENTE[QTD_VENDA_KG] ),
+				                ALL ( MDB_D_TEMPO )
+				            ),
+				            [FatoCorrecaoDiasCorridos],
+				            0
+				        ),
+				        1000,
+				        0
+				    ),
+				    DIVIDE(
+				        SUM ( MDB_DS_LOG_FATUR_LT_CLIENTE[QTD_VENDA_KG] ),
+				        1000,
+				        0
+				    )
+				)
+			formatString: #,0.00
+			lineageTag: c859da34-4ecc-4e88-b6ef-d59ad8a5eab5
+
+			changedProperty = IsHidden
+
+			changedProperty = FormatString
+
+		measure 'FAT LIQ REAL TON (DIAS CORRIDOS)' =
+				
+				var ClientePositivo = DIVIDE([FAT LIQ REAL TON] ,[FatoCorrecaoDiasCorridos],0)
+				
+				RETURN
+				ClientePositivo
+			formatString: #,0
+			lineageTag: 8624c2b7-f3ff-400e-a68f-ac3d423d16ce
+
+			changedProperty = IsHidden
+
+			changedProperty = FormatString
+
+			annotation PBI_FormatHint = {"isDecimal":true}
+
+		measure FatoCorrecaoDiasCorridos =
+				
+				VAR mes =
+				    MAX ( MDB_D_TEMPO[NUM_MES_ANO] )
+				VAR qtdDiasCorridos =
+				    CALCULATE (
+				        MAX ( MDB_D_TEMPO[QTD_DIAS_UTEIS_CORRIDOS_COM] ),
+				        FILTER (
+				            ALL ( MDB_D_TEMPO ),
+				            MDB_D_TEMPO[DATA_DIA] <= TODAY ()
+				                && mes = MDB_D_TEMPO[NUM_MES_ANO]
+				        )
+				    )
+				VAR qtdDiasCorridosTotais =
+				    CALCULATE (
+				        MAX ( MDB_D_TEMPO[QTD_DIAS_UTEIS_TOTAIS_COM] ),
+				        MDB_D_TEMPO[DATA_DIA] <= TODAY (),
+				        mes = MDB_D_TEMPO[NUM_MES_ANO]
+				    )
+				RETURN
+				    DIVIDE ( qtdDiasCorridos, qtdDiasCorridosTotais, 0 )
+			lineageTag: a67718da-340f-4ee9-b3fd-af8ab0d835d3
+
+			changedProperty = IsHidden
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure 'MERCADOR META TON' = DIVIDE(sum(MDB_DS_META_MERCADOR[VAL_KG]),1000)
+			formatString: #,0.00
+			lineageTag: 06660089-0a01-486c-922b-e404b3e43ade
+
+			changedProperty = FormatString
+
+			changedProperty = IsHidden
+
+		measure MktShare_Dist_Num_MDB = ```
+				
+				CALCULATE(
+				    AVERAGE(MDB_NIELSEN_RETAIL[DIST_NUM_REACH]), 
+				    MDB_NIELSEN_RETAIL[FABRICANTE]="MDIAS", 
+				    MDB_NIELSEN_RETAIL[MARCA]=".TODAS AS MARCAS"
+				)
+				```
+			lineageTag: 5199fec6-010b-464f-a59e-fbc347c7d7d5
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure MktShare_Dist_Pond_MDB = ```
+				
+				CALCULATE(
+				    AVERAGE(MDB_NIELSEN_RETAIL[DIST_POND_REACH]), 
+				    MDB_NIELSEN_RETAIL[FABRICANTE]="MDIAS", 
+				    MDB_NIELSEN_RETAIL[MARCA]=".TODAS AS MARCAS"
+				)
+				```
+			lineageTag: 020b781b-8d82-46db-a064-30abf507d7da
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure MktShare_Indice_Preco_KG_MDB = ```
+				
+				DIVIDE([MktShare_R$/KG_MDB], [MktShare_R$/KG_Total])*100
+				
+				```
+			lineageTag: ce6d8c80-8fa8-405e-8eff-30bed75ab54f
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure MktShare_Indice_Preco_Unid_MDB = DIVIDE([MktShare_R$/Unid_MDB],[MktShare_R$/Unid_Total])*100
+			lineageTag: fddc0a4d-fc75-47b7-8c9a-0e141be86f1f
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure MktShare_MarketShare_MDB_Valor = DIVIDE([MktShare_Vendas_Valor_MDB], [MktShare_Vendas_Valor_Total])*100
+			lineageTag: 5917bbba-8ff9-4436-b462-6e3d75726147
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure MktShare_MarketShare_MDB_Volume = DIVIDE([MktShare_Vendas_Vol_MDB],[MktShare_Vendas_Vol_Total])*100
+			lineageTag: 60848b75-da9d-4c17-9637-5189935aab84
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure MktShare_Metrica_Selecionada =
+				
+				SWITCH(
+				    SELECTEDVALUE(TAB_AUX_METRICAS_MKTSHARE[Metricas]),
+				    "Market Share", [MktShare_MarketShare_MDB_Valor],
+				    "Price Index", [MktShare_Indice_Preco_Unid_MDB],
+				    "Valor Unitário", [MktShare_R$/Unid_MDB],
+				    BLANK()
+				)
+			lineageTag: 32ca91f5-e940-457d-8eeb-27b9d8fb37bd
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure MktShare_Metrica_Selecionada_KG =
+				
+				SWITCH(
+				    SELECTEDVALUE(TAB_AUX_METRICAS_MKTSHARE[Metricas]),
+				    "Market Share", [MktShare_MarketShare_MDB_Volume],
+				    "Price Index", [MktShare_Indice_Preco_KG_MDB],
+				    "Valor Unitário", [MktShare_R$/KG_MDB],
+				    BLANK()
+				)
+			lineageTag: 9c97f33c-79fc-401f-a35b-4e1d79e4a6e6
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure MktShare_R$/KG_MDB = ```
+				
+				DIVIDE(
+				    CALCULATE(
+				        SUM(MDB_NIELSEN_RETAIL[VENDAS_EM_VALOR]), 
+				        MDB_NIELSEN_RETAIL[MARCA]=".TODAS AS MARCAS", 
+				        MDB_NIELSEN_RETAIL[FABRICANTE]="MDIAS"
+				    ), 
+				    CALCULATE(
+				        SUM(MDB_NIELSEN_RETAIL[VENDAS_EM_VOLUME]), 
+				        MDB_NIELSEN_RETAIL[MARCA]=".TODAS AS MARCAS", 
+				        MDB_NIELSEN_RETAIL[FABRICANTE]="MDIAS"
+				    )
+				)
+				```
+			lineageTag: bd78c096-3063-4459-bb1c-f51be152e278
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure MktShare_R$/KG_Total = ```
+				
+				DIVIDE(
+				    CALCULATE(
+				        SUM(MDB_NIELSEN_RETAIL[VENDAS_EM_VALOR]), 
+				        MDB_NIELSEN_RETAIL[FABRICANTE]=".TODOS OS FABRICANTES"
+				    ), 
+				    CALCULATE(
+				        SUM(MDB_NIELSEN_RETAIL[VENDAS_EM_VOLUME]), 
+				        MDB_NIELSEN_RETAIL[FABRICANTE]=".TODOS OS FABRICANTES"
+				    )
+				)
+				```
+			lineageTag: 2a8500fd-1a6c-49aa-9087-622a8cb6b973
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure MktShare_R$/Unid_MDB = ```
+				
+				DIVIDE(
+				    CALCULATE(
+				        SUM(MDB_NIELSEN_RETAIL[VENDAS_EM_VALOR]), 
+				        MDB_NIELSEN_RETAIL[MARCA]=".TODAS AS MARCAS", 
+				        MDB_NIELSEN_RETAIL[FABRICANTE]="MDIAS"
+				    ), 
+				    CALCULATE(
+				        SUM(MDB_NIELSEN_RETAIL[VENDAS_UNIDADE]), 
+				        MDB_NIELSEN_RETAIL[MARCA]=".TODAS AS MARCAS", 
+				        MDB_NIELSEN_RETAIL[FABRICANTE]="MDIAS"
+				    )
+				)
+				```
+			lineageTag: ee3970b9-03eb-4071-8e9b-5b946872e545
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure MktShare_R$/Unid_Total = ```
+				
+				DIVIDE(
+				    CALCULATE(
+				        SUM(MDB_NIELSEN_RETAIL[VENDAS_EM_VALOR]), 
+				        MDB_NIELSEN_RETAIL[FABRICANTE]=".TODOS OS FABRICANTES"
+				    ), 
+				    CALCULATE(
+				        SUM(MDB_NIELSEN_RETAIL[VENDAS_UNIDADE]), 
+				        MDB_NIELSEN_RETAIL[FABRICANTE]=".TODOS OS FABRICANTES"
+				    )
+				)
+				```
+			lineageTag: 42329399-147b-4403-998f-83fbc11817d9
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure MktShare_Share_In_Handlers = ```
+				
+				DIVIDE(
+				    DIVIDE([MktShare_MarketShare_MDB_Valor],100),
+				    CALCULATE(
+				        AVERAGE(MDB_NIELSEN_RETAIL[DIST_POND_REACH]), 
+				        MDB_NIELSEN_RETAIL[FABRICANTE]="MDIAS"
+				    )
+				)*100
+				```
+			lineageTag: e9b14aeb-348a-4e4f-8d7f-1989414388dc
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure MktShare_Vendas_Valor_MDB = ```
+				
+				CALCULATE(
+				    SUM(MDB_NIELSEN_RETAIL[VENDAS_EM_VALOR]), 
+				    MDB_NIELSEN_RETAIL[FABRICANTE]="MDIAS", 
+				    MDB_NIELSEN_RETAIL[SUBMARCA]=".TODAS AS SUBMARCAS"
+				)
+				```
+			formatString: #,0.00
+			lineageTag: 6fd411fc-673e-4daa-9178-5c4b4d64290e
+
+		measure MktShare_Vendas_Valor_Total = ```
+				
+				CALCULATE(
+				    SUM(MDB_NIELSEN_RETAIL[VENDAS_EM_VALOR]), 
+				    MDB_NIELSEN_RETAIL[FABRICANTE]=".TODOS OS FABRICANTES",
+				    MDB_NIELSEN_RETAIL[MARCA]=".TODAS AS MARCAS"
+				)
+				```
+			lineageTag: ed83ceff-57f4-47e3-92fd-c5c385662629
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure MktShare_Vendas_Vol_MDB = ```
+				
+				CALCULATE(
+				    SUM(MDB_NIELSEN_RETAIL[VENDAS_EM_VOLUME]), 
+				    MDB_NIELSEN_RETAIL[FABRICANTE]="MDIAS", 
+				    MDB_NIELSEN_RETAIL[SUBMARCA]=".TODAS AS SUBMARCAS"
+				)
+				```
+			formatString: #,0.00
+			lineageTag: 8cce1016-aeb9-4787-b208-9361d0bb02a6
+
+		measure MktShare_Vendas_Vol_Total = ```
+				
+				CALCULATE(
+				    SUM(MDB_NIELSEN_RETAIL[VENDAS_EM_VOLUME]), 
+				    MDB_NIELSEN_RETAIL[FABRICANTE]=".TODOS OS FABRICANTES",
+				    MDB_NIELSEN_RETAIL[MARCA]=".TODAS AS MARCAS"
+				)
+				```
+			lineageTag: 2ebd8b70-fa2e-45a9-9dac-278e15eb23cc
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure ModoTendencia =
+				
+				SWITCH ( SELECTEDVALUE ( TAB_MODO_TENDENCIA[Tendencia] ), 1, 1, 0, 0 )
+			formatString: 0
+			lineageTag: dedc34ac-06ac-4af1-894f-4e9ce271e814
+
+			changedProperty = IsHidden
+
+		measure 'ORCAMENTO REAL MIL/R$' = DIVIDE(SUM(TAB_ORCAMENTO[VAL_RECEITA_LIQUIDA_DD]),1000)
+			formatString: #,0
+			lineageTag: 64e78994-8010-4445-b5b2-59f68d36a610
+
+			changedProperty = IsHidden
+
+		measure 'ORCAMENTO REAL TON' = DIVIDE(SUM(TAB_ORCAMENTO[QTD_LIQUIDO]),1000)
+			formatString: #,0
+			lineageTag: 6450f6bf-ff7e-4ad5-a096-073079abc69e
+
+			changedProperty = IsHidden
+
+		measure PI_Indice =
+				
+				DIVIDE
+				(
+				[PI_Indice_Num_Index]
+				,
+				[PI_Indice_Den_Index]
+				,
+				BLANK
+				())
+			lineageTag: 403fdf57-9bef-4166-947d-7b6f54ec42b2
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure PI_Indice_Den =
+				VAR valor = [PI_Vendas_Valor_Global]
+				VAR vol = [PI_Vendas_Unidade_Global_V2]
+				RETURN
+				DIVIDE(valor,vol,0)
+			lineageTag: 155adf9e-e612-4f76-9b28-3d021620b61e
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure PI_Indice_Den_Index = ```
+				
+				VAR valor = [PI_Vendas_Valor_Global]
+				VAR vol = [PI_Vendas_Volume_Global]
+				 
+				RETURN
+				DIVIDE(valor,vol,0)
+				```
+			lineageTag: a61f8aa3-6db8-4d39-909e-8014b265419d
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure PI_Indice_Num =
+				VAR valor = [PI_Vendas_Valor]
+				VAR vol = [PI_Vendas_Unidades]
+				RETURN
+				DIVIDE(valor,vol,0)
+			lineageTag: 14d6406f-4989-421e-9f53-766117a3a84a
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure PI_Indice_Num_Index = ```
+				
+				VAR valor = [PI_Vendas_Valor]
+				VAR vol = [PI_Vendas_Volume]
+				 
+				RETURN
+				DIVIDE(valor,vol,0)
+				```
+			lineageTag: bd85bf8b-6a60-4331-a736-fc9140bdce51
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure PI_Vendas_Unidade_Global_V2 = ```
+				
+				VAR padrao_biscoitos = 
+				CALCULATE(
+				         SUM(MDB_NIELSEN_SCANTRACK[VENDAS_UNIDADES]),
+				        MDB_NIELSEN_SCANTRACK[CANAL] IN {"CASH","AS"},
+				        MDB_NIELSEN_SCANTRACK[LOCAL] IN {"PERNAMBUCO","PARAÍBA","ALAGOAS","RIO GRANDE DO NORTE","CEARÁ","PIAUÍ","MARANHÃO","BAHIA","SERGIPE","SÃO PAULO","RIO DE JANEIRO","ESPÍRITO SANTO","MINAS GERAIS","PARANÁ","SANTA CATARINA","RIO GRANDE DO SUL","DISTRITO FEDERAL","GOIÁS","MATO GROSSO","MATO GROSSO DO SUL","NORTE"},
+				         ALL(MDB_NIELSEN_SCANTRACK[FABRICANTE], MDB_NIELSEN_SCANTRACK[MARCA], MDB_NIELSEN_SCANTRACK[SUBMARCA], MDB_NIELSEN_SCANTRACK[INT_DE_PESO], MDB_NIELSEN_SCANTRACK[ITEM], MDB_NIELSEN_SCANTRACK[DESCRICAO_ITEM])
+				    )
+				RETURN
+				padrao_biscoitos
+				```
+			lineageTag: 78587f51-f3ed-49a3-8aa4-e1fbbbba27f7
+
+		measure PI_Vendas_Unidades = ```
+				
+				/*VAR vol_biscoito = */ 
+				CALCULATE(
+				     SUM(MDB_NIELSEN_SCANTRACK[VENDAS_UNIDADES]),
+				     /*MDB_NIELSEN_SCANTRACK[GRUPO_NEGOCIO]="BISCOITOS",*/
+				    MDB_NIELSEN_SCANTRACK[LOCAL] IN {"PERNAMBUCO","PARAÍBA","ALAGOAS","RIO GRANDE DO NORTE","CEARÁ","PIAUÍ","MARANHÃO","BAHIA","SERGIPE","SÃO PAULO","RIO DE JANEIRO","ESPÍRITO SANTO","MINAS GERAIS","PARANÁ","SANTA CATARINA","RIO GRANDE DO SUL","DISTRITO FEDERAL","GOIÁS","MATO GROSSO","MATO GROSSO DO SUL","NORTE"}
+				)
+				```
+			lineageTag: e981630b-8c1d-45de-acc8-e3128f42f7cc
+
+		measure PI_Vendas_Valor = ```
+				
+				/*VAR val_biscoito =  */
+				CALCULATE(
+				    SUM(MDB_NIELSEN_SCANTRACK[VENDAS_EM_VALOR]),
+				    /*MDB_NIELSEN_SCANTRACK[GRUPO_NEGOCIO]="BISCOITOS",*/
+				    MDB_NIELSEN_SCANTRACK[LOCAL] IN {"PERNAMBUCO","PARAÍBA","ALAGOAS","RIO GRANDE DO NORTE","CEARÁ","PIAUÍ","MARANHÃO","BAHIA","SERGIPE","SÃO PAULO","RIO DE JANEIRO","ESPÍRITO SANTO","MINAS GERAIS","PARANÁ","SANTA CATARINA","RIO GRANDE DO SUL","DISTRITO FEDERAL","GOIÁS","MATO GROSSO","MATO GROSSO DO SUL","NORTE"}
+				)
+				
+				/*VAR val_outros =  
+				CALCULATE(
+				    SUM(MDB_NIELSEN_SCANTRACK[VENDAS_EM_VALOR]),
+				    MDB_NIELSEN_SCANTRACK[GRUPO_NEGOCIO] = "MASSAS",
+				    MDB_NIELSEN_SCANTRACK[CANAL] IN {"CASH","AS"},
+				    MDB_NIELSEN_SCANTRACK[LOCAL] IN {"PERNAMBUCO","PARAÍBA","ALAGOAS","RIO GRANDE DO NORTE","CEARÁ","PIAUÍ","MARANHÃO","BAHIA","SERGIPE","SÃO PAULO","RIO DE JANEIRO","ESPÍRITO SANTO","MINAS GERAIS","PARANÁ","SANTA CATARINA","RIO GRANDE DO SUL","DISTRITO FEDERAL","GOIÁS","MATO GROSSO","MATO GROSSO DO SUL","NORTE"}
+				)
+				
+				RETURN
+				SWITCH(
+				    TRUE(),
+				    SELECTEDVALUE(TAB_AUX_CATEGORIA_DOH[Categoria_DOH])="BISCOITOS",val_biscoito,
+				    SELECTEDVALUE(TAB_AUX_CATEGORIA_DOH[Categoria_DOH])="MASSAS",val_outros,
+				    BLANK()
+				)
+				*/
+				```
+			lineageTag: 83323159-1abe-491d-b590-f71fba3aaab9
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure PI_Vendas_Valor_Global = ```
+				
+				VAR padrao_biscoitos = 
+				CALCULATE(
+				        SUM(MDB_NIELSEN_SCANTRACK[VENDAS_EM_VALOR]),
+				        MDB_NIELSEN_SCANTRACK[CANAL] IN {"CASH","AS"},
+				        MDB_NIELSEN_SCANTRACK[LOCAL] IN {"PERNAMBUCO","PARAÍBA","ALAGOAS","RIO GRANDE DO NORTE","CEARÁ","PIAUÍ","MARANHÃO","BAHIA","SERGIPE","SÃO PAULO","RIO DE JANEIRO","ESPÍRITO SANTO","MINAS GERAIS","PARANÁ","SANTA CATARINA","RIO GRANDE DO SUL","DISTRITO FEDERAL","GOIÁS","MATO GROSSO","MATO GROSSO DO SUL","NORTE"},
+				        ALL(MDB_NIELSEN_SCANTRACK[FABRICANTE], MDB_NIELSEN_SCANTRACK[MARCA], MDB_NIELSEN_SCANTRACK[SUBMARCA], MDB_NIELSEN_SCANTRACK[INT_DE_PESO], MDB_NIELSEN_SCANTRACK[ITEM], MDB_NIELSEN_SCANTRACK[DESCRICAO_ITEM])
+				    )
+				
+				VAR valor_biscoitos = 
+				IF(
+				    padrao_biscoitos = 0,
+				    -- If the result is 0, use the alternative calculation
+				    CALCULATE(
+				        SUM(MDB_NIELSEN_SCANTRACK_SUMARIZADA[VENDAS_EM_VALOR]),
+				        MDB_NIELSEN_SCANTRACK_SUMARIZADA[SEGMENTO]<>".TODOS OS SEGMENTOS",
+				        MDB_NIELSEN_SCANTRACK_SUMARIZADA[CANAL] IN {"CASH","AS"},
+				        MDB_NIELSEN_SCANTRACK_SUMARIZADA[LOCAL] IN {"PERNAMBUCO","PARAÍBA","ALAGOAS","RIO GRANDE DO NORTE","CEARÁ","PIAUÍ","MARANHÃO","BAHIA","SERGIPE","SÃO PAULO","RIO DE JANEIRO","ESPÍRITO SANTO","MINAS GERAIS","PARANÁ","SANTA CATARINA","RIO GRANDE DO SUL","DISTRITO FEDERAL","GOIÁS","MATO GROSSO","MATO GROSSO DO SUL","NORTE"},
+				        MDB_NIELSEN_SCANTRACK_SUMARIZADA[FABRICANTE] = ".TODOS OS FABRICANTES",
+				        MDB_NIELSEN_SCANTRACK_SUMARIZADA[MARCA] = ".TODAS AS MARCAS",
+				        MDB_NIELSEN_SCANTRACK_SUMARIZADA[SUBMARCA] = ".TODAS AS SUBMARCAS",
+				        MDB_NIELSEN_SCANTRACK_SUMARIZADA[INT_DE_PESO] = ".TODOS OS INTERVALOS DE PESO",
+				        MDB_NIELSEN_SCANTRACK_SUMARIZADA[ITEM] = ".TODOS OS ITENS",
+				        ALL(MDB_NIELSEN_SCANTRACK_SUMARIZADA[FABRICANTE], MDB_NIELSEN_SCANTRACK_SUMARIZADA[MARCA], MDB_NIELSEN_SCANTRACK_SUMARIZADA[SUBMARCA], MDB_NIELSEN_SCANTRACK_SUMARIZADA[INT_DE_PESO], MDB_NIELSEN_SCANTRACK_SUMARIZADA[ITEM], MDB_NIELSEN_SCANTRACK_SUMARIZADA[DESCRICAO_ITEM])
+				    ),
+				    -- Otherwise, return the original calculation
+				    padrao_biscoitos
+				)
+				
+				RETURN
+				padrao_biscoitos
+				```
+			lineageTag: ebd4ae36-8a73-4767-bfcb-bece7c951cda
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure PI_Vendas_Volume = ```
+				
+				/*VAR vol_biscoito = */ 
+				CALCULATE(
+				    SUM(MDB_NIELSEN_SCANTRACK[VENDAS_EM_VOLUME]),
+				    /*MDB_NIELSEN_SCANTRACK[GRUPO_NEGOCIO]="BISCOITOS",*/
+				    MDB_NIELSEN_SCANTRACK[LOCAL] IN {"PERNAMBUCO","PARAÍBA","ALAGOAS","RIO GRANDE DO NORTE","CEARÁ","PIAUÍ","MARANHÃO","BAHIA","SERGIPE","SÃO PAULO","RIO DE JANEIRO","ESPÍRITO SANTO","MINAS GERAIS","PARANÁ","SANTA CATARINA","RIO GRANDE DO SUL","DISTRITO FEDERAL","GOIÁS","MATO GROSSO","MATO GROSSO DO SUL","NORTE"}
+				)
+				/*
+				VAR vol_outros =  
+				CALCULATE(
+				    SUM(MDB_NIELSEN_SCANTRACK[VENDAS_EM_VOLUME]),
+				    MDB_NIELSEN_SCANTRACK[GRUPO_NEGOCIO] = "MASSAS",
+				    MDB_NIELSEN_SCANTRACK[LOCAL] IN {"PERNAMBUCO","PARAÍBA","ALAGOAS","RIO GRANDE DO NORTE","CEARÁ","PIAUÍ","MARANHÃO","BAHIA","SERGIPE","SÃO PAULO","RIO DE JANEIRO","ESPÍRITO SANTO","MINAS GERAIS","PARANÁ","SANTA CATARINA","RIO GRANDE DO SUL","DISTRITO FEDERAL","GOIÁS","MATO GROSSO","MATO GROSSO DO SUL","NORTE"}
+				)
+				
+				RETURN
+				SWITCH(
+				    TRUE(),
+				    SELECTEDVALUE(TAB_AUX_CATEGORIA_DOH[Categoria_DOH])="BISCOITOS",vol_biscoito,
+				    SELECTEDVALUE(TAB_AUX_CATEGORIA_DOH[Categoria_DOH])="MASSAS",vol_outros,
+				    BLANK()
+				)
+				*/
+				```
+			lineageTag: d7ea8b74-098f-4cdd-a047-4eda6757d7e1
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure PI_Vendas_Volume_Global = ```
+				
+				VAR padrao_biscoitos = 
+				CALCULATE(
+				        SUM(MDB_NIELSEN_SCANTRACK[VENDAS_EM_VOLUME]),
+				        MDB_NIELSEN_SCANTRACK[CANAL] IN {"CASH","AS"},
+				        MDB_NIELSEN_SCANTRACK[LOCAL] IN {"PERNAMBUCO","PARAÍBA","ALAGOAS","RIO GRANDE DO NORTE","CEARÁ","PIAUÍ","MARANHÃO","BAHIA","SERGIPE","SÃO PAULO","RIO DE JANEIRO","ESPÍRITO SANTO","MINAS GERAIS","PARANÁ","SANTA CATARINA","RIO GRANDE DO SUL","DISTRITO FEDERAL","GOIÁS","MATO GROSSO","MATO GROSSO DO SUL","NORTE"},
+				        ALL(MDB_NIELSEN_SCANTRACK[FABRICANTE], MDB_NIELSEN_SCANTRACK[MARCA], MDB_NIELSEN_SCANTRACK[SUBMARCA], MDB_NIELSEN_SCANTRACK[INT_DE_PESO], MDB_NIELSEN_SCANTRACK[ITEM], MDB_NIELSEN_SCANTRACK[DESCRICAO_ITEM])
+				    )
+				
+				VAR valor_biscoitos = 
+				IF(
+				    padrao_biscoitos = 0,
+				    -- If the result is 0, use the alternative calculation
+				    CALCULATE(
+				        SUM(MDB_NIELSEN_SCANTRACK_SUMARIZADA[VENDAS_EM_VOLUME]),
+				        MDB_NIELSEN_SCANTRACK_SUMARIZADA[SEGMENTO]<>".TODOS OS SEGMENTOS",
+				        MDB_NIELSEN_SCANTRACK_SUMARIZADA[CANAL] IN {"CASH","AS"},
+				        MDB_NIELSEN_SCANTRACK_SUMARIZADA[LOCAL] IN {"PERNAMBUCO","PARAÍBA","ALAGOAS","RIO GRANDE DO NORTE","CEARÁ","PIAUÍ","MARANHÃO","BAHIA","SERGIPE","SÃO PAULO","RIO DE JANEIRO","ESPÍRITO SANTO","MINAS GERAIS","PARANÁ","SANTA CATARINA","RIO GRANDE DO SUL","DISTRITO FEDERAL","GOIÁS","MATO GROSSO","MATO GROSSO DO SUL","NORTE"},
+				        MDB_NIELSEN_SCANTRACK_SUMARIZADA[FABRICANTE] = ".TODOS OS FABRICANTES",
+				        MDB_NIELSEN_SCANTRACK_SUMARIZADA[MARCA] = ".TODAS AS MARCAS",
+				        MDB_NIELSEN_SCANTRACK_SUMARIZADA[SUBMARCA] = ".TODAS AS SUBMARCAS",
+				        MDB_NIELSEN_SCANTRACK_SUMARIZADA[INT_DE_PESO] = ".TODOS OS INTERVALOS DE PESO",
+				        MDB_NIELSEN_SCANTRACK_SUMARIZADA[ITEM] = ".TODOS OS ITENS",
+				        ALL(MDB_NIELSEN_SCANTRACK_SUMARIZADA[FABRICANTE], MDB_NIELSEN_SCANTRACK_SUMARIZADA[MARCA], MDB_NIELSEN_SCANTRACK_SUMARIZADA[SUBMARCA], MDB_NIELSEN_SCANTRACK_SUMARIZADA[INT_DE_PESO], MDB_NIELSEN_SCANTRACK_SUMARIZADA[ITEM], MDB_NIELSEN_SCANTRACK_SUMARIZADA[DESCRICAO_ITEM])
+				    ),
+				    -- Otherwise, return the original calculation
+				    padrao_biscoitos
+				)
+				
+				RETURN
+				padrao_biscoitos
+				```
+			lineageTag: 80d12c69-ffb5-458f-8853-06b0ed0feb71
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure PPC_Pond = AVERAGE(TAB_GABARITO_SHARE[PPC Ponderado])
+			lineageTag: f33f618d-abd6-4c96-8a99-e043f6fe4a6a
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure PPC_Promo = AVERAGE(TAB_GABARITO_SHARE[PPC Promo corrigido])
+			lineageTag: e807be76-c575-42ae-848b-05d99e200733
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure PPC_Regular = AVERAGE(TAB_GABARITO_SHARE[PPC Regular])
+			lineageTag: 9e23a4a9-3524-4301-906a-37ecd8507d86
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure 'PRECO MEDIO FAT LIQ REAL' =
+				
+				DIVIDE ( [FAT LIQ REAL MIL/R$], [FAT LIQ REAL TON], BLANK () )
+			lineageTag: 0d262dcd-2e94-4623-93a4-92bb9a733dc9
+
+			changedProperty = IsHidden
+
+		measure RV_CarteiraAbertaHoje = ```
+				
+				-- Calcula o valor da carteira aberta até o dia de hoje no mês filtrado
+				CALCULATE (
+				    [RV_CarteiraTotal],
+				    MDB_DS_LOG_PEDIDOS_PENDENTES[TP_CARTEIRA_ATUAL] = "1"
+				)
+				/*[RV_CarteiraMesCorrente] - [RV_CarteiraFuturaMesCorrente]*/
+				/*
+				VAR MesCorrente = DATE( YEAR(UTCTODAY()), MONTH(UTCTODAY()), 1)
+				VAR DiaAtual = UTCTODAY()
+				    
+				VAR DiaAtual = max(MDB_D_TEMPO[DATA_DIA])--UTCTODAY()
+				VAR MesCorrente = DATE( YEAR(DiaAtual), MONTH(DiaAtual), 1)
+				VAR UltimoMes = DATE( YEAR(UTCTODAY()), MONTH(UTCTODAY()), 1)
+				VAR DiaFiltro_2 =
+				    MAX ( MDB_D_TEMPO[DATA_DIA] )
+				VAR MesCorrente_2 =
+				    DATE ( YEAR ( DiaFiltro_2 ), ( MONTH ( DiaFiltro_2 ) + 1 ), 1 ) - 1
+				VAR DiaAtual_2 = DiaFiltro_2 + 1
+				VAR ValorCarteira = 
+				    CALCULATE(
+				        [RV_CarteiraTotal],
+				        FILTER(
+				            MDB_DS_LOG_PEDIDOS_PENDENTES,
+				                IF(
+				                    MDB_DS_LOG_PEDIDOS_PENDENTES[QTD_REAGENDAMENTO] > 0,
+				                    MDB_DS_LOG_PEDIDOS_PENDENTES[DATA_EXPEDICAO_AJUSTADO], 
+				                    MDB_DS_LOG_PEDIDOS_PENDENTES[DATA_EXPEDICAO]
+				                )
+				           >= MesCorrente
+				        ),
+				        FILTER(
+				            MDB_DS_LOG_PEDIDOS_PENDENTES,
+				                IF(
+				                    MDB_DS_LOG_PEDIDOS_PENDENTES[QTD_REAGENDAMENTO] > 0,
+				                    MDB_DS_LOG_PEDIDOS_PENDENTES[DATA_EXPEDICAO_AJUSTADO], 
+				                    MDB_DS_LOG_PEDIDOS_PENDENTES[DATA_EXPEDICAO]
+				                )
+				           <= DiaAtual
+				        )
+				
+				    )
+				
+				
+				VAR ValorCarteira2 = 
+				    CALCULATE (
+				        [RV_CarteiraTotal],
+				        FILTER (
+				            MDB_DS_LOG_PEDIDOS_PENDENTES,
+				            OR (
+				                MDB_DS_LOG_PEDIDOS_PENDENTES[DATA_EXPEDICAO_AJUSTADO] >= DiaAtual_2,
+				                MDB_DS_LOG_PEDIDOS_PENDENTES[DATA_EXPEDICAO] >= DiaAtual_2
+				            )
+				        ),
+				        FILTER (
+				            MDB_DS_LOG_PEDIDOS_PENDENTES,
+				            OR (
+				                MDB_DS_LOG_PEDIDOS_PENDENTES[DATA_EXPEDICAO_AJUSTADO] <= MesCorrente_2,
+				                MDB_DS_LOG_PEDIDOS_PENDENTES[DATA_EXPEDICAO] <= MesCorrente_2
+				            )
+				        )
+				    )
+				        
+				    
+				 RETURN
+				    IF(MesCorrente=UltimoMes,ValorCarteira,ValorCarteira+ValorCarteira2)
+				    */
+				```
+			formatString: #,0
+			lineageTag: 6bef65d2-1e00-4fe9-8d9d-23cbf8760d0c
+
+			changedProperty = FormatString
+
+			changedProperty = IsHidden
+
+		measure RV_CarteiraBloqueada = ```
+				
+				VAR Situacao = "BLOQUEADO"
+				
+				VAR PedidosBloqueados =
+				    FILTER(
+				        MDB_DS_LOG_PEDIDOS_PENDENTES, 
+				        MDB_DS_LOG_PEDIDOS_PENDENTES[TP_SITUACAO] = Situacao
+				    )
+				
+				VAR Financeiro = 
+				    DIVIDE(
+				        CALCULATE(
+				            SUM(MDB_DS_LOG_PEDIDOS_PENDENTES[VAL_SALDO]),
+				            PedidosBloqueados
+				        ),
+				        1000,
+				        0
+				    )
+				
+				VAR Volume = 
+				    DIVIDE(
+				        CALCULATE(
+				            SUM(MDB_DS_LOG_PEDIDOS_PENDENTES[QTD_SALDO_KG]),
+				            PedidosBloqueados
+				        ),
+				        1000,
+				        0
+				    )
+				
+				RETURN
+				    IF('01 Medidas'[RV_ModeloVisualizacao] = 1,
+				        Financeiro,
+				        IF('01 Medidas'[RV_ModeloVisualizacao] = 2,
+				            Volume,
+				            BLANK()
+				        )
+				    )
+				```
+			formatString: #,0
+			lineageTag: 72f9b218-2757-4ded-921c-882e52a811ab
+
+			changedProperty = FormatString
+
+			changedProperty = IsHidden
+
+			annotation PBI_FormatHint = {"isDecimal":true}
+
+		measure RV_CarteiraFuturaProxMes =
+				
+				CALCULATE (
+				    [RV_CarteiraTotal],
+				    MDB_DS_LOG_PEDIDOS_PENDENTES[TP_CARTEIRA_ATUAL] = "0",
+				    MDB_DS_LOG_PEDIDOS_PENDENTES[DATA_REFERENCIA]
+				        <> COALESCE (
+				            MDB_DS_LOG_PEDIDOS_PENDENTES[DATA_EXPEDICAO_REFERENCIA],
+				            MDB_DS_LOG_PEDIDOS_PENDENTES[DATA_EXPEDICAO]
+				        )
+				)
+			formatString: #,0
+			lineageTag: c9716085-65ed-49a0-85de-4503309e105c
+
+			changedProperty = FormatString
+
+			changedProperty = IsHidden
+
+		measure RV_CarteiraMesCorrente =
+				
+				[RV_CarteiraTotal] - [RV_CarteiraFuturaProxMes]
+			lineageTag: 56dbaad6-eab0-479c-886f-97829bed1e1b
+
+			changedProperty = IsHidden
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure RV_CarteiraTotal = ```
+				
+				VAR PedidosPendentes =
+				    FILTER(
+				        MDB_DS_LOG_PEDIDOS_PENDENTES, 
+				        MDB_DS_LOG_PEDIDOS_PENDENTES[TP_SITUACAO] IN {"FAT.PARCIAL", "LIBERADO"}
+				    )
+				
+				VAR Financeiro = 
+				    DIVIDE(
+				        CALCULATE(
+				            SUM(MDB_DS_LOG_PEDIDOS_PENDENTES[VAL_SALDO]),
+				            PedidosPendentes
+				        ),
+				        1000,
+				        0
+				    )
+				
+				VAR Volume = 
+				    DIVIDE(
+				        CALCULATE(
+				            SUM(MDB_DS_LOG_PEDIDOS_PENDENTES[QTD_SALDO_KG]),
+				            PedidosPendentes
+				        ),
+				        1000,
+				        0
+				    )
+				
+				RETURN
+				    IF('01 Medidas'[RV_ModeloVisualizacao] = 1,
+				        Financeiro,
+				        IF('01 Medidas'[RV_ModeloVisualizacao] = 2,
+				            Volume,
+				            BLANK()
+				        )
+				    )
+				```
+			formatString: #,0
+			lineageTag: fa1446b2-2c04-4aa6-ab27-92478ae65884
+
+			changedProperty = FormatString
+
+			changedProperty = IsHidden
+
+			annotation PBI_FormatHint = {"isDecimal":true}
+
+		measure RV_Faturado =
+				
+				-- Calcula o valor faturado
+				VAR Volume = [FAT LIQ REAL TON]
+				VAR Financeiro = [FAT LIQ REAL MIL/R$]
+				RETURN
+				    IF (
+				        '01 Medidas'[RV_ModeloVisualizacao] = 1,
+				        Financeiro,
+				        IF ( '01 Medidas'[RV_ModeloVisualizacao] = 2, Volume, BLANK () )
+				    )
+			formatString: #,0
+			lineageTag: e0b6c921-5f94-45b9-81cd-064b304e8535
+
+			changedProperty = FormatString
+
+			changedProperty = IsHidden
+
+			annotation PBI_FormatHint = {"isDecimal":true}
+
+		measure RV_FaturadoDiasCorridos =
+				
+				-- Calcula o valor faturado dias corridos
+				VAR Volume = [FAT LIQ REAL TON (DIAS CORRIDOS)]
+				VAR Financeiro = [FAT LIQ REAL MIL/R$ (DIAS CORRIDOS)]
+				RETURN
+				    IF (
+				        '01 Medidas'[RV_ModeloVisualizacao] = 1,
+				        Financeiro,
+				        IF ( '01 Medidas'[RV_ModeloVisualizacao] = 2, Volume, BLANK () )
+				    )
+			lineageTag: 6381b59f-2e5f-48f7-96a1-fed164e060ad
+
+			changedProperty = IsHidden
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure RV_MetaS&OP =
+				
+				-- Calcula a soma da meta S&OP
+				VAR Financeiro = [S&OP META MIL/R$]
+				VAR Volume = [S&OP META TON]
+				RETURN
+				    IF (
+				        '01 Medidas'[RV_ModeloVisualizacao] = 1,
+				        Financeiro,
+				        IF ( '01 Medidas'[RV_ModeloVisualizacao] = 2, Volume, BLANK () )
+				    )
+			formatString: #,0
+			lineageTag: 800944d0-2ce8-4911-b4c4-90f2ef29972d
+
+			changedProperty = FormatString
+
+			changedProperty = IsHidden
+
+			annotation PBI_FormatHint = {"isDecimal":true}
+
+		measure RV_ModeloVisualizacao =
+				
+				-- Seta a alteração das informação do projeto RV (Relatório de Vendas)
+				SWITCH (
+				    SELECTEDVALUE ( TAB_MODO_VISUALIZACAO[ModoVisualizacao] ),
+				    "Financeiro", 1,
+				    "Volume", 2,
+				    1 -- Seta Financeiro como padrão
+				)
+			formatString: 0
+			lineageTag: da4ac245-aea9-4747-93f1-08087ddffdb0
+
+			changedProperty = IsHidden
+
+		measure RV_Orcado =
+				
+				-- Calcula o valor faturado
+				VAR Volume = [ORCAMENTO REAL TON]
+				VAR Financeiro = [ORCAMENTO REAL MIL/R$]
+				RETURN
+				    IF (
+				        '01 Medidas'[RV_ModeloVisualizacao] = 1,
+				        Financeiro,
+				        IF ( '01 Medidas'[RV_ModeloVisualizacao] = 2, Volume, BLANK () )
+				    )
+			formatString: #,0.00
+			lineageTag: e2fa3ea8-c392-425f-98e8-c358fd0815c9
+
+			changedProperty = FormatString
+
+			changedProperty = IsHidden
+
+		measure RV_PercentilPositivacao =
+				
+				VAR n = [RV_Positivacao]
+				VAR d = [RV_Positivacao_mes_anter]
+				RETURN
+				    DIVIDE ( n, d, 0 ) - 1
+			formatString: 0.00%;-0.00%;0.00%
+			lineageTag: 364c523d-d9ef-4984-ae48-84533545bc1c
+
+			changedProperty = FormatString
+
+			changedProperty = IsHidden
+
+		measure RV_PercentilPrecoMedio =
+				
+				VAR n = [RV_PrecoMedioFaturado]
+				VAR d = [RV_PrecoMedioFaturado_mes_anter]
+				RETURN
+				    DIVIDE ( n, d, 0 ) - 1
+			formatString: 0.00%;-0.00%;0.00%
+			lineageTag: a3bb1107-d4bc-4094-b5a8-1d80b16013a2
+
+			changedProperty = FormatString
+
+			changedProperty = IsHidden
+
+		measure RV_Positivacao =
+				
+				CALCULATE (
+				    DISTINCTCOUNT ( MDB_DS_LOG_FATUR_LT_CLIENTE[ID_CLIENTE] ),
+				    MDB_DS_LOG_FATUR_LT_CLIENTE[VAL_FATUR_BRUTO] > 0
+				)
+			formatString: #,0
+			lineageTag: 06d22ca0-6cfa-4363-b3f1-66484be6f86a
+
+			changedProperty = FormatString
+
+			changedProperty = IsHidden
+
+		measure RV_Positivacao_mes_anter =
+				
+				VAR NUM_RANK_MES_MAX =
+				    MAX ( MDB_D_TEMPO[NUM_RANK_MES] )
+				RETURN
+				    CALCULATE (
+				        [RV_Positivacao],
+				        FILTER ( ALL ( MDB_D_TEMPO ), MDB_D_TEMPO[NUM_RANK_MES] = NUM_RANK_MES_MAX + 1 )
+				    )
+			formatString: #,0
+			lineageTag: b5f3786c-28d7-49dc-b283-e7c83b5c6860
+
+			changedProperty = FormatString
+
+			changedProperty = IsHidden
+
+		measure RV_PrecoMedioFaturado =
+				
+				-- Calcula o valor faturado
+				VAR Volume = [FAT LIQ REAL TON]
+				VAR Financeiro = [FAT LIQ REAL MIL/R$]
+				RETURN
+				    DIVIDE ( Financeiro, Volume, 0 )
+			lineageTag: e5698eaa-7c6e-4b18-bb60-689e6d8dd634
+
+			changedProperty = IsHidden
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure RV_PrecoMedioFaturado_mes_anter =
+				
+				VAR NUM_RANK_MES_MAX =
+				    MAX ( MDB_D_TEMPO[NUM_RANK_MES] )
+				RETURN
+				    CALCULATE (
+				        [RV_PrecoMedioFaturado],
+				        FILTER ( ALL ( MDB_D_TEMPO ), MDB_D_TEMPO[NUM_RANK_MES] = NUM_RANK_MES_MAX + 1 )
+				    )
+			formatString: #,0.00
+			lineageTag: 18204f2b-a48a-428c-bf9d-12218d0fa14f
+
+			changedProperty = FormatString
+
+			changedProperty = IsHidden
+
+		measure 'S&OP META MIL/R$' = ```
+				
+				VAR metaSEOP = DIVIDE(sum(MDB_DS_LOG_DEMANDA_LIQ[VAL_RS]),1000)
+				VAR totalcanal = CALCULATE(DISTINCTCOUNT(TAB_D_CANAL[Canal]),all(TAB_D_CANAL))
+				VAR faturamento = [RV_Faturado]
+				RETURN
+				-- COALESCE(if(count(TAB_D_CANAL[Canal])<totalcanal,0,metaSEOP),0)
+				--if(and(count(TAB_D_CANAL[Canal])<totalcanal,faturamento>0),0,metaSEOP)
+				metaSEOP
+				
+				
+				```
+			formatString: #,0
+			lineageTag: 87a7cbec-d70c-49d7-b186-219790e70983
+
+			changedProperty = FormatString
+
+			changedProperty = IsHidden
+
+			annotation PBI_FormatHint = {"isDecimal":true}
+
+		measure 'S&OP META TON' = ```
+				
+				VAR metaSEOP = DIVIDE(SUM(MDB_DS_LOG_DEMANDA_LIQ[VAL_KG]),1000)
+				VAR totalcanal = CALCULATE(DISTINCTCOUNT(TAB_D_CANAL[Canal]),all(TAB_D_CANAL))
+				VAR faturamento = [RV_Faturado]
+				RETURN
+				--COALESCE(if(count(TAB_D_CANAL[Canal])<totalcanal,0,metaSEOP),0)
+				--if(and(count(TAB_D_CANAL[Canal])<totalcanal,faturamento>0),0,metaSEOP)
+				metaSEOP
+				
+				
+				
+				```
+			lineageTag: 44243c57-de4d-468a-930f-fb37de7c76e1
+
+			changedProperty = IsHidden
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure Sellers_Cobertura_Cidades =
+				
+				COUNTROWS(
+				    FILTER(
+				        SUMMARIZE(
+				            MDB_SELLERS,
+				            MDB_SELLERS[ENDERECO_MUNICIPIO],
+				            MDB_SELLERS[VENDA_TIPO]
+				        ),
+				        [VENDA_TIPO]="SALE"
+				    )
+				)
+			formatString: #,0
+			lineageTag: 0fbc59ff-678a-407d-83a5-96b44196e885
+
+			changedProperty = Name
+
+		measure Sellers_DOH =
+				VAR DataAtual = MIN(MDB_D_TEMPO[Data_max])
+				
+				VAR VCNPJsSELLOUT =
+				    INTERSECT(
+				        VALUES(MDB_SELLERS_DOH[CNPJ_DISTRIBUIDOR]),
+				        VALUES(MDB_SELLERS[CNPJ_DISTRIBUIDOR_CHAVE])
+				    )
+				
+				RETURN
+				
+				IF(
+				    ISINSCOPE(MDB_D_PRODUTO[DESC_TPPROD]),
+				
+				    DIVIDE(
+				        CALCULATE(
+				            SUM(MDB_SELLERS_DOH[VAL_PESO_LIQUIDO_PRODUTO]),
+				            TREATAS(VCNPJsSELLOUT, MDB_D_CLIENTE_C[ID_CLIENTE])
+				        ),
+				        [Sellers_media_3m]
+				    ),
+				
+				    DIVIDE(
+				        SUM(MDB_SELLERS_DOH[VAL_PESO_LIQUIDO_PRODUTO]),
+				        [Sellers_media_3m]
+				    )
+				)
+			lineageTag: 8dab665c-cf88-4f39-908f-c328f50b9d24
+
+		measure Sellers_media_3m =
+				IF(
+				    ISINSCOPE(MDB_D_PRODUTO[DESC_TPPROD]),
+				    VAR DataAtual = MIN(MDB_D_TEMPO[Data_max])
+				    VAR VCNPJsSELLOUT = INTERSECT(
+				        VALUES(MDB_SELLERS_DOH[CNPJ_DISTRIBUIDOR]),
+				        VALUES(MDB_SELLERS[CNPJ_DISTRIBUIDOR_CHAVE])
+				    )
+				    RETURN
+				    DIVIDE(
+				        CALCULATE(
+				            SUM(MDB_SELLERS[PESO_TOTAL_ITEM]),
+				            DATESINPERIOD(MDB_D_TEMPO[DATA_DIA], DataAtual - 1, -3, MONTH),
+				            KEEPFILTERS(FILTER(ALL(MDB_SELLERS), MDB_SELLERS[CNPJ_DISTRIBUIDOR_CHAVE] IN VCNPJsSELLOUT))
+				        ),
+				        90
+				    ),
+				    SUMX(
+				        VALUES(MDB_D_PRODUTO[DESC_TPPROD]),
+				        CALCULATE(
+				            VAR DataAtual = MIN(MDB_D_TEMPO[Data_max])
+				            VAR VCNPJsSELLOUT = INTERSECT(
+				                VALUES(MDB_SELLERS_DOH[CNPJ_DISTRIBUIDOR]),
+				                VALUES(MDB_SELLERS[CNPJ_DISTRIBUIDOR_CHAVE])
+				            )
+				            RETURN
+				            DIVIDE(
+				                CALCULATE(
+				                    SUM(MDB_SELLERS[PESO_TOTAL_ITEM]),
+				                    DATESINPERIOD(MDB_D_TEMPO[DATA_DIA], DataAtual - 1, -3, MONTH),
+				                    KEEPFILTERS(FILTER(ALL(MDB_SELLERS), MDB_SELLERS[CNPJ_DISTRIBUIDOR_CHAVE] IN VCNPJsSELLOUT))
+				                ),
+				                90
+				            )
+				        )
+				    )
+				)
+			lineageTag: 9af5336b-7188-40c7-80c1-5424499f74cd
+
+		measure Sellers_Mix_Produtos =
+				
+				COUNTROWS(
+				    FILTER(
+				        SUMMARIZE(
+				            MDB_SELLERS,
+				            MDB_SELLERS[PARCEIRO_PRODUTO_CODIGO_EAN],
+				            MDB_SELLERS[VENDA_TIPO]
+				        ),
+				        [VENDA_TIPO]="SALE"
+				    )
+				)
+			formatString: #,0
+			lineageTag: b01ae9be-3471-409a-b390-12613db4f8e5
+
+		measure Sellers_Positivacao =
+				
+				COUNTROWS(
+				    FILTER(
+				        SUMMARIZE(
+				            MDB_SELLERS,
+				            MDB_SELLERS[PDV_CNPJ],
+				            MDB_SELLERS[VENDA_TIPO]
+				        ),
+				        [VENDA_TIPO]="SALE"
+				    )
+				)
+			formatString: #,0
+			lineageTag: 3b9e7869-bd94-4423-b3d2-e3e5b9646ab7
+
+		measure Sellers_SO_Piraque =
+				
+				IF(
+				    SELECTEDVALUE(MDB_SELLERS[PARCEIRO_MARCA_PRODUTO])="PIRAQUE" || (HASONEVALUE(MDB_SELLERS[PARCEIRO_MARCA_PRODUTO])=FALSE() && [Sellers_Venda_Total_Liquido]<>BLANK()),
+				    CALCULATE(
+				        [Sellers_Venda_Total_Liquido],
+				        MDB_SELLERS[PARCEIRO_MARCA_PRODUTO]="PIRAQUE"
+				        /*MDB_D_PRODUTO[DESC_MARCA]="PIRAQUE"*/
+				    ),
+				    BLANK()
+				)
+			formatString: #,0
+			lineageTag: b536cb12-eba2-44a9-825d-eada72dae552
+
+		measure Sellers_Venda_Kg = SUM(MDB_SELLERS[PESO_TOTAL_ITEM])
+			formatString: #,0
+			lineageTag: 95405b29-2e2d-4a9c-b8f7-84e9d1d91415
+
+		measure Sellers_Venda_Total_Bruto =
+				
+				CALCULATE(
+				    SUM(MDB_SELLERS[VENDA_VALOR]),
+				    MDB_SELLERS[VENDA_TIPO]="SALE"
+				)
+			formatString: #,0
+			lineageTag: c5c0f1e3-8225-4487-ba32-f43095d5f1c2
+
+		measure Sellers_Venda_Total_Liquido = ```
+				
+				VAR devol = 
+				CALCULATE(
+				    SUM(MDB_SELLERS[VENDA_VALOR]),
+				    MDB_SELLERS[VENDA_TIPO]="CANCELLATION"
+				)
+				
+				RETURN
+				[Sellers_Venda_Total_Bruto]+devol
+				```
+			formatString: #,0
+			lineageTag: c1849ad4-47b7-4a7b-a9cb-2cbb5d773548
+
+		measure SellersDOH_Delta_Estoque_Mercado =
+				
+				SUM(MDB_SELLERS_DOH[VAL_PESO_LIQUIDO_PRODUTO])
+			formatString: #,0
+			lineageTag: 57a7033e-30d3-4d52-983e-ac63e1479448
+
+		measure SellersDOH_Delta_Estoque_Mercado_Valor =
+				
+				SUM(MDB_SELLERS_DOH[VAL_VALUE_IN_STOCK])
+			formatString: #,0
+			lineageTag: 762df9bf-1d2d-472a-928f-8022f5596ed5
+
+		measure SellersDOH_Delta_Mercado =
+				
+				DIVIDE([SellersDOH_Delta_Estoque_Mercado], [SellersDOH_Giro_Diario],0)
+			formatString: #,0
+			lineageTag: d40de88c-a8ec-4210-ac54-7dceeb4246fc
+
+		measure SellersDOH_Giro_Diario =
+				
+				SUM(MDB_SELLERS_DOH[VAL_ULT_TRES_MES_MEDIA_DIA_PESO])
+			formatString: #,0
+			lineageTag: 5c4bbed8-83b2-43cd-9864-bc2abb67fa59
+
+	ref table Parâmetro_DOH_Inicial
+
+		measure 'Valor Parâmetro_DOH_Inicial' =
+				
+				SELECTEDVALUE ( 'Parâmetro_DOH_Inicial'[Parâmetro_DOH_Inicial], 45 )
+			formatString: 0
+			lineageTag: 76056df8-b5fd-43a1-93ed-ec22c8cc1df4
+

@@ -1,0 +1,157 @@
+table MDB_D_CLIENTE_C
+	lineageTag: a2a0a067-2f79-4821-ba9d-9109e7cd763d
+
+	column ID_CLIENTE
+		dataType: string
+		lineageTag: 4439129d-ab96-4320-adae-c0926c53a3fb
+		summarizeBy: none
+		sourceColumn: ID_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOME_CLIENTE
+		dataType: string
+		lineageTag: 0218d45a-c85c-4aea-8486-c6b278a8d5ff
+		summarizeBy: none
+		sourceColumn: NOME_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_UF
+		dataType: string
+		lineageTag: e9d134c5-142d-4cbb-9bd7-dc0cc6e13799
+		summarizeBy: none
+		sourceColumn: COD_UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_RAMO_ATIV2
+		dataType: string
+		lineageTag: 46d8f83d-6d5f-4743-b98f-be1c61a670a6
+		summarizeBy: none
+		sourceColumn: DESC_RAMO_ATIV2
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_CNPJ_CLIENTE
+		dataType: string
+		lineageTag: f494ef7e-a9b8-4a82-9756-06a6b318e83b
+		summarizeBy: none
+		sourceColumn: COD_CNPJ_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_CNPJ_RAIZ
+		dataType: string
+		lineageTag: 12aa7aa0-4659-4ca3-a4d6-2e6c2b523cb0
+		summarizeBy: none
+		sourceColumn: COD_CNPJ_RAIZ
+
+		annotation SummarizationSetBy = Automatic
+
+	column REDE
+		dataType: string
+		lineageTag: a8e16858-46b6-4582-8030-cd0f74a2dd37
+		summarizeBy: none
+		sourceColumn: REDE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEGMENTO
+		dataType: string
+		lineageTag: e2959e0a-fda2-4a9e-b219-156373b25f07
+		summarizeBy: none
+		sourceColumn: SEGMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_CNPJ_FATURA
+		dataType: string
+		lineageTag: fd466c0e-2310-4af2-b1a8-44ab1849018e
+		summarizeBy: none
+		sourceColumn: NUM_CNPJ_FATURA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_REDE
+		dataType: string
+		lineageTag: 1cc99a89-3eeb-4641-9d09-de3397f917a8
+		summarizeBy: none
+		sourceColumn: DESC_REDE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TAB_OCT_Regional.OCT Interno'
+		dataType: double
+		lineageTag: 8c0d3376-f701-4139-a575-d13f5c91f0ab
+		summarizeBy: sum
+		sourceColumn: TAB_OCT_Regional.OCT Interno
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'TAB_OCT_Regional.OCT Total'
+		dataType: double
+		lineageTag: 49d1aa55-5eb4-4436-aa92-d5ed120aa83c
+		summarizeBy: sum
+		sourceColumn: TAB_OCT_Regional.OCT Total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UF_CANAL
+		dataType: string
+		lineageTag: 1f9d69a6-47eb-41b9-8314-f86ad35d86ed
+		summarizeBy: none
+		sourceColumn: UF_CANAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column CNPJ_DESCONSIDERADO
+		dataType: string
+		lineageTag: ae9bb555-c8b2-49e0-977e-9b3ca361a4da
+		summarizeBy: none
+		sourceColumn: CNPJ_DESCONSIDERADO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MDB_D_CLIENTE_C = m
+		mode: import
+		queryGroup: Dimensoes
+		source = ```
+				let
+				    Fonte = Value.NativeQuery(
+				    Snowflake.Databases(ServidorTorre,WarehouseTorre,[CommandTimeout=360]){[Name=RoleTorre]}[Data], 
+				"SELECT 
+				  TRUNC(cli.COD_CLIENTE) as ID_CLIENTE,
+				  cli.NOME_CLIENTE,
+				  cli.COD_UF,
+				  cli.DESC_RAMO_ATIV2 as DESC_RAMO_ATIV2,
+				  cli.COD_CNPJ_CLIENTE,  
+				  cli.COD_CNPJ_RAIZ  as cod_cnpj_raiz,
+				  cli.DESC_REDE_COMERCIAL  as Rede,
+				  Cli.DESC_SEGMENTO  as Segmento,
+				  cli.NUM_CNPJ_Fatura,
+				  cli.desc_rede,
+				  oct.OCT_INTERNO as ""TAB_OCT_Regional.OCT Interno"",
+				  oct.OCT_TOTAL as ""TAB_OCT_Regional.OCT Total""
+				FROM MERCADOR.DIM_CLI_COMERCIAL cli
+				LEFT JOIN PRD_COE_DB.COM_DADOS_MANUAIS.OCT_REGIONAL oct 
+				  ON cli.COD_UF || cli.DESC_RAMO_ATIV2 = oct.ESTADO || oct.DESC_RAMO2", 
+				    null,[EnableFolding=true]),
+				    #"Personalização Adicionada" = Table.AddColumn(Fonte, "UF_CANAL", each Text.Combine({[COD_UF], [DESC_RAMO_ATIV2]})),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"UF_CANAL", type text}, {"ID_CLIENTE", type text}}),
+				    #"Consultas Mescladas1" = Table.NestedJoin(#"Tipo Alterado", {"ID_CLIENTE"}, TAB_DISTRIBUIDORES_DESCONSIDERADOS, {"CNPJ SEM ZERO"}, "TAB_DISTRIBUIDORES_DESCONSIDERADOS", JoinKind.LeftOuter),
+				    #"TAB_DISTRIBUIDORES_DESCONSIDERADOS Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas1", "TAB_DISTRIBUIDORES_DESCONSIDERADOS", {"CNPJ"}, {"TAB_DISTRIBUIDORES_DESCONSIDERADOS.CNPJ"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"TAB_DISTRIBUIDORES_DESCONSIDERADOS Expandido",{{"TAB_DISTRIBUIDORES_DESCONSIDERADOS.CNPJ", "CNPJ_DESCONSIDERADO"}}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Colunas Renomeadas", {"ID_CLIENTE"})
+				in
+				    #"Duplicatas Removidas"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

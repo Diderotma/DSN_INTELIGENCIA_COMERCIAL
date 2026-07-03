@@ -1,0 +1,48 @@
+table TAB_AUX_CATEGORIA_DOH
+	lineageTag: e46c5cb3-4ffc-4719-909b-a7a5f0a1e2b2
+
+	column GRUPO_NEGOCIO_SAUDAVEIS_DOH
+		dataType: string
+		lineageTag: 52cee245-179f-48d7-906d-f90428bf9825
+		summarizeBy: none
+		sourceColumn: GRUPO_NEGOCIO_SAUDAVEIS_DOH
+
+		annotation SummarizationSetBy = Automatic
+
+	column Familia
+		dataType: string
+		lineageTag: f344c38c-f568-4711-8732-26e0ab28eee7
+		summarizeBy: none
+		sourceColumn: Familia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Key
+		dataType: string
+		lineageTag: 39d146a1-8e6b-4fb7-a5b0-0f8c6ed00ff1
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Familia SIxSO'
+		dataType: string
+		lineageTag: bbf5c396-379b-4c34-9ffb-52d0b8ce6f34
+		summarizeBy: none
+		sourceColumn: Familia SIxSO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_CATEGORIA_DOH = m
+		mode: import
+		queryGroup: Auxiliares
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("lVPtbsMgDHwV1N/V8gwu8VLUgjdIOmlV3/81RkL4MNBukyJh3/nsCHz3++GknCQ1kzscDzAtIFA4uA7SImghLcgLWk+lshc1T6nHkc+RZ5J0hdnXGl/hyv4droGafnRCG8LcJ2MpbHV0UVjJIhSjWqTBKhg0qG80UEprgud1G4vyjDDyny7BHDdScp+LMmc2vQRzXEv920z10AJLYaNDSc6/7UiS31dN8Lxu8wXvfJsiEM61XIP/oXD/etHbNa5AzMLJCicLhsS4WErVDCoSplNmXNzs3+iadAwqEqaj274Ha74n28GqHGq/s6kupXtQ38zbTP7ehf8cThpNtc19uoe2XgP9AZNBbrIM5riWbm8oQIOZUTVr02VfP79Wbl7sWjqM6obW8Y59+oUPIrON6/ooMn9psi9/v08mn3okuY5bukR/M6anet6M8NPRm32YMCEdZ/WXKdD/W7RsVnCoCgPmPEaNhYbgBCGHxlANFez1+AE=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [GRUPO_NEGOCIO_SAUDAVEIS_DOH = _t, Familia = _t, Key = _t, #"Familia SIxSO" = _t])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

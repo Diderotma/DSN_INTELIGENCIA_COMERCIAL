@@ -1,0 +1,635 @@
+relationship 62d6a25e-91b2-76d2-f014-796e91f1d6b9
+	isActive: false
+	fromColumn: CLI_REP_CNPJ_EMISSAO_FAT_VIEW.REP_RECENTE
+	toColumn: TAB_VENDEDORES.COD_REP_COMERCIAL
+
+relationship 92b89ab3-73a4-9748-8cd2-0b7019f4cbaa
+	fromColumn: FAT_COMERCIAL_METAS_VEND_PRODUTO_CLIENTE.CHAVE_SKUHEROI
+	toColumn: TAB_SKU_HEROI.CHAVE_SKUHEROI
+
+relationship c0ac3fe6-e1b6-68df-6076-f8fb1b9a38bd
+	fromColumn: FAT_COMERCIAL_METAS_VEND_PRODUTO_CLIENTE.DATA_INICIO_MES
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship 5d91fcfb-9c78-bccf-9acc-216dd9c9f9be
+	fromColumn: FAT_COMERCIAL_METAS_VEND_PRODUTO_CLIENTE.ID_CLIENTE
+	toColumn: MDB_D_CLIENTE_C.ID_CLIENTE
+
+relationship a6bb2df6-521d-6639-2744-ceebd6e408d8
+	fromColumn: FAT_COMERCIAL_METAS_VEND_PRODUTO_CLIENTE.ID_PRODUTO
+	toColumn: MDB_D_PRODUTO.COD_PRODUTO
+
+relationship afe75b06-b407-bdf6-fd7e-22b4e270d150
+	fromColumn: FAT_COMERCIAL_METAS_VEND_PRODUTO_CLIENTE.ID_REPRES
+	toColumn: TAB_VENDEDORES.COD_REP_COMERCIAL
+
+relationship a68bd9b3-6336-155b-3115-41153bfa85aa
+	fromColumn: FAT_LOG_FV.COD_CNPJ
+	toColumn: MDB_D_CLIENTE.ID_CLIENTE
+
+relationship eb16b2c8-e091-af06-9cb4-4ecf6e928386
+	fromColumn: FAT_LOG_FV.COD_CNPJ
+	toColumn: MDB_D_CLIENTE_C.ID_CLIENTE
+
+relationship d360500e-a956-7ab4-6100-bc7a43d02033
+	fromColumn: FAT_LOG_FV.COD_FV
+	toColumn: TAB_REPRESENTANTES.Cod_FV
+
+relationship f2b1ef43-56f1-e3cf-b30f-23ac4d2172bc
+	fromColumn: FAT_LOG_FV.COD_ITEM
+	toColumn: MDB_D_PRODUTO.COD_PRODUTO
+
+relationship 07e7e0b7-7ba6-f558-845c-9ffe38969dc3
+	fromColumn: FAT_LOG_FV.COD_MOT_CANCEL
+	toColumn: TAB_MOTIVO_CANCELAMENTO_DEPARA.COD_MOTIVO_CANCEL
+
+relationship 1487fc7c-0424-5cc2-5ae9-c6dc053674a5
+	fromColumn: FAT_LOG_FV.COD_REP_COMERCIAL
+	toColumn: TAB_VENDEDORES.COD_REP_COMERCIAL
+
+relationship 7a40042a-e758-645a-3f05-ada9b7c75919
+	isActive: false
+	fromColumn: FAT_LOG_FV.DATA_EMISSAO
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship b1a01124-bb44-bf28-5e6a-2574c1c75294
+	fromColumn: FAT_LOG_FV.DATA_EXPEDICAO_AJUSTADO
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship 8b1e480a-0396-6c77-da3b-54ebedec44cf
+	fromColumn: FAT_ORC_CLIENTE.COD_CLIENTE
+	toColumn: MDB_D_CLIENTE_C.ID_CLIENTE
+
+relationship 053c05c7-ff29-02c8-ad05-0e677517bcf7
+	fromColumn: FAT_ORC_CLIENTE.COD_ITEM
+	toColumn: MDB_D_PRODUTO.COD_PRODUTO
+
+relationship 2a2de31f-ec82-cf16-1688-bdabad9ef122
+	fromColumn: FAT_ORC_CLIENTE.ID_REP_COMERCIAL
+	toColumn: TAB_VENDEDORES.COD_REP_COMERCIAL
+
+relationship 3df7fb13-d71c-5662-042f-1324aed322e6
+	fromColumn: FAT_ORC_CLIENTE.NUM_ANO_MES
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship 156ffe14-fc1b-4150-b0a2-e7f348cf3a43
+	fromColumn: MDB_D_CLIENTE.DESC_RAMO_ATIV2
+	toColumn: TAB_AUX_CANAL.DESC_RAMO_ATIV2
+
+relationship 64a7e74a-75be-e1e4-3136-828b578a7370
+	fromColumn: MDB_D_CLIENTE_C.COD_UF
+	toColumn: MDB_D_UF.UF
+
+relationship fea99969-de51-8dc0-6b78-d1da5f386fd0
+	fromColumn: MDB_D_CLIENTE_C.DESC_RAMO_ATIV2
+	toColumn: TAB_D_CANAL.CANAL_VENDA
+
+relationship a47abd51-1709-0336-2319-8ec832b62606
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: MDB_D_CLIENTE_C.ID_CLIENTE
+	toColumn: TAB_CLIENTE_SOMA.CNPJ
+
+relationship a30b7c52-7828-4706-aa52-f6f398c8296e
+	fromColumn: MDB_D_PRODUTO.COD_FAMILIA
+	toColumn: TAB_FAMILIAS_ESTRATEGICAS.COD_FAMILIA
+
+relationship 4f12c2af-2729-4ce1-b8dc-e68419c7858f
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: MDB_D_PRODUTO.COD_PRODUTO
+	toColumn: TAB_PRODUTOS_ESTRATEGICOS.CODIGO
+
+relationship 923b8972-f8b9-45af-9c50-38a2918339ba
+	fromColumn: MDB_D_PRODUTO.DESC_MARCA
+	toColumn: TAB_DE_PARA_MARCAS.MARCA
+
+relationship c5dac919-556b-460c-9b34-db1b88ebd999
+	fromColumn: MDB_D_PRODUTO.DESC_MARCA
+	toColumn: TAB_DE_PARA_MARCAS_SAD.MARCA
+
+relationship 2d699c0c-bc3d-4883-8873-b043d709a7d9
+	fromColumn: MDB_D_PRODUTO.DESC_PRODUTO
+	toColumn: TAB_AUX_PRODUTO.DESC_PRODUTO
+
+relationship a8087900-3bb2-4ffa-907c-0eb0131cddbd
+	fromColumn: MDB_D_TEMPO.DESC_SEMANA_MES
+	toColumn: TAB_AUX_TEMPO.DESC_SEMANA_MES
+
+relationship f5917f45-92f9-427d-9e6d-51c7d38fb055
+	fromColumn: MDB_DS_COM_ACOMP_VISITAS.CLIENTE
+	toColumn: MDB_D_CLIENTE.ID_CLIENTE
+
+relationship b784709f-12f5-4fd9-92a3-299a66a3d38c
+	fromColumn: MDB_DS_COM_ACOMP_VISITAS.CLIENTE
+	toColumn: MDB_D_CLIENTE_C.ID_CLIENTE
+
+relationship 52334a43-ad46-44a6-81f2-80625c0d3955
+	fromColumn: MDB_DS_COM_ACOMP_VISITAS.CODIGO_VENDEDOR
+	toColumn: TAB_REPRESENTANTES.COD_REP_COMERCIAL
+
+relationship 7dd959b5-88d8-4947-bef1-7eeae3f3aa59
+	fromColumn: MDB_DS_COM_ACOMP_VISITAS.CODIGO_VENDEDOR
+	toColumn: TAB_VENDEDORES.COD_REP_COMERCIAL
+
+relationship e4296f07-67f2-46ff-9c48-4c2d27ca766f
+	fromColumn: MDB_DS_COM_ACOMP_VISITAS.DATA
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship 41d90cbf-f2aa-6688-9b5b-dba663c103c7
+	fromColumn: MDB_DS_LOG_DEMANDA_LIQ.COD_CANAL
+	toColumn: D_DS_CTRL_RM_DEPARA_CANAL.COD_CANAL
+
+relationship a999e757-036f-4e86-a1b5-076ab7f04f52
+	fromColumn: MDB_DS_LOG_DEMANDA_LIQ.COD_FORCA_VENDAS
+	toColumn: TAB_REPRESENTANTES.Cod_FV
+
+relationship ab711a62-75ce-460c-a5ca-3b45351546b2
+	fromColumn: MDB_DS_LOG_DEMANDA_LIQ.COD_PROD
+	toColumn: MDB_D_PRODUTO.COD_PRODUTO
+
+relationship ec622fae-ab87-2c7c-eee9-12c2e95cc7e5
+	fromColumn: MDB_DS_LOG_DEMANDA_LIQ.COD_UNID
+	toColumn: D_DSN_ACCDB_LOG_TBL_DE_PARA_UNIDADES.COD
+
+relationship 0eb7403d-b82b-4523-b7b1-9caf6690c133
+	fromColumn: MDB_DS_LOG_DEMANDA_LIQ.DATA_ITEM
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship 98703aa7-8a1a-44ad-a985-f3e45932f599
+	fromColumn: MDB_DS_LOG_DEMANDA_LIQ.DESC_CANAL
+	toColumn: TAB_D_CANAL.CANAL_VENDA
+
+relationship 8db14200-213f-c30c-a433-661814a0eac1
+	fromColumn: MDB_DS_LOG_DEMANDA_LIQ.'TAB_AUX_FV_REP.COD_REPCOMERCIAL'
+	toColumn: TAB_VENDEDORES.COD_REP_COMERCIAL
+
+relationship 0170c9b7-1145-40eb-b931-1d3413c73c69
+	fromColumn: MDB_DS_LOG_DEMANDA_LIQ.UF
+	toColumn: MDB_D_UF.UF
+
+relationship a108f70d-f570-129b-032e-7b562b1fe96f
+	fromColumn: MDB_DS_LOG_FATUR_LT_CLIENTE.CHAVE
+	toColumn: CLI_REP_CNPJ_EMISSAO_FAT_VIEW.CHAVE
+
+relationship 124f7b61-aa6e-d3dd-d62c-9732b1f27d4f
+	fromColumn: MDB_DS_LOG_FATUR_LT_CLIENTE.COD_EMPRESA
+	toColumn: D_DSN_ACCDB_LOG_TBL_DE_PARA_UNIDADES.COD
+
+relationship edadea7f-1115-4ff6-b38e-b9339faf800d
+	fromColumn: MDB_DS_LOG_FATUR_LT_CLIENTE.COD_FV
+	toColumn: TAB_REPRESENTANTES.Cod_FV
+
+relationship 4453c1d5-f61a-1fdd-e023-edc6a407e58f
+	fromColumn: MDB_DS_LOG_FATUR_LT_CLIENTE.COD_REP_COD_SKU
+	toColumn: TAB_SKU_HEROI.Combinacao
+
+relationship 078f783c-9a31-d9d6-c4e2-563ff8d0f283
+	fromColumn: MDB_DS_LOG_FATUR_LT_CLIENTE.COD_REP_COMERCIAL
+	toColumn: TAB_VENDEDORES.COD_REP_COMERCIAL
+
+relationship 2a00831b-1292-45e4-9867-9e2d6eb4dff6
+	fromColumn: MDB_DS_LOG_FATUR_LT_CLIENTE.COD_SKU
+	toColumn: MDB_D_PRODUTO.COD_PRODUTO
+
+relationship a3e83393-47f8-4151-91d6-574d31113b0a
+	isActive: false
+	fromColumn: MDB_DS_LOG_FATUR_LT_CLIENTE.DATA_DIA_CUT
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship 508728b5-875a-c27d-04f3-2ea0c5e4131d
+	isActive: false
+	fromColumn: MDB_DS_LOG_FATUR_LT_CLIENTE.DATA_DIA_CUT_AGR
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship d664dfd7-948e-4fc8-a0f7-9d8643b0f7db
+	fromColumn: MDB_DS_LOG_FATUR_LT_CLIENTE.DATA_EMISSAO_NOTA
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship 865b03de-d7a5-4fe7-51d1-2d36effa1e59
+	isActive: false
+	fromColumn: MDB_DS_LOG_FATUR_LT_CLIENTE.DATA_ENTREGA
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship b8fbdcc2-b7dc-3bb4-7e89-07dafac6e8a9
+	fromColumn: MDB_DS_LOG_FATUR_LT_CLIENTE.DESC_RAMO_ATIV2
+	toColumn: D_DS_CTRL_RM_DEPARA_CANAL.DESC_CANAL
+
+relationship 7381a739-92ff-4167-f39a-c7c7faf14bc3
+	fromColumn: MDB_DS_LOG_FATUR_LT_CLIENTE.DESC_TIPO_PEDIDO
+	toColumn: D_DS_CORP_TIPO_PEDIDO.TP_PEDIDO
+
+relationship 06d87291-34c1-60dc-c327-3842283794a7
+	fromColumn: MDB_DS_LOG_FATUR_LT_CLIENTE.GRUPO_NEGOCIO_FAMILIA
+	toColumn: TAB_AUX_CATEGORIA_DOH.Key
+
+relationship 00f8f8b8-1e5f-48ba-aae3-3251bc1d6ff8
+	fromColumn: MDB_DS_LOG_FATUR_LT_CLIENTE.ID_CLIENTE
+	toColumn: MDB_D_CLIENTE.ID_CLIENTE
+
+relationship 3e0c9335-69ea-4ae5-8576-8c01d8bfd6da
+	fromColumn: MDB_DS_LOG_FATUR_LT_CLIENTE.ID_CLIENTE
+	toColumn: MDB_D_CLIENTE_C.ID_CLIENTE
+
+relationship ac45c03a-3872-53e5-ea82-a9fc108101a8
+	isActive: false
+	fromColumn: MDB_DS_LOG_FATUR_LT_CLIENTE.REP_RECENTE
+	toColumn: TAB_VENDEDORES.COD_REP_COMERCIAL
+
+relationship 1cb6c5d2-1ac2-40b4-bfe3-b30e544f60ae
+	fromColumn: MDB_DS_LOG_FV_FAT.COD_CNPJ
+	toColumn: MDB_D_CLIENTE_C.ID_CLIENTE
+
+relationship 4cb8dd49-ebeb-43ee-9478-5899cd8ca4e3
+	fromColumn: MDB_DS_LOG_FV_FAT.COD_FV
+	toColumn: TAB_REPRESENTANTES.Cod_FV
+
+relationship 754e401e-dd76-436c-96e1-f59775b0aeee
+	fromColumn: MDB_DS_LOG_FV_FAT.COD_ITEM
+	toColumn: MDB_D_PRODUTO.COD_PRODUTO
+
+relationship 7e9cec75-470d-9e9d-c9b1-a1795827a61b
+	fromColumn: MDB_DS_LOG_FV_FAT.COD_MOT_CANCEL
+	toColumn: TAB_MOTIVO_CANCELAMENTO_DEPARA.COD_MOTIVO_CANCEL
+
+relationship beb6cbbd-8f35-41d8-9d37-f36d399fe499
+	fromColumn: MDB_DS_LOG_FV_FAT.COD_REP_COMERCIAL
+	toColumn: TAB_VENDEDORES.COD_REP_COMERCIAL
+
+relationship a31091fa-2f01-ad3f-bc94-b254baf96733
+	isActive: false
+	fromColumn: MDB_DS_LOG_FV_FAT.DATA_EMISSAO
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship fc0d58a4-2a70-5a67-e297-fff143fee30a
+	fromColumn: MDB_DS_LOG_FV_FAT.DATA_EXPEDICAO_AJUSTADO
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship bfbfbe31-e492-449f-8023-9230a1fd6175
+	fromColumn: MDB_DS_LOG_PEDIDOS_PENDENTES.COD_FV
+	toColumn: TAB_REPRESENTANTES.Cod_FV
+
+relationship d84ef6a8-4817-4a84-866f-8c52599464d3
+	fromColumn: MDB_DS_LOG_PEDIDOS_PENDENTES.COD_ITEM
+	toColumn: MDB_D_PRODUTO.COD_PRODUTO
+
+relationship 77dff56c-952c-6fbe-7798-3fca78040c50
+	fromColumn: MDB_DS_LOG_PEDIDOS_PENDENTES.COD_REP_COD_SKU
+	toColumn: TAB_SKU_HEROI.Combinacao
+
+relationship 437fdae8-d56e-424a-a8fe-974552d42386
+	fromColumn: MDB_DS_LOG_PEDIDOS_PENDENTES.COD_REP_COMERCIAL
+	toColumn: TAB_VENDEDORES.COD_REP_COMERCIAL
+
+relationship 36d23c55-004a-90bc-93ec-bb53c72ec6a2
+	fromColumn: MDB_DS_LOG_PEDIDOS_PENDENTES.COD_UNIDADE
+	toColumn: D_DSN_ACCDB_LOG_TBL_DE_PARA_UNIDADES.COD
+
+relationship 0eae10be-55f8-4459-9338-8eab59fda8bc
+	fromColumn: MDB_DS_LOG_PEDIDOS_PENDENTES.DATA_REFERENCIA
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship 1bf2c34c-ca16-9b05-3165-06ce69e29aea
+	fromColumn: MDB_DS_LOG_PEDIDOS_PENDENTES.DESC_RAMO2
+	toColumn: D_DS_CTRL_RM_DEPARA_CANAL.DESC_CANAL
+
+relationship 31361561-2028-4891-a600-5e156d9e587e
+	fromColumn: MDB_DS_LOG_PEDIDOS_PENDENTES.NUM_CNPJ
+	toColumn: MDB_D_CLIENTE.ID_CLIENTE
+
+relationship 0d0a963c-5db3-43cb-b4e3-ae40e4045d7e
+	fromColumn: MDB_DS_LOG_PEDIDOS_PENDENTES.NUM_CNPJ
+	toColumn: MDB_D_CLIENTE_C.ID_CLIENTE
+
+relationship 78bff6b4-fcae-4a58-9366-349b23d34a60
+	fromColumn: MDB_DS_LOG_PEDIDOS_PENDENTES.NUM_MES_ANO
+	toColumn: TAB_AUX_D_TEMPO.NUM_ANO_MES
+
+relationship ec12d735-ab2c-05a3-68f3-db06615be0f9
+	fromColumn: MDB_DS_LOG_PEDIDOS_PENDENTES.TP_PEDIDO
+	toColumn: D_DS_CORP_TIPO_PEDIDO.TP_PEDIDO
+
+relationship 4c44d1ad-1c9b-49c6-ae62-4426cf1c8c02
+	fromColumn: MDB_DS_META_MERCADOR.COD_PROD
+	toColumn: MDB_D_PRODUTO.COD_PRODUTO
+
+relationship caa711d4-cb1b-4253-dd73-8f5e15c3a9ea
+	fromColumn: MDB_DS_META_MERCADOR.COD_REP_COD_SKU
+	toColumn: TAB_SKU_HEROI.Combinacao
+
+relationship 7e6fd761-3c1d-42a4-801c-fec8f7328a1c
+	fromColumn: MDB_DS_META_MERCADOR.COD_REP_COMERCIAL
+	toColumn: TAB_VENDEDORES.COD_REP_COMERCIAL
+
+relationship 908cb476-eaad-4efe-b50f-8854697b9186
+	fromColumn: MDB_DS_META_MERCADOR.DATA_ITEM
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship f76b058b-877f-4a3b-bb86-1e060fb34a2f
+	fromColumn: MDB_F_COMERCIAL_META_SEOP_FUT.COD_FORCA_VENDAS
+	toColumn: TAB_REPRESENTANTES.Cod_FV
+
+relationship e06ccd4c-22dc-4581-8dcb-5d92f2b8479e
+	fromColumn: MDB_F_COMERCIAL_META_SEOP_FUT.COD_PROD
+	toColumn: MDB_D_PRODUTO.COD_PRODUTO
+
+relationship 9b648534-3f2f-492e-a0b5-d56da509b2fd
+	fromColumn: MDB_F_COMERCIAL_META_SEOP_FUT.DATA_ITEM
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship e1fb59d9-68da-f974-7ae6-7a7abf977b51
+	fromColumn: MDB_NIELSEN_RETAIL.CANAL
+	toColumn: TAB_AUX_CANAL_RETAIL.Canal_Retail
+
+relationship d9ddacde-03c9-12fc-c1ee-b918de36d24e
+	fromColumn: MDB_NIELSEN_RETAIL.CODIGO_UF
+	toColumn: TAB_AUX_UF_DOH.UF
+
+relationship 53bcb9e0-884f-2b79-9a15-05ee331b8e10
+	fromColumn: MDB_NIELSEN_RETAIL.DATA_PERIODO_ACUMULADO
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship 5bf65756-6473-f639-e4b2-2621b93d12d3
+	fromColumn: MDB_NIELSEN_SCANTRACK.ANO_MES
+	toColumn: TAB_AUX_D_TEMPO.NUM_ANO_MES
+
+relationship 4dfaca02-af14-b442-cd30-0ee620760cbf
+	fromColumn: MDB_NIELSEN_SCANTRACK.CANAL
+	toColumn: TAB_AUX_CANAL_DOH.Canal_DOH
+
+relationship d30ce959-a020-c1d3-6f33-bb5bac179872
+	fromColumn: MDB_NIELSEN_SCANTRACK.CODIGO_UF
+	toColumn: TAB_AUX_UF_DOH.UF
+
+relationship 0fc33cfa-7189-3638-8030-720a6d367f70
+	fromColumn: MDB_NIELSEN_SCANTRACK.DATA_PERIODO_ACUMULADO
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship 3e688675-2446-d412-054f-4cceb9a4c02d
+	fromColumn: MDB_NIELSEN_SCANTRACK_SUMARIZADA.ANO_MES
+	toColumn: TAB_AUX_D_TEMPO.NUM_ANO_MES
+
+relationship 17437187-afc3-3ea9-f304-54a22f1f3591
+	fromColumn: MDB_NIELSEN_SCANTRACK_SUMARIZADA.CANAL
+	toColumn: TAB_AUX_CANAL_DOH.Canal_DOH
+
+relationship c993c265-90fd-b948-38d9-142e3f2914f1
+	fromColumn: MDB_NIELSEN_SCANTRACK_SUMARIZADA.CODIGO_UF
+	toColumn: TAB_AUX_UF_DOH.UF
+
+relationship 8ff071fd-9380-14bb-7cdb-0489e1925f90
+	fromColumn: MDB_NIELSEN_SCANTRACK_SUMARIZADA.DATA_PERIODO_ACUMULADO
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship 6ab4b25e-704a-8886-5d85-1b27f5fb8b08
+	fromColumn: MDB_NIELSEN_SCANTRACK_SUMARIZADA.GRUPO_NEGOCIO_SEGMENTO
+	toColumn: TAB_AUX_CATEGORIA_DOH.Key
+
+relationship bee3d8a2-5f94-4f55-ab9e-11271a552c32
+	fromColumn: MDB_ROTAS_DE_VISITAS.DB_ROTA_REPRES
+	toColumn: TAB_REPRESENTANTES.COD_REP_COMERCIAL
+
+relationship 49e7feb7-8a13-4017-890d-37232b3a8605
+	fromColumn: MDB_ROTAS_DE_VISITAS.DB_ROTA_REPRES
+	toColumn: TAB_VENDEDORES.COD_REP_COMERCIAL
+
+relationship 28860bc2-254c-4e23-835a-d04ce476e7ff
+	fromColumn: MDB_ROTAS_DE_VISITAS.DB_ROTAL_CLIENTE
+	toColumn: MDB_D_CLIENTE.ID_CLIENTE
+
+relationship 9a9268c6-53e6-4ad0-8e6c-12aadcfefccf
+	fromColumn: MDB_ROTAS_DE_VISITAS.DB_ROTAL_CLIENTE
+	toColumn: MDB_D_CLIENTE_C.ID_CLIENTE
+
+relationship eb3dce18-a118-2a63-5fcf-d9566751232c
+	fromColumn: MDB_SELLERS.CHAVE
+	toColumn: TAB_DEPARA_VENDEDORES_SELLERS.CHAVE
+
+relationship 00910513-3f53-b7a1-d5ac-d1338b97be4f
+	isActive: false
+	fromColumn: MDB_SELLERS.CNPJ_DISTRIBUIDOR
+	toColumn: MDB_D_CLIENTE.ID_CLIENTE
+
+relationship ab86e4d9-919d-523f-eb77-7cf239df735f
+	isActive: false
+	fromColumn: MDB_SELLERS.CNPJ_DISTRIBUIDOR
+	toColumn: MDB_D_CLIENTE_C.ID_CLIENTE
+
+relationship 2ffa17b5-ed4a-e0d8-a7a3-c9df368aac2b
+	fromColumn: MDB_SELLERS.CNPJ_DISTRIBUIDOR_CHAVE
+	toColumn: MDB_D_CLIENTE.ID_CLIENTE
+
+relationship 0e2191bf-0c58-8cc5-d710-f86e67a696ae
+	fromColumn: MDB_SELLERS.CNPJ_DISTRIBUIDOR_CHAVE
+	toColumn: MDB_D_CLIENTE_C.ID_CLIENTE
+
+relationship 332ab962-18f4-0e2f-ad0c-248f1e9a6e89
+	fromColumn: MDB_SELLERS.CNPJ_DISTRIBUIDOR_CHAVE
+	toColumn: TAB_AUX_VENDEDORES_SELLERS.CNPJ_DISTRIBUIDOR
+
+relationship 8228d12f-dce6-59e9-1ae7-610b0ec81308
+	fromColumn: MDB_SELLERS.COD_PARCEIRO_PRODUTO_CODFAB
+	toColumn: MDB_D_PRODUTO.COD_PRODUTO
+
+relationship 9f62bcde-6df5-bd17-ba57-5bcc5f4640b5
+	fromColumn: MDB_SELLERS.COD_REP
+	toColumn: TAB_VENDEDORES.COD_REP_COMERCIAL
+
+relationship da78c0cb-fb5e-cefe-d5d6-a5be2ada3ec4
+	fromColumn: MDB_SELLERS.DATA_VENDA
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship c990765f-815e-d5fe-8b1d-2ac6a92af760
+	fromColumn: MDB_SELLERS.PARCEIRO_PRODUTO_CATEGORIA
+	toColumn: TAB_AUX_CATEGORIA_SELLERS.Categoria_Sellers
+
+relationship 80637488-0249-3cf7-015f-e6f7fa6cb9f5
+	fromColumn: MDB_SELLERS_DOH.CHAVE
+	toColumn: TAB_DEPARA_VENDEDORES_SELLERS.CHAVE
+
+relationship 606a1bad-fef9-c3f7-a505-9602c6ec757e
+	fromColumn: MDB_SELLERS_DOH.CNPJ_DISTRIBUIDOR
+	toColumn: MDB_D_CLIENTE.ID_CLIENTE
+
+relationship d7215b72-dc9c-5bf5-02d1-eb3119bdeaac
+	fromColumn: MDB_SELLERS_DOH.CNPJ_DISTRIBUIDOR
+	toColumn: MDB_D_CLIENTE_C.ID_CLIENTE
+
+relationship 55db36b3-1a35-4852-8d7f-b8fc840c9b98
+	fromColumn: MDB_SELLERS_DOH.CNPJ_DISTRIBUIDOR
+	toColumn: TAB_AUX_VENDEDORES_SELLERS.CNPJ_DISTRIBUIDOR
+
+relationship f83fdc8e-fa4e-09ff-2ca7-0718c97288b7
+	fromColumn: MDB_SELLERS_DOH.COD_REP
+	toColumn: TAB_VENDEDORES.COD_REP_COMERCIAL
+
+relationship 03c26d25-66ff-c821-ecab-0bcb0eb41601
+	fromColumn: MDB_SELLERS_DOH.COD_SKU_PARTNER
+	toColumn: MDB_D_PRODUTO.COD_PRODUTO
+
+relationship e775cad9-ca0d-b57d-37d8-e1fa753b41d6
+	fromColumn: MDB_SELLERS_DOH.DATA_POSICAO
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship 8fc31161-a400-8b91-a053-d02e2894f736
+	fromColumn: MDB_SELLERS_DOH.UF_REGIAO
+	toColumn: TAB_AUX_UF_DOH.UF
+
+relationship d6eee6f6-eeb4-cb76-ceb7-ef12f84c6c71
+	fromColumn: TAB_BUILD_IN_BLOCKS.COD_PRODUTO
+	toColumn: MDB_D_PRODUTO.COD_PRODUTO
+
+relationship 516d86c8-eca7-23bd-df43-e3a7f7be92a1
+	fromColumn: TAB_BUILD_IN_BLOCKS.COD_REP_COMERCIAL
+	toColumn: TAB_VENDEDORES.COD_REP_COMERCIAL
+
+relationship 3b1cc139-f926-385b-31fd-b500b55008e7
+	fromColumn: TAB_BUILD_IN_BLOCKS.DATA
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship a224282c-bdeb-c776-337f-7ec339461d42
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: TAB_CANAL_SEGMENTO.CANAL
+	toColumn: TAB_D_CANAL.CANAL
+
+relationship acc3d8f3-6304-b85b-81e7-a315a27e998e
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: TAB_DE_PARA_MIDWAY_SKU.'Cod Produto'
+	toColumn: MDB_D_PRODUTO.COD_PRODUTO
+
+relationship ef357c2b-acbb-ba16-a764-4ed990dff0c7
+	fromColumn: TAB_FASEAMENTO_COBERTURA.DAY_SD
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship 79624a52-e937-cfa5-dba6-c1d2aa516393
+	fromColumn: TAB_FASEAMENTO_COBERTURA.'TAB_VENDEDORES.COD_REP_COMERCIAL'
+	toColumn: TAB_VENDEDORES.COD_REP_COMERCIAL
+
+relationship 846cb952-e14e-cd24-deb3-33d5d38838b8
+	fromColumn: TAB_GABARITO_SHARE.'CANAL AJUSTE'
+	toColumn: TAB_AUX_CANAL_DOH.Canal_DOH
+
+relationship 5fed48a2-25bc-1088-e12d-775cec1af5ac
+	fromColumn: TAB_GABARITO_SHARE.'CÓD SKU MDB'
+	toColumn: MDB_D_PRODUTO.COD_PRODUTO
+
+relationship 9af9abd6-81bd-d7c6-80b6-f6e3f94da424
+	fromColumn: TAB_GABARITO_SHARE.PERIODO
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship ebf0787d-05bf-39d1-9804-2d9edcc3a142
+	fromColumn: TAB_GABARITO_SHARE.UF
+	toColumn: MDB_D_UF.UF
+
+relationship c9c140b0-7014-77f5-b46e-4a63d5d8d7c1
+	fromColumn: TAB_GABARITO_SHARE.UF
+	toColumn: TAB_AUX_UF_DOH.UF
+
+relationship 7c59236a-dc58-69e9-f278-f778951a8b3e
+	fromColumn: TAB_INATIVIDADE_CLIENTES.CLI_EXT
+	toColumn: MDB_D_CLIENTE_C.ID_CLIENTE
+
+relationship 8f3b07ff-bd92-4556-cfe2-25d72fbd90ec
+	fromColumn: TAB_INATIVIDADE_CLIENTES.REP_EXT
+	toColumn: TAB_VENDEDORES.COD_REP_COMERCIAL
+
+relationship a8e86da1-0a56-462d-a26a-deefa6ea81e7
+	fromColumn: TAB_ITENS_PLR_LEGADO.'Código Força Vendas'
+	toColumn: TAB_REPRESENTANTES.Cod_FV
+
+relationship 5a97d0b1-18ba-4108-9d38-48d514b4b4f4
+	fromColumn: TAB_ITENS_PLR_LEGADO.'Código Produto'
+	toColumn: MDB_D_PRODUTO.COD_PRODUTO
+
+relationship 4d229fae-ea9e-43a7-a2b2-77f141340391
+	fromColumn: TAB_ITENS_PLR_LEGADO.NUM_MES_ANO
+	toColumn: TAB_AUX_D_TEMPO.NUM_ANO_MES
+
+relationship 89acc832-4a94-4027-ba2c-abeff501b0c6
+	fromColumn: TAB_ITENS_PLR_PIPELINE.'Código Força Vendas'
+	toColumn: TAB_REPRESENTANTES.Cod_FV
+
+relationship 64b9d7f8-20d2-4592-b56e-6a3f6457d59d
+	fromColumn: TAB_ITENS_PLR_PIPELINE.'Código Produto'
+	toColumn: MDB_D_PRODUTO.COD_PRODUTO
+
+relationship b2aeb7c3-1ef6-430d-bf22-325acc62956d
+	fromColumn: TAB_ITENS_PLR_PIPELINE.DATA
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship 21d942cf-1992-464d-b483-6d485eac37b6
+	fromColumn: TAB_ITENS_PLR_PIPELINE.NUM_MES_ANO
+	toColumn: TAB_AUX_D_TEMPO.NUM_ANO_MES
+
+relationship b7bfd030-2da2-7c3b-4687-06cb03b8c2ae
+	fromColumn: TAB_META_COBERTURA_REGIONAL.MÊS
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship c661fb26-b939-f7e2-5b62-830c172e832b
+	fromColumn: TAB_META_COBERTURA_REGIONAL.'TAB_AUX_FV_REP.COD_FVENDA'
+	toColumn: TAB_REPRESENTANTES.Cod_FV
+
+relationship 91e864a2-4280-13ce-fecf-79a0672e0ee4
+	fromColumn: TAB_META_COBERTURA_REGIONAL.'TAB_AUX_REG_REP.COD_REPCOMERCIAL'
+	toColumn: TAB_VENDEDORES.COD_REP_COMERCIAL
+
+relationship 2230c953-5ff9-3dfc-0a8d-a4f2e10703bb
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: TAB_NOVOS_NEGOCIOS.CNPJ
+	toColumn: MDB_D_CLIENTE_C.ID_CLIENTE
+
+relationship 3ca6f4ac-906f-3f94-ec88-6b4478a93638
+	fromColumn: TAB_OCT_Regional.DESC_RAMO2
+	toColumn: TAB_D_CANAL.CANAL
+
+relationship cfcaa706-2f2b-6bd5-c479-6b60c7229430
+	fromColumn: TAB_OCT_Regional.ESTADO
+	toColumn: MDB_D_UF.UF
+
+relationship b5c0301f-1f99-4bf2-aee8-1d7981be89b7
+	fromColumn: TAB_ORCAMENTO.COD_FORCA_VENDA
+	toColumn: TAB_REPRESENTANTES.Cod_FV
+
+relationship 731e0da3-7a24-49b4-baa2-fc157712c48e
+	fromColumn: TAB_ORCAMENTO.COD_PRODUTO
+	toColumn: MDB_D_PRODUTO.COD_PRODUTO
+
+relationship ae0e3145-8753-f815-2e2e-bbf8c806f3e8
+	fromColumn: TAB_ORCAMENTO.COD_REP_COMERCIAL
+	toColumn: TAB_VENDEDORES.COD_REP_COMERCIAL
+
+relationship 4a6799fd-7796-444c-a963-d4e7b84cb634
+	fromColumn: TAB_ORCAMENTO.DATA
+	toColumn: MDB_D_TEMPO.DATA_DIA
+
+relationship 89df4581-33c5-b243-79c9-5dc5f300df0c
+	fromColumn: TAB_ORCAMENTO.DES_CANAL_VENDAS
+	toColumn: TAB_D_CANAL.CANAL
+
+relationship 59bd4ea9-5cdc-fa54-7f98-99b594f2bb8a
+	fromColumn: TAB_ORCAMENTO.NOME_UF
+	toColumn: MDB_D_UF.UF
+
+relationship 977e07de-2751-b142-5761-3ee6f3935c16
+	fromColumn: TAB_PORTIFOLIO_PRIORITARIO.CANAL
+	toColumn: TAB_D_CANAL.CANAL
+
+relationship c0163e82-8124-755f-120c-a512d286b0be
+	fromColumn: TAB_PORTIFOLIO_PRIORITARIO.COD_SKU
+	toColumn: MDB_D_PRODUTO.COD_PRODUTO
+
+relationship 57bcebe0-fa84-4480-7115-a36933e7d1f8
+	fromColumn: TAB_PORTIFOLIO_PRIORITARIO.COD_UF
+	toColumn: MDB_D_UF.UF
+
+relationship 0bd0d559-946b-dc94-b19b-cb363e38ef77
+	fromColumn: TAB_TOP15_SKU.'Cod Produto'
+	toColumn: MDB_D_PRODUTO.COD_PRODUTO
+
+relationship d367de77-cd33-7362-a150-0a8923ee4033
+	fromColumn: TAB_VENDEDORES.COD_DIRETOR
+	toColumn: TAB_DEPARA_DIRETORIA.COD_GR
+

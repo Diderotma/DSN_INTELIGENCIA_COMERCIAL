@@ -1,0 +1,69 @@
+table TAB_META_COBERTURA_REGIONAL
+	lineageTag: 516bcc2e-fbd1-465f-ae73-cf24afc84210
+
+	column REGIONAL
+		dataType: string
+		lineageTag: 5361311e-3ec8-4e26-ae65-807cfa6a8e3e
+		summarizeBy: none
+		sourceColumn: REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column BASELINE_2023
+		dataType: double
+		lineageTag: 7e3a006c-1abb-4089-8435-96b352c81b03
+		summarizeBy: sum
+		sourceColumn: BASELINE_2023
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MÊS
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2839b7c4-1cb4-4eff-861d-6d14e07e8325
+		summarizeBy: none
+		sourceColumn: MÊS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'TAB_AUX_REG_REP.COD_REPCOMERCIAL'
+		dataType: string
+		lineageTag: 88391c58-7702-4ea8-acd8-e28b8b2a5c03
+		summarizeBy: none
+		sourceColumn: TAB_AUX_REG_REP.COD_REPCOMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TAB_AUX_FV_REP.COD_FVENDA'
+		dataType: string
+		lineageTag: 559fe4cc-7e3a-437d-9abb-9ca85ded1fae
+		summarizeBy: none
+		sourceColumn: TAB_AUX_FV_REP.COD_FVENDA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_META_COBERTURA_REGIONAL = m
+		mode: import
+		queryGroup: Metas
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("\\mdbnasff214.mdb.com.br\mdbpwrbi$\Marketing\PLANEJAMENTO COMERCIAL\Bases de Teste\metas_cobertura_regional_13.11.xlsx"), null, true),
+				    in_Sheet = Fonte{[Item="in",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(in_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"REGIONAL", type text}, {"BASELINE_2023", type number}, {"MÉTRICA", type text}, {"MÊS", type date}, {"VALOR", Int64.Type}}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Tipo Alterado", {"REGIONAL"}, TAB_AUX_REG_REP, {"REGIONAL"}, "TAB_AUX_REG_REP", JoinKind.LeftOuter),
+				    #"TAB_AUX_REG_REP Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "TAB_AUX_REG_REP", {"COD_REPCOMERCIAL"}, {"TAB_AUX_REG_REP.COD_REPCOMERCIAL"}),
+				    #"Consultas Mescladas1" = Table.NestedJoin(#"TAB_AUX_REG_REP Expandido", {"TAB_AUX_REG_REP.COD_REPCOMERCIAL"}, TAB_AUX_FV_REP, {"COD_REPCOMERCIAL"}, "TAB_AUX_FV_REP", JoinKind.LeftOuter),
+				    #"TAB_AUX_FV_REP Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas1", "TAB_AUX_FV_REP", {"COD_FVENDA"}, {"TAB_AUX_FV_REP.COD_FVENDA"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"TAB_AUX_FV_REP Expandido", {"MÉTRICA", "VALOR"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,49 @@
+table TAB_AUX_CATEGORIA_SELLERS
+	lineageTag: 1f6a634e-692a-4c2c-b8b8-bdd82ddbec86
+
+	column Categoria_Sellers
+		lineageTag: 8a19f00f-57d9-4e2e-93a7-37c1f77b8cc3
+		summarizeBy: none
+		sourceColumn: [Value1]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria_MDB
+		lineageTag: bcb30908-038d-40ee-aaf1-8cd76a93b91f
+		summarizeBy: none
+		sourceColumn: [Value2]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_CATEGORIA_SELLERS = calculated
+		mode: import
+		source = ```
+				
+				{
+				    ("ADOÇANTES","SAUDAVEIS"),
+				    ("BEBIDAS","SAUDAVEIS"),
+				    ("BISCOITOS","BISCOITOS"),
+				    ("BOLOS","SAUDAVEIS"),
+				    ("CEREAIS","SAUDAVEIS"),
+				    ("FARINHAS","FARINHAS"),
+				    ("GOURMET","SAUDAVEIS"),
+				    ("MARGARINA E CREME VEGETAL","GORDURAS"),
+				    ("MASSAS","MASSAS"),
+				    ("MASSAS ALIMENTICIAS","MASSAS"),
+				    ("MASSAS INSTANTANEAS","MASSAS"),
+				    ("MATINAIS","SAUDAVEIS"),
+				    ("MISTURA PARA BOLO","SAUDAVEIS"),
+				    ("MOLHOS","SAUDAVEIS"),
+				    ("PADARIA","SAUDAVEIS"),
+				    ("PRE MISTURAS","FARINHAS"),
+				    ("SAL","SAUDAVEIS"),
+				    ("SAUDAVEIS","SAUDAVEIS"),
+				    ("SNACKS","SAUDAVEIS"),
+				    ("TEMPEROS","SAUDAVEIS"),
+				    ("TORRADAS","BISCOITOS")
+				}
+				
+				```
+
+	annotation PBI_Id = dd1ae4867ae149239e0ad662b13388cb
+

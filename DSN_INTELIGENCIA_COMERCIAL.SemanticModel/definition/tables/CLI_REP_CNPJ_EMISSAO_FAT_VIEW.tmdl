@@ -1,0 +1,113 @@
+table CLI_REP_CNPJ_EMISSAO_FAT_VIEW
+	lineageTag: 2de251ee-6921-44f6-b801-28200927cfe8
+
+	column CHAVE
+		dataType: string
+		lineageTag: ecfd881a-a624-4c05-a31c-b2b75cf01ec3
+		summarizeBy: none
+		sourceColumn: CHAVE
+
+		annotation SummarizationSetBy = Automatic
+
+	column REP_RECENTE
+		dataType: string
+		lineageTag: 1a362fab-1ecc-4ca5-b5fe-0c83e2a60eac
+		summarizeBy: none
+		sourceColumn: REP_RECENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CLI_REP_CNPJ_EMISSAO_FAT_VIEW = m
+		mode: import
+		queryGroup: Fatos
+		source = ```
+				let
+				    CLI_REP_CNPJ_EMISSAO_FAT_VIEW = let
+				        Source = Value.NativeQuery(
+				            Snowflake.Databases(ServidorTorre, WarehouseTorre, [CommandTimeout=360]){[Name=RoleTorre]}[Data],
+				            "
+				-- ============================================
+				-- CTE 1: EXTENSAO
+				-- ============================================
+				WITH extensao AS (
+				    SELECT 
+				        DISTINCT 
+				        id_cliente AS cod_cliente,
+				        MAX(id_repres) AS id_rep_comercial,
+				        cod_regional AS COD_REGIONAL,
+				        flag_sit_venda,
+				        CONCAT(cod_cliente, cod_regional) AS chave,
+				        CASE
+				            WHEN cod_regional IN ('200', '201', '202', '203', '205', '206', '207') THEN 'BISCOITOS/MASSAS'
+				            WHEN cod_regional = '217' THEN 'SAUDAVEIS'
+				            WHEN cod_regional IN ('208', '45') THEN 'MOINHOS'
+				            WHEN cod_regional = '218' THEN 'FARELO'
+				            WHEN cod_regional = '209' THEN 'EXPORTACAO'
+				        END AS OPERACAO,
+				        'Extensao' AS Flag
+				    FROM PRD_COE_DB.mercador.dim_cliente_repres ext
+				    INNER JOIN prd_coe_db.mercador.dim_rep_comercial rep
+				        ON ext.id_repres = id_rep_comercial
+				    WHERE operacao <> ''
+				    GROUP BY cod_cliente, cod_regional, flag_sit_venda, operacao, chave
+				),
+				
+				-- ============================================
+				-- CTE 2: HIST
+				-- ============================================
+				hist AS (
+				    SELECT 
+				        cod_cliente,
+				        cod_regional,
+				        CONCAT(cod_cliente, cod_regional) AS chave,
+				        nf.id_rep_comercial,
+				        data_emissao_nota AS data,
+				        'Historico' AS Flag
+				    FROM prd_coe_db.mercador.fat_comercial_nf nf
+				    INNER JOIN prd_coe_db.mercador.dim_rep_comercial rep
+				        ON nf.id_rep_comercial = rep.id_rep_comercial
+				    WHERE data_emissao_nota 
+				        BETWEEN DATE_TRUNC('month', CURRENT_DATE) - INTERVAL '3 years'
+				            AND CURRENT_DATE
+				    QUALIFY ROW_NUMBER() OVER (
+				        PARTITION BY cod_regional, cod_cliente
+				        ORDER BY data_emissao_nota DESC
+				    ) = 1
+				),
+				
+				-- ============================================
+				-- CTE 3: FAT (query final sem FLAG e COD_REGIONAL)
+				-- ============================================
+				fat AS (
+				    SELECT 
+				        CONCAT(nf.cod_cliente, rep.cod_regional) AS chave,
+				        COALESCE(ext.id_rep_comercial, hist.id_rep_comercial) AS rep_recente
+				    FROM prd_coe_db.mercador.fat_comercial_nf nf
+				    LEFT JOIN prd_coe_db.mercador.dim_rep_comercial rep
+				        ON nf.id_rep_comercial = rep.id_rep_comercial
+				    LEFT JOIN extensao ext
+				        ON CONCAT(nf.cod_cliente, rep.cod_regional) = ext.chave
+				    LEFT JOIN hist
+				        ON CONCAT(nf.cod_cliente, rep.cod_regional) = hist.chave
+				    WHERE data_emissao_nota
+				        BETWEEN DATE_TRUNC('month', CURRENT_DATE) - INTERVAL '3 years'
+				            AND CURRENT_DATE
+				)
+				
+				SELECT DISTINCT *
+				FROM fat
+				WHERE chave IS NOT NULL
+				            ",
+				            null, [EnableFolding=true])
+				    in
+				        Source,
+				    #"Tipo Alterado" = Table.TransformColumnTypes(CLI_REP_CNPJ_EMISSAO_FAT_VIEW, {{"CHAVE", type text}, {"REP_RECENTE", type text}}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Tipo Alterado", {"CHAVE"})
+				in
+				    #"Duplicatas Removidas"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

@@ -1,0 +1,171 @@
+table MDB_SELLERS_DOH
+	lineageTag: d106f8db-b31e-4b77-9edb-5dda3e74cb4a
+
+	column CNPJ_DISTRIBUIDOR
+		dataType: string
+		lineageTag: f2b37519-3704-443e-8882-4fd31dcce21b
+		summarizeBy: none
+		sourceColumn: CNPJ_DISTRIBUIDOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_POSICAO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1cefcb60-df28-4cdb-9c71-253a656e7028
+		summarizeBy: none
+		sourceColumn: DATA_POSICAO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CHAVE
+		dataType: string
+		lineageTag: 679363bc-b408-4240-a2b7-afb9f8a10f2a
+		summarizeBy: none
+		sourceColumn: CHAVE
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF_REGIAO
+		dataType: string
+		lineageTag: 31b8b7fe-f916-4ca4-9a57-227bdbb20139
+		summarizeBy: none
+		sourceColumn: UF_REGIAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_SKU_PARTNER
+		dataType: string
+		lineageTag: 358be626-651b-4abd-88be-b167726804f9
+		summarizeBy: none
+		sourceColumn: COD_SKU_PARTNER
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROJETO
+		dataType: string
+		lineageTag: 3375b3a5-b2a0-49b3-bc00-5c6f542e98c5
+		summarizeBy: none
+		sourceColumn: PROJETO
+
+		annotation SummarizationSetBy = Automatic
+
+	column VAL_PESO_LIQUIDO_PRODUTO
+		dataType: double
+		lineageTag: 69ffcab8-9699-4a58-8549-da130aa941c3
+		summarizeBy: sum
+		sourceColumn: VAL_PESO_LIQUIDO_PRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_ULT_TRES_MES_MEDIA_DIA_PESO
+		dataType: double
+		lineageTag: 742e77e5-6946-4343-9cae-63bec3c5bc61
+		summarizeBy: sum
+		sourceColumn: VAL_ULT_TRES_MES_MEDIA_DIA_PESO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_VALUE_IN_STOCK
+		dataType: double
+		lineageTag: 8e44f550-ffcd-4dc8-80ee-47b5ec9e9d52
+		summarizeBy: sum
+		sourceColumn: VAL_VALUE_IN_STOCK
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COD_REP = RELATED(TAB_DEPARA_VENDEDORES_SELLERS[COD_REP])
+		lineageTag: 32a09e6e-6a45-4177-8aaf-3b11f00032b7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MDB_SELLERS_DOH = m
+		mode: import
+		queryGroup: Fatos
+		source = ```
+				let
+				    Source = Value.NativeQuery(
+				        Snowflake.Databases(ServidorTorre,WarehouseTorre,[CommandTimeout=360]){[Name=RoleTorre]}[Data],
+				
+				"With extensao as(
+				    select 
+				        distinct 
+				        id_cliente as cod_cliente,
+				        id_repres as id_rep_comercial,
+				        regional,
+				        flag_sit_venda,
+				        concat(id_cliente,regional) as chave
+				    from
+				        PRD_COE_DB.mercador.dim_cliente_repres ext
+				    inner join
+				        prd_coe_db.mercador.dim_rep_comercial rep
+				    on
+				    ext.id_repres = id_rep_comercial
+				    where regional <> ''),
+				Sellers as(
+				Select sel.*, desc_tpprod, desc_familia, 
+				case when nome_regiao_2 in ('UN PE+PB+AL+RN','UN PE/PB/AL/RN') then 'UN PE/PB/AL/RN'
+				    when nome_regiao_2 in ('UN CE+PI+MA','UN CE/PI/MA') then 'UN CE/PI/MA'
+				    when nome_regiao_2 = 'UN SP' then 'UN SP'
+				    when nome_regiao_2 = 'UN SUL' then 'UN SUL'
+				    when nome_regiao_2 in ('UN BA+SE','UN BA/SE') then 'UN BA/SE'
+				    when nome_regiao_2 in ('UN NO+CO', 'UN NO/CO') then 'UN NO/CO'
+				    when nome_regiao_2 in ('UN RJ/ES/MG','UN RJ+ES+MG') then 'UN RJ/ES/MG'
+				    else 'UN SAUDABILIDADE' end as Regional,
+				    concat(NUM_CNPJ_DISTRIBUIDOR_2,regional) as chave
+				from 
+				    prd_stg_db.sellers.doh_distribuidores sel
+				left join
+				    prd_coe_db.mercador.dim_produto prd
+				on
+				sel.cod_sku_partner = prd.cod_produto),
+				final as (
+				select sellers.*, extensao.id_rep_comercial from sellers
+				left join
+				extensao
+				on
+				sellers.chave = extensao.chave)
+				select 
+				            NUM_CNPJ_DISTRIBUIDOR_2 AS CNPJ_DISTRIBUIDOR,
+				            DATA_POSICAO,
+				            CONCAT(NUM_CNPJ_DISTRIBUIDOR_2, case when nome_regiao_2 = 'UN PE+PB+AL+RN' then 'UN PE/PB/AL/RN'
+				            when nome_regiao_2 = 'UN CE+PI+MA' then 'UN CE/PI/MA'
+				            when nome_regiao_2 = 'UN SP' then 'UN SP'
+				            when nome_regiao_2 = 'UN SUL' then 'UN SUL'
+				            when nome_regiao_2 = 'UN BA+SE' then 'UN BA/SE'
+				            when nome_regiao_2 = 'UN NO+CO' then 'UN NO/CO'
+				            when nome_regiao_2 = 'UN RJ+ES+MG' then 'UN RJ/ES/MG'
+				            else 'UN SAUDABILIDADE' end) AS CHAVE,
+				            COD_UF_REGIAO AS UF_REGIAO,
+				            COD_SKU_PARTNER,
+				            PROJETO,
+				            ROUND(VAL_PESO_LIQUIDO_PRODUTO,2) AS VAL_PESO_LIQUIDO_PRODUTO,
+				            ROUND(VAL_ULT_TRES_MES_MEDIA_DIA_PESO,2) AS VAL_ULT_TRES_MES_MEDIA_DIA_PESO,
+				            ROUND(VAL_VALUE_IN_STOCK,2) AS VAL_VALUE_IN_STOCK
+				from final
+				WHERE
+				            DATA_POSICAO >= TO_DATE('" & Text.From(Date.Day(RangeStart)) & "/" & Text.From(Date.Month(RangeStart)) & "/" & Text.From(Date.Year(RangeStart)) & "', 'DD/MM/YYYY')
+				            AND DATA_POSICAO < TO_DATE('" & Text.From(Date.Day(RangeEnd)) & "/" & Text.From(Date.Month(RangeEnd)) & "/" & Text.From(Date.Year(RangeEnd)) & "', 'DD/MM/YYYY')",
+				
+				        null,
+				        [EnableFolding = true]
+				    )
+				in
+				    Source
+				```
+
+	annotation PBI_IsMQueryFoldable = True
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

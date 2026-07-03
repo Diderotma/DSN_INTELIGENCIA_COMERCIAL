@@ -1,0 +1,1296 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 2908.5910469633232,
+            "y": 364.35182477741341
+          },
+          "nodeIndex": "CLI_REP_CNPJ_EMISSAO_FAT_VIEW",
+          "nodeLineageTag": "2de251ee-6921-44f6-b801-28200927cfe8",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3192.5910469633232,
+            "y": 364.35182477741341
+          },
+          "nodeIndex": "D_DS_CORP_TIPO_PEDIDO",
+          "nodeLineageTag": "11ce7862-c7e6-4775-bbc5-7c4b9820085c",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3476.5910469633232,
+            "y": 340.35182477741341
+          },
+          "nodeIndex": "D_DS_CTRL_RM_DEPARA_CANAL",
+          "nodeLineageTag": "04b390d6-4b3e-4f52-9439-1706c6f149f0",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3760.5910469633232,
+            "y": 352.35182477741341
+          },
+          "nodeIndex": "D_DSN_ACCDB_LOG_TBL_DE_PARA_UNIDADES",
+          "nodeLineageTag": "c645a111-380d-42f3-9368-b4a8dd52cdf8",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4044.5910469633232,
+            "y": 304.35182477741341
+          },
+          "nodeIndex": "MDB_D_CLIENTE",
+          "nodeLineageTag": "e9da36c0-f110-482b-93d2-28588b055683",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.25763615947949,
+            "y": 162.97352691354513
+          },
+          "nodeIndex": "MDB_D_PRODUTO",
+          "nodeLineageTag": "f8f18ed9-832b-4d3b-b42a-0fa07dc7b4ac",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4328.5910469633236,
+            "y": 340.35182477741341
+          },
+          "nodeIndex": "MDB_D_ROTA",
+          "nodeLineageTag": "102c70a9-b453-4a05-8086-afda5d64454a",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4612.5910469633236,
+            "y": 278.35182477741341
+          },
+          "nodeIndex": "MDB_D_TEMPO",
+          "nodeLineageTag": "6a4c95d5-0194-45b9-89aa-93dd59ba0562",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2106.5910469633232,
+            "y": 501.95389641478863
+          },
+          "nodeIndex": "MDB_D_UF",
+          "nodeLineageTag": "2279cabf-c89c-4698-9e3e-18c34d19f673",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4896.5910469633236,
+            "y": 328.35182477741341
+          },
+          "nodeIndex": "TAB_AUX_D_TEMPO",
+          "nodeLineageTag": "e0a1ed3e-08cb-4579-8033-8a20143e5065",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1503.48671146902,
+            "y": 163.76762422189404
+          },
+          "nodeIndex": "TAB_AUX_FV_REP",
+          "nodeLineageTag": "94bd7b60-8da4-47e9-9d28-c5e92a9ed98e",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 903.01159024883214,
+            "y": 285.78696221028645
+          },
+          "nodeIndex": "TAB_AUX_REG_REP",
+          "nodeLineageTag": "a6d5fa9f-1de8-4bd1-8ba3-f8fbf5ec761c",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2674.5910469633232,
+            "y": 302.35182477741341
+          },
+          "nodeIndex": "TAB_CANAL_SEGMENTO",
+          "nodeLineageTag": "c8b1d6da-842c-4999-b1c7-db1e4a47b0b4",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5180.5910469633236,
+            "y": 352.35182477741341
+          },
+          "nodeIndex": "TAB_CLIENTE_SOMA",
+          "nodeLineageTag": "43628ea2-f24b-4b85-8ca9-9a3ee96138b2",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5464.5910469633236,
+            "y": 340.35182477741341
+          },
+          "nodeIndex": "TAB_D_CANAL",
+          "nodeLineageTag": "95bd2b89-4fd6-4400-9551-6e90d53f0d1b",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1538.4551528687598,
+            "y": 654.70364955482682
+          },
+          "nodeIndex": "TAB_DATAFIX_FVREP",
+          "nodeLineageTag": "a5c27055-3bf3-4e50-9fba-574b0140dca1",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 290.28102581252449
+          },
+          "nodeIndex": "TAB_DE_PARA_MARCAS",
+          "nodeLineageTag": "8868320a-c093-4a1f-aeda-6818ccf78996",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 70.0976354049019,
+            "y": 513.14521331831565
+          },
+          "nodeIndex": "TAB_DE_PARA_MARCAS_SAD",
+          "nodeLineageTag": "e1b9bb4f-213e-470f-b99f-18e7359256ee",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 124.16487355411448,
+            "y": -39.232808618092804
+          },
+          "nodeIndex": "TAB_DE_PARA_MIDWAY_SKU",
+          "nodeLineageTag": "a9254a6b-87ad-43ad-aed9-b8be35c6ec8b",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2106.5852260233796,
+            "y": 102.74975314003819
+          },
+          "nodeIndex": "TAB_DE_PARA_UF_SELLOUT",
+          "nodeLineageTag": "ba139ab5-f29e-4362-872b-aab403a32154",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5748.5910469633236,
+            "y": 340.35182477741341
+          },
+          "nodeIndex": "TAB_DEPARA_DIRETORIA",
+          "nodeLineageTag": "bb72df87-d87f-4786-9756-356095551149",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 902.97361979551624,
+            "y": -50
+          },
+          "nodeIndex": "TAB_DEPARA_REP",
+          "nodeLineageTag": "10775e84-1785-4374-808e-b8560edda630",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6032.5910469633236,
+            "y": 364.35182477741341
+          },
+          "nodeIndex": "TAB_DEPARA_VENDEDORES_SELLERS",
+          "nodeLineageTag": "0bcc78aa-dbce-4b90-8421-2f5d60f92f6c",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6316.5910469633236,
+            "y": 364.35182477741341
+          },
+          "nodeIndex": "TAB_FAMILIAS_ESTRATEGICAS",
+          "nodeLineageTag": "803d038e-4a11-4740-acc7-607c5dd83e81",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 929.49846846831269,
+            "y": 1038.6097183840975
+          },
+          "nodeIndex": "TAB_FASEAMENTO_COBERTURA",
+          "nodeLineageTag": "dd7e660b-9b7c-4748-9ebb-491db271dfb7",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1822.4551528687598,
+            "y": 235.00873836150595
+          },
+          "nodeIndex": "TAB_GABARITO_SHARE",
+          "nodeLineageTag": "665ec61e-5406-4f14-a914-b0c12b2b51fb",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6600.5910469633236,
+            "y": 328.35182477741341
+          },
+          "nodeIndex": "TAB_INATIVIDADE_CLIENTES",
+          "nodeLineageTag": "0bbe1cd0-7395-485c-9e36-2ec1bd11ede2",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6884.5910469633236,
+            "y": 352.35182477741341
+          },
+          "nodeIndex": "TAB_ITENS_PLR_LEGADO",
+          "nodeLineageTag": "6c9b9c4a-2192-489f-ae25-a9779f935bd8",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 7168.5910469633236,
+            "y": 352.35182477741341
+          },
+          "nodeIndex": "TAB_ITENS_PLR_PIPELINE",
+          "nodeLineageTag": "4ead5fb9-ef85-44b4-bf5b-0aa293c1b4b1",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1187.24833246065,
+            "y": 115.695691444364
+          },
+          "nodeIndex": "TAB_META_COBERTURA_REGIONAL",
+          "nodeLineageTag": "516bcc2e-fbd1-465f-ae73-cf24afc84210",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 7452.5910469633236,
+            "y": 376.35182477741341
+          },
+          "nodeIndex": "TAB_MODO_VISUALIZACAO",
+          "nodeLineageTag": "00bf694d-4833-4ea5-a4ce-30946867f048",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 7736.5910469633236,
+            "y": 352.35182477741341
+          },
+          "nodeIndex": "TAB_MOTIVO_CANCELAMENTO_DEPARA",
+          "nodeLineageTag": "2fa43a74-eedd-4199-93ae-eba57d160e58",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 8020.5910469633236,
+            "y": 364.35182477741341
+          },
+          "nodeIndex": "TAB_NOVOS_NEGOCIOS",
+          "nodeLineageTag": "c95ceef3-c096-46cf-94b9-f833d64272d8",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 8304.5910469633236,
+            "y": 328.35182477741341
+          },
+          "nodeIndex": "TAB_OCT_Regional",
+          "nodeLineageTag": "0a335f11-ea56-4a58-9975-eb96788fd87f",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2390.5910469633232,
+            "y": 278.35182477741341
+          },
+          "nodeIndex": "TAB_PORTIFOLIO_PRIORITARIO",
+          "nodeLineageTag": "e9fbdd05-6824-4819-8da0-23a971448ab5",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 8588.5910469633236,
+            "y": 352.35182477741341
+          },
+          "nodeIndex": "TAB_PRODUTOS_ESTRATEGICOS",
+          "nodeLineageTag": "46da5362-7385-4d43-927b-9448d14e1e3a",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 8872.5910469633236,
+            "y": 304.35182477741341
+          },
+          "nodeIndex": "TAB_REPRESENTANTES",
+          "nodeLineageTag": "10d7a736-8d3c-4f91-9a6a-a5f9cf40ba70",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 9156.5910469633236,
+            "y": 328.35182477741341
+          },
+          "nodeIndex": "TAB_SKU_HEROI",
+          "nodeLineageTag": "2f39ba48-45d6-4bce-aed9-5e3442329577",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.62788799175723,
+            "y": 187.74871355272865
+          },
+          "nodeIndex": "TAB_TOP15_SKU",
+          "nodeLineageTag": "7ae2f425-c310-422f-b729-75dfe3b4dc22",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1254.2333844164177,
+            "y": 365.93736184266049
+          },
+          "nodeIndex": "TAB_VENDEDORES",
+          "nodeLineageTag": "65d096e6-9fb8-4dfd-9f22-f15baf77501b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 9390.5910469633236,
+            "y": 376.35182477741341
+          },
+          "nodeIndex": "DataAtualizacao",
+          "nodeLineageTag": "f8df2247-26f5-41c7-9bc0-db896833955a",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 9624.5910469633236,
+            "y": 304.35182477741341
+          },
+          "nodeIndex": "FAT_COMERCIAL_METAS_VEND_PRODUTO_CLIENTE",
+          "nodeLineageTag": "879fa3c2-3d46-45ee-ae76-ec21a0c1117c",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 9908.5910469633236,
+            "y": 278.35182477741341
+          },
+          "nodeIndex": "FAT_LOG_FV",
+          "nodeLineageTag": "4b4d2d77-9620-4b55-aaeb-f5e3799d907f",
+          "size": {
+            "height": 318,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 10142.591046963324,
+            "y": 316.35182477741341
+          },
+          "nodeIndex": "FAT_ORC_CLIENTE",
+          "nodeLineageTag": "8bdccb16-f335-46f7-b0d4-ddae6f289e8b",
+          "size": {
+            "height": 242,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 10426.591046963324,
+            "y": 278.35182477741341
+          },
+          "nodeIndex": "MDB_D_CLIENTE_C",
+          "nodeLineageTag": "a2a0a067-2f79-4821-ba9d-9109e7cd763d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 10710.591046963324,
+            "y": 292.35182477741341
+          },
+          "nodeIndex": "MDB_DS_COM_ACOMP_VISITAS",
+          "nodeLineageTag": "24439880-4908-4c99-8a57-134f7deaa1d9",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 10994.591046963324,
+            "y": 316.35182477741341
+          },
+          "nodeIndex": "TAB_DISTRIBUIDORES_DESCONSIDERADOS",
+          "nodeLineageTag": "ff26f17e-9361-4318-b698-c1001671d42b",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 11228.591046963324,
+            "y": 278.35182477741341
+          },
+          "nodeIndex": "MDB_DS_LOG_DEMANDA_LIQ",
+          "nodeLineageTag": "d6acd3ba-f9f5-403b-b1f7-0b65e007073e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 11462.591046963324,
+            "y": 278.35182477741341
+          },
+          "nodeIndex": "MDB_DS_LOG_FATUR_LT_CLIENTE",
+          "nodeLineageTag": "24446dc8-d363-446b-9bdc-02cf5623add8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 11746.591046963324,
+            "y": 278.35182477741341
+          },
+          "nodeIndex": "MDB_DS_LOG_FV_FAT",
+          "nodeLineageTag": "9be3ff2e-382f-46a0-82cb-6359e307dd3b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 11980.591046963324,
+            "y": 0
+          },
+          "nodeIndex": "MDB_DS_LOG_PEDIDOS_PENDENTES",
+          "nodeLineageTag": "ed23d62c-9d62-405a-9d17-53fc51ab13f6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 14304.1824218496,
+            "y": 50
+          },
+          "nodeIndex": "MDB_DS_META_MERCADOR",
+          "nodeLineageTag": "7d486236-75bb-4991-b02e-1a64a6000398",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 12214.591046963324,
+            "y": 0
+          },
+          "nodeIndex": "MDB_NIELSEN_RETAIL",
+          "nodeLineageTag": "1fab2eaa-692d-4fad-a0c7-38888f1ee590",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 12632.509321940579,
+            "y": 0
+          },
+          "nodeIndex": "MDB_NIELSEN_SCANTRACK",
+          "nodeLineageTag": "51653940-c66f-463c-8940-e633bfc6e1c3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 13050.427596917834,
+            "y": 0
+          },
+          "nodeIndex": "MDB_NIELSEN_SCANTRACK_SUMARIZADA",
+          "nodeLineageTag": "f7b42cf5-0800-414a-aa6b-04a19ba6aa31",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 13468.34587189509,
+            "y": 0
+          },
+          "nodeIndex": "MDB_SELLERS",
+          "nodeLineageTag": "7e230529-60c6-4a2e-9370-b36bfc7abe2a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 13886.264146872345,
+            "y": 2
+          },
+          "nodeIndex": "MDB_SELLERS_DOH",
+          "nodeLineageTag": "d106f8db-b31e-4b77-9edb-5dda3e74cb4a",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 16764.305434458947,
+            "y": 84
+          },
+          "nodeIndex": "TAB_AUX_CANAL_DOH",
+          "nodeLineageTag": "4c95d1bb-2432-485b-890c-5bd17c2f158a",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 15280.223426052717,
+            "y": 48
+          },
+          "nodeIndex": "TAB_AUX_CATEGORIA_DOH",
+          "nodeLineageTag": "e46c5cb3-4ffc-4719-909b-a7a5f0a1e2b2",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 17135.325936560508,
+            "y": 84
+          },
+          "nodeIndex": "TAB_AUX_MODO_VISUALIZACAO",
+          "nodeLineageTag": "5609a4d4-6193-4811-9ca4-555748c5a575",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 17506.346438662065,
+            "y": 84
+          },
+          "nodeIndex": "TAB_AUX_MODO_VISUALIZACAO_2",
+          "nodeLineageTag": "67334492-68c1-46ea-8f78-b38c486862a3",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 17877.366940763623,
+            "y": 84
+          },
+          "nodeIndex": "TAB_AUX_MODO_VISUALIZACAO_3",
+          "nodeLineageTag": "942759bc-e4d1-4665-a012-ca3fad1e5ea5",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 16022.264430255833,
+            "y": 72
+          },
+          "nodeIndex": "TAB_AUX_SELL_OUT",
+          "nodeLineageTag": "ae676b42-bc3a-4a86-a9f8-86e636857053",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 16393.28493235739,
+            "y": 72
+          },
+          "nodeIndex": "TAB_AUX_SELLOUT",
+          "nodeLineageTag": "e78274ca-d0dd-47c6-89a5-e731d488bf8f",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 18248.387442865183,
+            "y": 84
+          },
+          "nodeIndex": "TAB_AUX_TARGET",
+          "nodeLineageTag": "3565e29c-8b33-4160-9d8b-a713a953671f",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 15651.243928154276,
+            "y": 60
+          },
+          "nodeIndex": "TAB_AUX_UF_DOH",
+          "nodeLineageTag": "b583320a-0a49-4334-b3af-09935f0ce71a",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 14909.202923951158,
+            "y": 24
+          },
+          "nodeIndex": "TAB_BUILD_IN_BLOCKS",
+          "nodeLineageTag": "c528061e-2d5f-49a7-8571-f7e58f3e1a58",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 18619.407944966741,
+            "y": 84
+          },
+          "nodeIndex": "TAB_MODO_ADP",
+          "nodeLineageTag": "6c29894e-efe9-4bc5-bdf1-e9fa7c9cc6ba",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 18990.428447068298,
+            "y": 84
+          },
+          "nodeIndex": "TAB_MODO_TENDENCIA",
+          "nodeLineageTag": "60caed09-402a-40f3-a1b6-ed16cc802061",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 14538.1824218496,
+            "y": 0
+          },
+          "nodeIndex": "TAB_ORCAMENTO",
+          "nodeLineageTag": "4efb8342-a4a7-4d36-ab09-1935e8287f02",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 19361.448949169855,
+            "y": 84
+          },
+          "nodeIndex": "TAB_TARGET_SELLOUT",
+          "nodeLineageTag": "a0d08130-429a-47b9-8552-eba0e847d89b",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 19595.448949169855,
+            "y": 0
+          },
+          "nodeIndex": "MDB_F_COMERCIAL_META_SEOP_FUT",
+          "nodeLineageTag": "4cf0e0a4-f72c-4e75-9da0-86184648d418",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 19983.361261867703,
+            "y": 0
+          },
+          "nodeIndex": "MDB_ROTAS_DE_VISITAS",
+          "nodeLineageTag": "dbf47dc2-2d23-41f1-99cc-e01269bd6bdd",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 20217.361261867703,
+            "y": 0
+          },
+          "nodeIndex": "Parâmetro_DOH_Inicial",
+          "nodeLineageTag": "aa3facc5-bab9-48b6-86df-ed2f3fe9fd87",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 20593.645347411464,
+            "y": 12
+          },
+          "nodeIndex": "TAB_AUX_CANAL",
+          "nodeLineageTag": "01cef35c-f872-4892-9a71-e36a8c60b865",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 20969.929432955225,
+            "y": 12
+          },
+          "nodeIndex": "TAB_AUX_CANAL_RETAIL",
+          "nodeLineageTag": "ac4b2bb5-3e4f-483b-949e-4a8c68a2a3ba",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 26990.474801655397,
+            "y": 48
+          },
+          "nodeIndex": "TAB_AUX_CATEGORIA_SELLERS",
+          "nodeLineageTag": "1f6a634e-692a-4c2c-b8b8-bdd82ddbec86",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 27366.758887199157,
+            "y": 48
+          },
+          "nodeIndex": "TAB_AUX_GRUPO_CAL_FECHAMENTO_1",
+          "nodeLineageTag": "09b95e34-5ec0-4f48-810b-71c9afe14435",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 27743.042972742918,
+            "y": 48
+          },
+          "nodeIndex": "TAB_AUX_GRUPO_NEGOCIO",
+          "nodeLineageTag": "fc957880-beba-4893-a85a-acf8ebf8f0a7",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 21346.213518498986,
+            "y": 12
+          },
+          "nodeIndex": "TAB_AUX_METRICAS_MKTSHARE",
+          "nodeLineageTag": "f7835951-5dde-4f42-924c-0e377c606907",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 22475.065775130268,
+            "y": 36
+          },
+          "nodeIndex": "TAB_AUX_PARAMETRO_CARGO",
+          "nodeLineageTag": "6470fb6a-fec8-459f-8681-f1c13fe2bb52",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 22851.349860674029,
+            "y": 36
+          },
+          "nodeIndex": "TAB_AUX_PARAMETRO_SAD_1",
+          "nodeLineageTag": "c8d6cbf2-33c9-4aea-a867-4a3df6c975c7",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 23227.633946217789,
+            "y": 36
+          },
+          "nodeIndex": "TAB_AUX_PARAMETRO_SAD_2",
+          "nodeLineageTag": "2b26888f-f589-459c-9692-068dc2a9335f",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 23603.91803176155,
+            "y": 36
+          },
+          "nodeIndex": "TAB_AUX_PARAMETRO_SELLERS_DOH",
+          "nodeLineageTag": "21240e90-f160-439d-93ce-6549b189de86",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 23980.202117305311,
+            "y": 36
+          },
+          "nodeIndex": "TAB_AUX_PARAMETRO_SELLERS_MICRO",
+          "nodeLineageTag": "3d323db3-db2e-4af9-993b-eddec128957e",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 24356.486202849072,
+            "y": 36
+          },
+          "nodeIndex": "TAB_AUX_PARAMETRO_TORRE_ADP",
+          "nodeLineageTag": "c6129520-6e40-4c41-b8a1-8a9dc9364769",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 24732.770288392832,
+            "y": 36
+          },
+          "nodeIndex": "TAB_AUX_PARAMETRO_TORRE_MACRO",
+          "nodeLineageTag": "53fa43d0-faa3-4da9-8a23-464d09142f2b",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 25109.054373936593,
+            "y": 36
+          },
+          "nodeIndex": "TAB_AUX_PARAMETRO_TORRE_MICRO",
+          "nodeLineageTag": "93e26bca-fcb7-41ba-a69b-dfe314fa84e0",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 25485.338459480354,
+            "y": 36
+          },
+          "nodeIndex": "TAB_AUX_PARAMETRO_TORRE_RETAIL",
+          "nodeLineageTag": "fcf27d26-9a0e-41b4-900a-1f3caa98098a",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 25861.622545024115,
+            "y": 36
+          },
+          "nodeIndex": "TAB_AUX_PARAMETROS",
+          "nodeLineageTag": "92705658-4bac-4873-b5b2-7791375b3e79",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 21722.497604042746,
+            "y": 12
+          },
+          "nodeIndex": "TAB_AUX_PRODUTO",
+          "nodeLineageTag": "c22c88c3-5a8c-401e-813c-00ada779569c",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 26237.906630567875,
+            "y": 36
+          },
+          "nodeIndex": "TAB_AUX_TEMPO",
+          "nodeLineageTag": "ce2f4e8e-eccb-4b83-a4d0-fbc8464ff1a3",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 22098.781689586507,
+            "y": 12
+          },
+          "nodeIndex": "TAB_AUX_UF",
+          "nodeLineageTag": "5f70ebf6-96f7-4e05-a996-2ca875ac4ee7",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 28119.327058286679,
+            "y": 48
+          },
+          "nodeIndex": "TAB_AUX_VENDEDORES_SELLERS",
+          "nodeLineageTag": "fda099ea-7f23-46db-b739-0d53e7b46375",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 26614.190716111636,
+            "y": 36
+          },
+          "nodeIndex": "TAB_PARAMETRO_TEMPO",
+          "nodeLineageTag": "d25b00f4-fd78-411f-bcb9-444c96793453",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 28495.611143830443,
+            "y": 48
+          },
+          "nodeIndex": "Ultimos6M",
+          "nodeLineageTag": "0f4977c8-74e6-4637-8f22-5b65cd85529f",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 28729.611143830443,
+            "y": 0
+          },
+          "nodeIndex": "01 Medidas",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 39.450695702325504,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": true,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 1,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [],
+      "name": "Layout 1",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": true,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Layout 1",
+  "defaultDiagram": "Todas as tabelas"
+}

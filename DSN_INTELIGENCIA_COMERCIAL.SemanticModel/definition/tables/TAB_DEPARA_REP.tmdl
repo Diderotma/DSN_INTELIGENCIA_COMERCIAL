@@ -1,0 +1,78 @@
+table TAB_DEPARA_REP
+	lineageTag: 10775e84-1785-4374-808e-b8560edda630
+
+	column Cod_FV
+		dataType: string
+		lineageTag: 7a12873a-453f-4434-bed8-4ecfd1dd2feb
+		summarizeBy: none
+		sourceColumn: Cod_FV
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_FV
+		dataType: string
+		lineageTag: f3f4eb90-3ee9-456d-89ce-271de4b00578
+		summarizeBy: none
+		sourceColumn: Nome_FV
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_GV
+		dataType: string
+		lineageTag: 3b67254f-ac8d-42c3-ac83-a39f1d2ad456
+		summarizeBy: none
+		sourceColumn: Nome_GV
+
+		annotation SummarizationSetBy = Automatic
+
+	column REGIONAL
+		dataType: string
+		lineageTag: 4aa558cb-549b-4dba-9cc7-87d054d3399e
+		summarizeBy: none
+		sourceColumn: REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_GC
+		dataType: string
+		lineageTag: b96019c1-c512-41a0-854b-ee0193c95318
+		summarizeBy: none
+		sourceColumn: Nome_GC
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REP_COMERCIAL
+		dataType: string
+		lineageTag: 61a61e30-38ac-44f8-a38a-8abb67a588c8
+		summarizeBy: none
+		sourceColumn: COD_REP_COMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column AREA
+		dataType: string
+		lineageTag: 935614cb-62db-455d-b7f6-99c0db802b1d
+		summarizeBy: none
+		sourceColumn: AREA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_DEPARA_REP = m
+		mode: import
+		queryGroup: De_Para
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("fZDBbsMgDIZfxcq5K2uqdd3RIQ7yRnAGJIdGff/XmBnNIVO1A7L4Mb//z+vatNdLc2iGBSzBF0IkxxLQQ6uqe6rOQVUzsRlxf4NPiY7Az5zKZ4pgZfTVwmBGq+rp/Pb+oXWh0MOCTnb2zPrUczxCTwMlhBfAyDBizByKaSgjT3pKkNpT1fthbS7tuaKkCVjtbwHS7A121nhK2SzHqatU/zcoUpq2qhEG7BiDaNxkJVjyXnaADzfNGrIElpLX/rYo7fV1o30+lDZiXdD3TOriqKxRnSCT9JJY/oLX1gf4/Qc=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Cod_FV = _t, Nome_FV = _t, Nome_GV = _t, REGIONAL = _t, NOME_GR = _t, Nome_GC = _t, COD_REP_COMERCIAL = _t, NOME_REP_COMERCIAL = _t, NOME_DIRETOR = _t, USUARIO_AD = _t, QTD_CLIENTES2 = _t, FLAG_SIT_VENDA = _t, AREA = _t, REGIONAL_PRIORIDADE = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Cod_FV", type text}, {"Nome_FV", type text}, {"Nome_GV", type text}, {"REGIONAL", type text}, {"NOME_GR", type text}, {"Nome_GC", type text}, {"COD_REP_COMERCIAL", type text}, {"NOME_REP_COMERCIAL", type text}, {"NOME_DIRETOR", type text}, {"USUARIO_AD", type text}, {"QTD_CLIENTES2", type text}, {"FLAG_SIT_VENDA", type text}, {"AREA", type text}, {"REGIONAL_PRIORIDADE", type text}}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Tipo Alterado", "TESTE", each if [REGIONAL] = "UN SP" then "UN SP" else [REGIONAL]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Coluna Condicional Adicionada",{{"TESTE", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado1",{"REGIONAL", "NOME_DIRETOR", "NOME_REP_COMERCIAL", "NOME_GR", "QTD_CLIENTES2", "REGIONAL_PRIORIDADE", "USUARIO_AD", "FLAG_SIT_VENDA"}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Colunas Removidas",{"Cod_FV", "Nome_FV", "Nome_GV", "TESTE", "Nome_GC", "COD_REP_COMERCIAL", "AREA"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Reordenadas",{{"TESTE", "REGIONAL"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

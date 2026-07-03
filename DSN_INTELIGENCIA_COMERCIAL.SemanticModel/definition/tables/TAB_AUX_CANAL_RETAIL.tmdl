@@ -1,0 +1,32 @@
+table TAB_AUX_CANAL_RETAIL
+	lineageTag: ac4b2bb5-3e4f-483b-949e-4a8c68a2a3ba
+
+	column Canal_Retail
+		lineageTag: 53565b20-b12a-4b49-8e64-604b99feb40c
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_CANAL_RETAIL = calculated
+		mode: import
+		source = ```
+				
+				{
+				    ("CASH"),
+				    ("AS"),
+				    ("CONVENIENCIA"),
+				    ("HIPERMERCADO"),
+				    ("INDEPENDENTE"),
+				    ("MODERNO"),
+				    ("SUPERMERCADO GDE"),
+				    ("SUPERMERCADO PEQ"),
+				    ("TRADICIONAL"),
+				    ("VAREJO"),
+				    ("VAREJO+CASH")
+				}
+				
+				```
+
+	annotation PBI_Id = eaf023afbad445bd8f2242802736b212
+

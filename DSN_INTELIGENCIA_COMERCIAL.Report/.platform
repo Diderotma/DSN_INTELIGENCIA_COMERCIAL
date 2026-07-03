@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "DSN_INTELIGENCIA_COMERCIAL"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bd3925f3-ec1a-4ea8-99ce-570cf92ba28b"
+  }
+}

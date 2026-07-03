@@ -1,0 +1,25 @@
+table TAB_AUX_MODO_VISUALIZACAO_3
+	lineageTag: 942759bc-e4d1-4665-a012-ca3fad1e5ea5
+
+	column Categoria
+		dataType: string
+		lineageTag: e200afef-75ae-4421-bd40-436510e0ee7a
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_MODO_VISUALIZACAO_3 = m
+		mode: import
+		queryGroup: Auxiliares
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WckksSVRwLi3xT0tTitWB8l1zM4uLDy/OV4qNBQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Categoria = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Categoria", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

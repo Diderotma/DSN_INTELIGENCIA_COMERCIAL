@@ -1,0 +1,50 @@
+table TAB_DEPARA_VENDEDORES_SELLERS
+	lineageTag: 0bcc78aa-dbce-4b90-8421-2f5d60f92f6c
+
+	column CHAVE
+		dataType: string
+		lineageTag: 1c2ea433-a8e6-4b7b-879f-f5422ab885a2
+		summarizeBy: none
+		sourceColumn: CHAVE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REP
+		dataType: string
+		lineageTag: ac4d8be0-7d6a-4719-b592-10344ea343c6
+		summarizeBy: none
+		sourceColumn: COD_REP
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_DEPARA_VENDEDORES_SELLERS = m
+		mode: import
+		queryGroup: De_Para
+		source = ```
+				let
+				Source = Value.NativeQuery(
+				    Snowflake.Databases(ServidorTorre,WarehouseTorre,[CommandTimeout=360]){[Name=RoleTorre]}[Data], 
+				    "select 
+				        concat(id_cliente,regional) as chave,
+				        MAX(id_repres) as COD_REP
+				    from
+				        PRD_COE_DB.mercador.dim_cliente_repres ext
+				    inner join
+				        prd_coe_db.mercador.dim_rep_comercial rep
+				    on
+				    ext.id_repres = id_rep_comercial
+				    where regional <> ''
+				    GROUP BY
+				    CHAVE
+				
+				", 
+				    null,[EnableFolding=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Source,{{"COD_REP", type text}})
+				in
+				    #"Tipo Alterado"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

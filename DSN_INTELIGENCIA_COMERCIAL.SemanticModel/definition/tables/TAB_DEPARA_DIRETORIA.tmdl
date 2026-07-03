@@ -1,0 +1,51 @@
+table TAB_DEPARA_DIRETORIA
+	lineageTag: bb72df87-d87f-4786-9756-356095551149
+
+	column COD_GR
+		dataType: string
+		lineageTag: 78ec1687-6ee6-4a42-a749-627f20d44c21
+		summarizeBy: none
+		sourceColumn: COD_GR
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOME_GR
+		dataType: string
+		lineageTag: ede58fdc-6334-426a-83f2-c8650a1d7818
+		summarizeBy: none
+		sourceColumn: NOME_GR
+
+		annotation SummarizationSetBy = Automatic
+
+	column REGIONAL
+		dataType: string
+		lineageTag: f295a8f2-7eff-4838-a0d3-308e6d879ce0
+		summarizeBy: none
+		sourceColumn: REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIRETOR
+		dataType: string
+		lineageTag: 138b9787-ec09-442b-ad0a-678d47962de9
+		summarizeBy: none
+		sourceColumn: DIRETOR
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_DEPARA_DIRETORIA = m
+		mode: import
+		queryGroup: De_Para
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("\\mdbnasff214.mdb.com.br\mdbpwrbi$\Marketing\PLANEJAMENTO COMERCIAL\DE_PARA_DIRETORIA.xlsx"), null, true),
+				    #"2025-03-11 10_54am (1)_Sheet" = Fonte{[Item="2025-03-11 10_54am (1)",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"2025-03-11 10_54am (1)_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"COD_GR", type text}, {"NOME_GR", type text}, {"REGIONAL", type text}, {"DIRETOR", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

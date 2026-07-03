@@ -1,0 +1,58 @@
+table TAB_D_CANAL
+	lineageTag: 95bd2b89-4fd6-4400-9551-6e90d53f0d1b
+
+	column CANAL
+		dataType: string
+		lineageTag: 95556113-bed1-4d85-90cf-31ca1504fa57
+		summarizeBy: none
+		sourceColumn: CANAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column CANAL_VENDA
+		dataType: string
+		lineageTag: c5b69bc6-3050-49a9-a4f7-4203bb0137ae
+		summarizeBy: none
+		sourceColumn: CANAL_VENDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_GRUPO_RAMO
+		dataType: string
+		lineageTag: 9e77eacb-9420-4cf9-be0d-aa2a1681bb1d
+		summarizeBy: none
+		sourceColumn: COD_GRUPO_RAMO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MACRO_CANAL
+		dataType: string
+		lineageTag: 9a2b2414-e5ac-4b2d-9451-c157bb820d81
+		summarizeBy: none
+		sourceColumn: MACRO_CANAL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_D_CANAL = m
+		mode: import
+		queryGroup: Dimensoes
+		source = ```
+				let
+				Source = Value.NativeQuery(
+				    Snowflake.Databases(ServidorTorre,WarehouseTorre,[CommandTimeout=360]){[Name=RoleTorre]}[Data], 
+				    "select distinct cod_ramo_ativ2 as Canal,
+				    desc_ramo_ativ2 as Canal_Venda,
+				    cod_grupo_ramo,
+				    desc_grupo_ramo as MACRO_CANAL
+				    from
+				    prd_coe_db.mercador.dim_cli_comercial
+				    WHERE desc_ramo_ativ2 IS NOT NULL", 
+				    null,[EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

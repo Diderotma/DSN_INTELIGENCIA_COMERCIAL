@@ -1,0 +1,306 @@
+table MDB_D_PRODUTO
+	lineageTag: f8f18ed9-832b-4d3b-b42a-0fa07dc7b4ac
+
+	column COD_FAMILIA
+		dataType: string
+		lineageTag: 7f82534c-3fd5-4afc-9312-accba9c83e6c
+		summarizeBy: none
+		sourceColumn: COD_FAMILIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_EAN
+		dataType: string
+		lineageTag: 0fb1a424-8a27-4ff8-b27a-78b48bffa34b
+		summarizeBy: none
+		sourceColumn: COD_EAN
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_PRODUTO
+		dataType: string
+		lineageTag: 4c066bec-b08d-4fe9-8e28-df9a4d193b5d
+		summarizeBy: none
+		sourceColumn: COD_PRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_PRODUTO
+		dataType: string
+		lineageTag: 8f7552a9-0147-461d-a3d8-9eeee6991022
+		summarizeBy: none
+		sourceColumn: DESC_PRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_TPPROD
+		dataType: string
+		lineageTag: 7e34a31a-d0b5-41d6-ac24-50353f6177e6
+		summarizeBy: none
+		sourceColumn: DESC_TPPROD
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_MARCA
+		dataType: string
+		lineageTag: 79bb9f27-384c-4496-9c33-bce2379913a2
+		summarizeBy: none
+		sourceColumn: DESC_MARCA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_FAMILIA
+		dataType: string
+		lineageTag: d6fdea8b-6df2-4453-b57a-ff86b7d0cc49
+		summarizeBy: none
+		sourceColumn: DESC_FAMILIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTDE_PESO_LIQ
+		dataType: double
+		lineageTag: 6f5b8bc4-eb1c-4bbb-acb5-30ca406edd3a
+		summarizeBy: sum
+		sourceColumn: QTDE_PESO_LIQ
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DESC_PESO_LIQ_POR_EMBALAGEM
+		dataType: string
+		lineageTag: 0aade2b9-a835-4918-b5b0-c24b08575fb0
+		summarizeBy: none
+		sourceColumn: DESC_PESO_LIQ_POR_EMBALAGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column MARCA_03
+		dataType: string
+		lineageTag: 11c3b79a-2715-4801-8cbf-2736b70722a7
+		summarizeBy: none
+		sourceColumn: MARCA_03
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_GRUPO_NEGOCIO =
+			
+			
+			SWITCH(
+			
+			    TRUE(),
+			
+			    MDB_D_PRODUTO[DESC_TPPROD] in {"MARGARINA E CREME VEGETAL","GORDURAS"}, "GORDURAS",
+			    MDB_D_PRODUTO[DESC_TPPROD] = "FARINHA", "FARINHAS",
+			    MDB_D_PRODUTO[DESC_TPPROD] = "SAUDÁVEIS", "SAUDAVEIS",
+			
+			    MDB_D_PRODUTO[DESC_TPPROD]
+			
+			)
+		lineageTag: dbce592d-e657-4159-b8ca-c9ea88fc59e6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_NEGOCIO =
+			
+			SWITCH(
+			    TRUE(),
+			    'MDB_D_PRODUTO'[DESC_GRUPO_NEGOCIO] = "BISCOITOS", "BISCOITOS",
+			    'MDB_D_PRODUTO'[DESC_GRUPO_NEGOCIO] = "FARINHAS", "FARINHAS",
+			    'MDB_D_PRODUTO'[DESC_GRUPO_NEGOCIO] = "GORDURAS", "GORDURAS",
+			    'MDB_D_PRODUTO'[DESC_GRUPO_NEGOCIO] = "MASSAS", "MASSAS",
+			    'MDB_D_PRODUTO'[DESC_GRUPO_NEGOCIO] = "SAUDAVEIS", "SAUDAVEIS",
+			    'MDB_D_PRODUTO'[DESC_GRUPO_NEGOCIO] = "OUTROS NEGOCIOS", "OUTROS NEGOCIOS",
+			    "OUTROS NEGOCIOS"
+			)
+		lineageTag: f89f9304-186a-407f-bc35-d176b3eb68c0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_NEGOCIO_SAUDAVEIS =
+			
+			SWITCH(
+			    TRUE(),
+			    'MDB_D_PRODUTO'[DESC_GRUPO_NEGOCIO] = "BISCOITOS", "BISCOITOS",
+			    'MDB_D_PRODUTO'[DESC_GRUPO_NEGOCIO] = "FARINHAS", "FARINHAS",
+			    'MDB_D_PRODUTO'[DESC_GRUPO_NEGOCIO] = "GORDURAS", "GORDURAS",
+			    'MDB_D_PRODUTO'[DESC_GRUPO_NEGOCIO] = "MASSAS", "MASSAS",
+			    "OUTROS NEGOCIOS"
+			)
+		lineageTag: 7a517ab8-68e4-4d60-b352-c6ee15b2dad8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MDB_D_PRODUTO = m
+		mode: import
+		queryGroup: Dimensoes
+		source = ```
+				/*let
+				    Fonte = Oracle.Database(OBIDB19C, [HierarchicalNavigation=true, CommandTimeout=#duration(0, 6, 0, 0), Query="
+				 SELECT
+				    COD_FAMILIA,
+				    COD_PRODUTO,
+				    DESC_PRODUTO,
+				    CASE WHEN DESC_TPPROD = 'BISCOITO' THEN 'BISCOITOS' ELSE DESC_TPPROD END DESC_TPPROD,
+				    DESC_TPPROD_MERC,
+				    DESC_MARCA,
+				    DESC_FAMILIA,
+				  QUANT_EMBALAGEM as QUANT_EMBALAGEM,
+				  QUANT_PESO_BRU as QUANT_PESO_BRU,
+				  QUANT_PESO_LIQ as QUANT_PESO_LIQ,
+				  COD_UNID_MEDID,
+				  DESC_PESO_LIQ_POR_EMBALAGEM,
+				  FLAG_PRODUTO_DESCONTINUADO,
+				  COD_SUBFAMILIA,
+				  DESC_SUBFAMILIA,
+				  COD_SUBMARCA,
+				  DESC_SUBMARCA
+				  FROM
+				     MDB_DW_DMT.MDB_D_PRODUTO A 
+				  WHERE COD_PRODUTO NOT LIKE '%G%'
+				        AND COD_PRODUTO NOT LIKE '%INC%'
+				        AND COD_PRODUTO NOT LIKE '%EM%'
+				        AND COD_PRODUTO NOT LIKE '%MP%'
+				        AND COD_PRODUTO NOT LIKE '%A%'
+				        AND COD_PRODUTO NOT LIKE '%ZEMB%'
+				        AND COD_PRODUTO NOT LIKE '%TESTE%'
+				        AND COD_PRODUTO NOT LIKE '%PCT%'
+				        AND DESC_TPPROD_MERC  NOT IN ('SUBPRODUTOS MARG/GOR', 'IMOBILIZADO','NAO CLASSIFICADO' , 'OUTROS PRODUTOS - REC.OPERACIO')
+				  /*AND ( EXISTS (
+				    
+				    SELECT
+				        1
+				    FROM
+				        MDB_LDW_SANDBOX.MDB_DS_LOG_FATUR_LT_CLIENTE B
+				    WHERE
+				        EXTRACT(YEAR FROM DATA_DIA_CUT)>= 2022
+				        AND A.COD_PRODUTO = B.COD_SKU)
+				
+				    OR( EXISTS (
+				    SELECT
+				        1
+				    FROM
+				         MDB_LDW_SANDBOX.MDB_DS_LOG_DEMANDA_LIQ  C
+				    WHERE
+				        EXTRACT(YEAR FROM C.DATA_ITEM)>= 2022
+				        AND A.COD_PRODUTO = C.COD_PROD))
+				    
+				    OR( EXISTS (
+				    SELECT
+				        1
+				    FROM
+				        MDB_DW_DMT.MDB_F_COMERCIAL_META_HYP D
+				    JOIN MDB_DW_DMT.MDB_D_PRODUTO E ON
+				        E.DKY_PRODUTO = D.DKY_PRODUTO
+				    WHERE
+				        EXTRACT(YEAR FROM D.DAT_META_HYP)>= 2022
+				        AND A.COD_PRODUTO = E.COD_PRODUTO)))*/
+				
+				
+				   
+				/*SELECT
+				    COD_FAMILIA,
+				    COD_PRODUTO,
+				    DESC_PRODUTO,
+				    DESC_TPPROD,
+				    DESC_TPPROD_MERC,
+				    DESC_MARCA,
+				    DESC_FAMILIA,
+				  QUANT_EMBALAGEM as QUANT_EMBALAGEM,
+				  QUANT_PESO_BRU as QUANT_PESO_BRU,
+				  QUANT_PESO_LIQ as QUANT_PESO_LIQ,
+				  COD_UNID_MEDID,
+				  DESC_PESO_LIQ_POR_EMBALAGEM,
+				  FLAG_PRODUTO_DESCONTINUADO
+				  FROM
+				     MDB_DW_DMT.MDB_D_PRODUTO A
+				WHERE COD_PRODUTO NOT LIKE '%G%'
+				        AND COD_PRODUTO NOT LIKE '%INC%'
+				        AND COD_PRODUTO NOT LIKE '%EM%'
+				        AND COD_PRODUTO NOT LIKE '%MP%'
+				        AND COD_PRODUTO NOT LIKE '%A%'
+				        AND COD_PRODUTO NOT LIKE '%ZEMB%'
+				        AND COD_PRODUTO NOT LIKE '%TESTE%'
+				        AND COD_PRODUTO NOT LIKE '%PCT%'
+				        AND DESC_TPPROD_MERC  NOT IN ('SUBPRODUTOS MARG/GOR', 'IMOBILIZADO','NAO CLASSIFICADO' , 'OUTROS PRODUTOS - REC.OPERACIO')
+				
+				
+				
+				    AND EXISTS (SELECT 1 FROM 
+				    MDB_LDW_SANDBOX.MDB_DS_LOG_FATUR_LT_CLIENTE B
+				    WHERE
+				    extract(YEAR FROM DATA_DIA_CUT)>= EXTRACT(YEAR FROM sysdate) -1  
+				    AND DATA_DIA_CUT<trunc(sysdate)
+				    AND A.COD_PRODUTO*1 = B.COD_SKU*1) 
+				    
+				    "]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"COD_PRODUTO", Int64.Type}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Tipo Alterado",{{"COD_PRODUTO", type text}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado1", each [COD_PRODUTO] <> null and [COD_PRODUTO] <> ""),
+				    #"Linhas Agrupadas" = Table.Group(#"Linhas Filtradas", {"COD_PRODUTO"}, {{"COD_FAMILIA", each List.Max([COD_FAMILIA]), type nullable text}, {"DESC_PRODUTO", each List.Max([DESC_PRODUTO]), type text}, {"DESC_TPPROD", each List.Max([DESC_TPPROD]), type nullable text}, {"DESC_MARCA", each List.Max([DESC_MARCA]), type nullable text}, {"DESC_FAMILIA", each List.Max([DESC_FAMILIA]), type nullable text}, {"QTDE_EMBALAGEM", each List.Max([QUANT_EMBALAGEM]), type nullable number}, {"QTDE_PESO_BRU", each List.Max([QUANT_PESO_BRU]), type nullable number}, {"QTDE_PESO_LIQ", each List.Max([QUANT_PESO_LIQ]), type nullable number}, {"COD_UNID_MEDID", each List.Max([COD_UNID_MEDID]), type nullable text}, {"DESC_PESO_LIQ_POR_EMBALAGEM", each List.Max([DESC_PESO_LIQ_POR_EMBALAGEM]), type nullable text}, {"FLAG_PRODUTO_DESCONTINUADO", each List.Max([FLAG_PRODUTO_DESCONTINUADO]), type nullable text}, {"DESC_TPPROD_MERC", each List.Max([DESC_TPPROD_MERC]), type nullable text}, {"COD_SUBFAMILIA", each List.Max([COD_SUBFAMILIA]), type nullable text}, {"DESC_SUBFAMILIA", each List.Max([DESC_SUBFAMILIA]), type nullable text}, {"COD_SUBMARCA", each List.Max([COD_SUBMARCA]), type nullable text}, {"DESC_SUBMARCA", each List.Max([DESC_SUBMARCA]), type nullable text}}),
+				    #"Consultas Mescladas1" = Table.NestedJoin(#"Linhas Agrupadas", {"DESC_MARCA"}, TAB_DE_PARA_MARCAS, {"MARCA"}, "TAB_DE_PARA_MARCAS", JoinKind.LeftOuter),
+				    #"TAB_DE_PARA_MARCAS Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas1", "TAB_DE_PARA_MARCAS", {"MARCA_03"}, {"TAB_DE_PARA_MARCAS.MARCA_03"}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"TAB_DE_PARA_MARCAS Expandido", "MARCA_03", each if [DESC_TPPROD] = "GORDURAS" then "GME" else if [DESC_TPPROD] = "MARGARINA - PRODUÇÃO DE MARCAS" then "GME" else if [DESC_TPPROD] = "MARGARINA E CREME VEGETAL" then "GME" else if [DESC_TPPROD] = "FARELO" then "MOINHO" else if [DESC_TPPROD] = "FARINHA" then "MOINHO" else if [DESC_TPPROD] = "MISTURA P/BOLO" then "MOINHO" else [TAB_DE_PARA_MARCAS.MARCA_03]),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Coluna Condicional Adicionada",{"TAB_DE_PARA_MARCAS.MARCA_03"}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Colunas Removidas",null,"SEM MARCA",Replacer.ReplaceValue,{"MARCA_03"}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Valor Substituído", {"COD_PRODUTO"}, TAB_DE_PARA_EAN, {"CODIGO"}, "TAB_DE_PARA_EAN", JoinKind.LeftOuter),
+				    #"TAB_DE_PARA_EAN Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "TAB_DE_PARA_EAN", {"EAN"}, {"TAB_DE_PARA_EAN.EAN"}),
+				    #"Coluna Condicional Adicionada1" = Table.AddColumn(#"TAB_DE_PARA_EAN Expandido", "Personalizar", each if [TAB_DE_PARA_EAN.EAN] = null then [COD_PRODUTO] else [TAB_DE_PARA_EAN.EAN]),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Coluna Condicional Adicionada1",{"TAB_DE_PARA_EAN.EAN"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas1",{{"Personalizar", "EAN"}}),
+				    #"Consultas Mescladas2" = Table.NestedJoin(#"Colunas Renomeadas", {"COD_PRODUTO"}, #"ITENS DE PLR_2023", {"Codigo PA"}, "ITENS DE PLR_2023", JoinKind.LeftOuter),
+				    #"ITENS DE PLR_2023 Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas2", "ITENS DE PLR_2023", {"FL_PLR_2023"}, {"FL_PLR_2023"}),
+				    #"Consultas Mescladas3" = Table.NestedJoin(#"ITENS DE PLR_2023 Expandido", {"COD_PRODUTO"}, TAB_AUX_ITENS_SCORECARD, {"Código Produto"}, "TAB_AUX_ITENS_SCORECARD", JoinKind.LeftOuter),
+				    #"TAB_AUX_ITENS_SCORECARD Expandido1" = Table.ExpandTableColumn(#"Consultas Mescladas3", "TAB_AUX_ITENS_SCORECARD", {"LANÇAMENTO OU REDUÇÃO", "NOME BI"}, {"TAB_AUX_ITENS_SCORECARD.LANÇAMENTO OU REDUÇÃO", "TAB_AUX_ITENS_SCORECARD.NOME BI"}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"TAB_AUX_ITENS_SCORECARD Expandido1",{{"MARCA_03", type text}, {"EAN", type text}, {"FL_PLR_2023", type text}}),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Tipo Alterado2", each [COD_PRODUTO] <> "17" and [COD_PRODUTO] <> "32" and [COD_PRODUTO] <> "17000" and [COD_PRODUTO] <> "32000"),
+				    #"Consulta Acrescentada" = Table.Combine({#"Linhas Filtradas1", TAB_AUX_DATAFIX_PRODUTO}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Consulta Acrescentada", "DESC_TPPROD&DESC_FAMILIA", each [DESC_TPPROD]&[DESC_FAMILIA]),
+				    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"DESC_TPPROD&DESC_FAMILIA", type text}})
+				in
+				    #"Tipo Alterado3"
+				*/
+				
+				let
+				Source = Value.NativeQuery(
+				    Snowflake.Databases(ServidorTorre,WarehouseTorre,[CommandTimeout=360]){[Name=RoleTorre]}[Data], 
+				    "SELECT
+				    p.COD_FAMILIA,
+				    p.COD_EAN,
+				    p.COD_PRODUTO,
+				    p.DESC_PRODUTO,
+				    CASE WHEN p.DESC_TPPROD = 'BISCOITO' THEN 'BISCOITOS' ELSE p.DESC_TPPROD END DESC_TPPROD,
+				    p.DESC_TPPROD_MERC,
+				    p.DESC_MARCA,
+				    p.DESC_FAMILIA,
+				  p.QTD_EMBALAGEM as QUANT_EMBALAGEM,
+				  p.VAL_PESO_BRUTO as QUANT_PESO_BRU,
+				  p.VAL_PESO_LIQ as QTDE_PESO_LIQ,
+				  p.COD_UNID_MEDID,
+				  p.DESC_PESO_LIQ_POR_EMBALAGEM,
+				  p.FLG_PRODUTO_DESCONTINUADO,
+				  mrc.MARCA_03 AS ""TAB_DE_PARA_MARCAS.MARCA_03""
+				  FROM MERCADOR.DIM_PRODUTO p
+				  LEFT JOIN PRD_COE_DB.COM_DADOS_MANUAIS.DE_PARA_MARCAS mrc ON p.DESC_MARCA = mrc.MARCA
+				  WHERE p.DESC_TPPROD <> 'Não informado'
+				  ", 
+				    null,[EnableFolding=true]),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Source", "MARCA_03", each if [DESC_TPPROD] = "GORDURAS" then "GME" else if [DESC_TPPROD] = "MARGARINA - PRODUÇÃO DE MARCAS" then "GME" else if [DESC_TPPROD] = "MARGARINA E CREME VEGETAL" then "GME" else if [DESC_TPPROD] = "FARELO" then "MOINHO" else if [DESC_TPPROD] = "FARINHA" then "MOINHO" else if [DESC_TPPROD] = "MISTURA P/BOLO" then "MOINHO" else [TAB_DE_PARA_MARCAS.MARCA_03]),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Coluna Condicional Adicionada",{"TAB_DE_PARA_MARCAS.MARCA_03"}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Colunas Removidas",null,"SEM MARCA",Replacer.ReplaceValue,{"MARCA_03"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Valor Substituído",{{"MARCA_03", type text}}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Tipo Alterado", {"COD_PRODUTO"}, MDB_D_PRODUTO_RM, {"COD_PRODUTO"}, "MDB_D_PRODUTO_RM", JoinKind.LeftOuter),
+				    #"MDB_D_PRODUTO_RM Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "MDB_D_PRODUTO_RM", {"COD_SUBFAMILIA", "DESC_SUBFAMILIA", "COD_SUBMARCA", "DESC_SUBMARCA"}, {"MDB_D_PRODUTO_RM.COD_SUBFAMILIA", "MDB_D_PRODUTO_RM.DESC_SUBFAMILIA", "MDB_D_PRODUTO_RM.COD_SUBMARCA", "MDB_D_PRODUTO_RM.DESC_SUBMARCA"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"MDB_D_PRODUTO_RM Expandido",{{"MDB_D_PRODUTO_RM.COD_SUBFAMILIA", "COD_SUBFAMILIA"}, {"MDB_D_PRODUTO_RM.DESC_SUBFAMILIA", "DESC_SUBFAMILIA"}, {"MDB_D_PRODUTO_RM.COD_SUBMARCA", "COD_SUBMARCA"}, {"MDB_D_PRODUTO_RM.DESC_SUBMARCA", "DESC_SUBMARCA"}}),
+				    #"Colunas Finais Removidas" = Table.RemoveColumns(#"Colunas Renomeadas", {"COD_SKU_DESCRICAO", "COD_SUBMARCA", "DESC_SUBMARCA", "COD_SUBFAMILIA", "DESC_SUBFAMILIA", "DESC_TPPROD&DESC_FAMILIA", "DESC_TPPROD_MERC", "FLG_PRODUTO_DESCONTINUADO", "COD_UNID_MEDID", "QUANT_PESO_BRU", "QUANT_EMBALAGEM"}, MissingField.Ignore)
+				in
+				    #"Colunas Finais Removidas"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

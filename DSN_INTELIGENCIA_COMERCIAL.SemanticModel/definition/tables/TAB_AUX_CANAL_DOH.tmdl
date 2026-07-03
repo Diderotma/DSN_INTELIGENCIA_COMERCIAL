@@ -1,0 +1,25 @@
+table TAB_AUX_CANAL_DOH
+	lineageTag: 4c95d1bb-2432-485b-890c-5bd17c2f158a
+
+	column Canal_DOH
+		dataType: string
+		lineageTag: 86d89338-cfd6-4a1c-aa46-61c1bd598ba1
+		summarizeBy: none
+		sourceColumn: Canal_DOH
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_CANAL_DOH = m
+		mode: import
+		queryGroup: Auxiliares
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WcgxWitWJVnJ2DPZQio0FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Canal_DOH = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Canal_DOH", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

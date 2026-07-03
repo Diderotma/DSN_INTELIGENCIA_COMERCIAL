@@ -1,0 +1,295 @@
+table MDB_D_TEMPO
+	lineageTag: 6a4c95d5-0194-45b9-89aa-93dd59ba0562
+
+	column NUM_ANO
+		dataType: int64
+		formatString: 0
+		lineageTag: f214c598-562c-4304-bd86-85391d0b0e3d
+		summarizeBy: sum
+		sourceColumn: NUM_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_DIA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8a29f310-0fe5-4624-915b-9aaf7735e037
+		summarizeBy: none
+		sourceColumn: DATA_DIA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DESC_DIA_SEMANA
+		dataType: string
+		lineageTag: 9a8c8ddc-4efb-4d9d-ba8e-14710310a2d5
+		summarizeBy: none
+		sourceColumn: DESC_DIA_SEMANA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_MES
+		dataType: string
+		lineageTag: 1cadcc6c-3755-4bdf-88c4-41d9ba4f8af4
+		summarizeBy: none
+		sourceColumn: DESC_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_MES_ANO
+		dataType: string
+		lineageTag: ff12dd50-2af2-486a-8dc6-326401e57e74
+		summarizeBy: none
+		sourceColumn: DESC_MES_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_SEMANA_MES
+		dataType: string
+		lineageTag: 012e22c1-e48e-41a0-a2a4-b6aeb6002266
+		summarizeBy: none
+		sourceColumn: DESC_SEMANA_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_TRIMESTRE
+		dataType: string
+		lineageTag: 018b21ac-403f-4980-8fc8-23a57355a718
+		summarizeBy: none
+		sourceColumn: DESC_TRIMESTRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_SEMESTRE
+		dataType: string
+		lineageTag: 9ae7a1a1-03b4-4c78-8bbf-ebdb463356b6
+		summarizeBy: none
+		sourceColumn: DESC_SEMESTRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_DIA
+		dataType: int64
+		formatString: 0
+		lineageTag: e72b179c-0781-43f0-ab70-dc09c7be957b
+		summarizeBy: sum
+		sourceColumn: NUM_DIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_DIA_SEMANA
+		dataType: int64
+		formatString: 0
+		lineageTag: 18bfee7f-a99d-4333-bdbf-eaccff198c74
+		summarizeBy: sum
+		sourceColumn: NUM_DIA_SEMANA
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_MES
+		dataType: int64
+		formatString: 0
+		lineageTag: 7eb7c775-6bae-498e-b409-9f5497c5655f
+		summarizeBy: sum
+		sourceColumn: NUM_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_MES_ANO
+		dataType: int64
+		formatString: 0
+		lineageTag: f1aa98f4-f262-4134-8ad2-bba2f25b5ff5
+		summarizeBy: sum
+		sourceColumn: NUM_MES_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_SEMANA_MES
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f527f39-5e2e-4d6a-8ed1-f17a6f73f8f1
+		summarizeBy: sum
+		sourceColumn: NUM_SEMANA_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_SEMESTRE
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f81a40b-26b9-4a88-9bbe-effac84f02f9
+		summarizeBy: sum
+		sourceColumn: NUM_SEMESTRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_FERIADO
+		dataType: string
+		lineageTag: cbc3b8a6-7134-42fc-815f-c09d90d72ecf
+		summarizeBy: none
+		sourceColumn: FLAG_FERIADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_FERIADO_COMERCIAL
+		dataType: string
+		lineageTag: 7f44c9c8-0ec4-49f0-bbb9-a6e9647ff593
+		summarizeBy: none
+		sourceColumn: FLAG_FERIADO_COMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_DIAS_UTEIS_TOTAIS_COM
+		dataType: string
+		lineageTag: a900f5f0-2926-4377-8887-44c658a6fc5d
+		summarizeBy: none
+		sourceColumn: QTD_DIAS_UTEIS_TOTAIS_COM
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_DIAS_UTEIS_CORRIDOS_COM
+		dataType: string
+		lineageTag: f4dfa2e5-e54f-4809-aa63-15e5d4aedcfe
+		summarizeBy: none
+		sourceColumn: QTD_DIAS_UTEIS_CORRIDOS_COM
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_RANK_MES
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d29fbce-4f01-477f-bb63-4efd746bdd12
+		summarizeBy: sum
+		sourceColumn: NUM_RANK_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_max = IF(MDB_D_TEMPO[DATA_DIA]>MAX(DataAtualizacao[DataAtualizacao]),MAX(DataAtualizacao[DataAtualizacao]),MDB_D_TEMPO[DATA_DIA])
+		formatString: General Date
+		lineageTag: 2292b679-5a78-42da-9baa-f9e7d8fcab84
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MDB_D_TEMPO = m
+		mode: import
+		queryGroup: Dimensoes
+		source = ```
+				/*
+				let
+				    Fonte = Oracle.Database(OBIDB19C, [HierarchicalNavigation=true, CommandTimeout=#duration(0, 6, 0, 0), Query="SELECT 
+				    A.DKY_TEMPO SK_TEMPO,
+				    A.COD_DATA COD_DIA,
+				    A.DATA_DIA,
+				    A.NUM_DIA,
+				    A.NUM_DIA_SEMANA,
+				    A.DESC_DIA_SEMANA,
+				    --A.NUM_SEMANA_MES,
+				    --A.DESC_SEMANA_MES,
+				    A.NUM_MES,
+				    A.DESC_MES,
+				    A.NUM_ANO_MES NUM_MES_ANO,
+				    A.DESC_MES_ANO,
+				    A.NUM_TRIMESTRE,
+				    A.DESC_TRIMESTRE,
+				    A.NUM_TRIMESTRE_ANO,
+				    A.DESC_TRIMESTRE_ANO,
+				    A.NUM_SEMESTRE,
+				    A.DESC_SEMESTRE,
+				    A.NUM_SEMESTRE_ANO,
+				    A.DESC_SEMESTRE_ANO,
+				    A.NUM_ANO,
+				    A.FLAG_FERIADO,
+				    A.NUM_ANO_PONTO,
+				    A.NUM_MES_PONTO,
+				    A.FLAG_FERIADO_COMERCIAL,
+				    A.DES_FERIADO_COMERCIAL,
+				    A.QTD_DIAS_UTEIS_TOTAIS_COM,
+				    A.QTD_DIAS_UTEIS_CORRIDOS_COM,
+				    A.DAT_PRIMEIRO_DIA_MES,
+				    A.DAT_ULTIMO_DIA_MES,
+				    NUM_RANK_MES,
+				    CASE 
+				        WHEN DAT_PRIMEIRO_DIA_MES >= TRUNC(SYSDATE, 'MM') - INTERVAL '1' MONTH 
+				             AND DAT_PRIMEIRO_DIA_MES <= TRUNC(SYSDATE, 'MM') 
+				        THEN 'ÚLTIMOS 2 MESES'
+				        WHEN DAT_PRIMEIRO_DIA_MES <= TRUNC(SYSDATE, 'MM') 
+				        THEN 'TODOS OS MESES' 
+				        ELSE '' 
+				    END DESC_FILTRO_SCORECARD,
+				    CASE 
+				        WHEN NUM_RANK_MES >= 1 AND NUM_RANK_MES <= 4 
+				        THEN 'SIM'
+				        WHEN NUM_RANK_MES >= 2 AND NUM_RANK_MES <= 5 
+				        THEN 'NÃO' 
+				    END DESC_FILTRO_RM_PRECO_MEDIO
+				FROM 
+				    MDB_DW_DMT.MDB_D_TEMPO A
+				LEFT JOIN (
+				    SELECT
+				        DESC_MES_ANO,
+				        RANK() OVER (ORDER BY c.NUM_ANO_MES DESC) NUM_RANK_MES
+				    FROM (
+				        SELECT DISTINCT 
+				            B.DESC_MES_ANO,
+				            B.NUM_ANO_MES
+				        FROM 
+				            MDB_DW_DMT.MDB_D_TEMPO B
+				        WHERE 
+				            B.DATA_DIA <= SYSDATE
+				    ) c
+				    WHERE 
+				        C.DESC_MES_ANO = DESC_MES_ANO
+				) n ON n.DESC_MES_ANO = A.DESC_MES_ANO
+				WHERE 
+				    EXTRACT(YEAR FROM A.DATA_DIA) >= EXTRACT(YEAR FROM SYSDATE) - 2
+				    AND EXTRACT(YEAR FROM A.DATA_DIA) <= EXTRACT(YEAR FROM SYSDATE)"]),
+				    #"Personalização Adicionada" = Table.AddColumn(Fonte, "NUM_SEMANA_MES", each Text.From([NUM_MES_ANO])&Text.From(Date.WeekOfMonth([DATA_DIA]))),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Personalização Adicionada", "DESC_SEMANA_MES", each "S"&Text.Replace(Text.From(Date.WeekOfMonth([DATA_DIA]))&" "&[DESC_MES_ANO],"/"," ")),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Personalização Adicionada1",{"SK_TEMPO", "NUM_RANK_MES","COD_DIA", "DATA_DIA", "NUM_DIA", "NUM_DIA_SEMANA", "DESC_DIA_SEMANA", "NUM_SEMANA_MES", "DESC_SEMANA_MES", "NUM_MES", "DESC_MES", "NUM_MES_ANO", "DESC_MES_ANO", "NUM_TRIMESTRE", "DESC_TRIMESTRE", "NUM_TRIMESTRE_ANO", "DESC_TRIMESTRE_ANO", "NUM_SEMESTRE", "DESC_SEMESTRE", "NUM_SEMESTRE_ANO", "DESC_SEMESTRE_ANO", "NUM_ANO", "FLAG_FERIADO", "NUM_ANO_PONTO", "NUM_MES_PONTO", "FLAG_FERIADO_COMERCIAL", "DES_FERIADO_COMERCIAL", "QTD_DIAS_UTEIS_TOTAIS_COM", "QTD_DIAS_UTEIS_CORRIDOS_COM", "DAT_PRIMEIRO_DIA_MES", "DAT_ULTIMO_DIA_MES","DESC_FILTRO_SCORECARD","DESC_FILTRO_RM_PRECO_MEDIO"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Outras Colunas Removidas"),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Duplicatas Removidas",{{"DATA_DIA", type date}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each [DATA_DIA] <> null and [DATA_DIA] <> "")
+				in
+				    #"Linhas Filtradas"
+				*/
+				
+				let
+				Source = Value.NativeQuery(
+				    Snowflake.Databases(ServidorTorre,WarehouseTorre,[CommandTimeout=360]){[Name=RoleTorre]}[Data], 
+				    "SELECT
+				    NUM_ANO,
+				    DATA_DIA,
+				    DESC_DIA_SEMANA,
+				    DESC_MES,
+				    DESC_MES_ANO,
+				    DESC_SEMANA_MES,
+				    DESC_TRIMESTRE,
+				    DESC_SEMESTRE,
+				    NUM_DIA,
+				    NUM_DIA_SEMANA,
+				    NUM_MES,
+				    NUM_ANO_MES  AS NUM_MES_ANO,
+				    NUM_SEMANA_MES,
+				    NUM_SEMESTRE,
+				    FLAG_FERIADO,
+				    FLAG_FERIADO_COMERCIAL,
+				    QTD_DIAS_UTEIS_TOTAIS_COM,
+				    QTD_DIAS_UTEIS_CORRIDOS_COM,
+				    NUM_RANK_MES
+				    FROM MERCADOR.DIM_TEMPO
+				    WHERE 
+				    EXTRACT(YEAR FROM DATA_DIA) >= EXTRACT(YEAR FROM CURRENT_DATE) - 3
+				    AND EXTRACT(YEAR FROM DATA_DIA) <= EXTRACT(YEAR FROM CURRENT_DATE)", 
+				    null,[EnableFolding=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Source,{{"NUM_ANO", Int64.Type}, {"NUM_DIA", Int64.Type}, {"NUM_DIA_SEMANA", Int64.Type}, {"NUM_MES", Int64.Type}, {"NUM_SEMESTRE", Int64.Type}, {"QTD_DIAS_UTEIS_TOTAIS_COM", type text}, {"QTD_DIAS_UTEIS_CORRIDOS_COM", type text}, {"NUM_RANK_MES", Int64.Type}, {"DATA_DIA", type date}, {"NUM_MES_ANO", Int64.Type}, {"NUM_SEMANA_MES", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

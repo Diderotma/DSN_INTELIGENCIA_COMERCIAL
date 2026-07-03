@@ -1,0 +1,30 @@
+table TAB_AUX_UF
+	lineageTag: 5f70ebf6-96f7-4e05-a996-2ca875ac4ee7
+
+	column COD_UF
+		lineageTag: e418417d-6e01-49ab-9966-18e004298e17
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [COD_UF]
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_UF-ea0a6d70-70a7-4ead-9b52-7bcd36ad432f = calculated
+		mode: import
+		source =
+				
+				
+				CALCULATETABLE(
+				    UNION(DISTINCT(SELECTCOLUMNS(
+				        FILTER(MDB_D_CLIENTE,
+				        ISBLANK(MDB_D_CLIENTE[COD_UF])=FALSE()),
+				        "COD_UF",MDB_D_CLIENTE[COD_UF])),
+				    ROW("COD_UF","OUTROS"))
+				)
+
+	changedProperty = IsHidden
+
+	annotation PBI_Id = 367d58dbf43440f6bdad859671b91df3
+

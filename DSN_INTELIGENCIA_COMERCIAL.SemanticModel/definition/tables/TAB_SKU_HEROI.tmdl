@@ -1,0 +1,70 @@
+table TAB_SKU_HEROI
+	lineageTag: 2f39ba48-45d6-4bce-aed9-5e3442329577
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 81a81895-1d82-489a-ae7a-ce1147a6f611
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Cod Vend'
+		dataType: string
+		lineageTag: c203f484-4f10-40f0-9f18-09d574223f7d
+		summarizeBy: none
+		sourceColumn: Cod Vend
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU
+		dataType: string
+		lineageTag: 0cffee2d-0c89-4a98-9f74-74b74981b0e5
+		summarizeBy: none
+		sourceColumn: SKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column Flag
+		dataType: string
+		lineageTag: a302ff98-36de-43bf-a7f8-f5da7b47452a
+		summarizeBy: none
+		sourceColumn: Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column Combinacao
+		dataType: string
+		lineageTag: 684a1572-68b0-4938-921b-24e8d7e55c26
+		summarizeBy: none
+		sourceColumn: Combinacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHAVE_SKUHEROI = ```
+			FORMAT(TAB_SKU_HEROI[Data], "mm/dd/yyyy")&TAB_SKU_HEROI[Cod Vend]&TAB_SKU_HEROI[SKU] 
+			```
+		lineageTag: 1fe27008-e76a-4eae-aacf-d27e986d5aba
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_SKU_HEROI = m
+		mode: import
+		queryGroup: Dimensoes
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("\\mdbnasff214.mdb.com.br\mdbpwrbi$\Marketing\PLANEJAMENTO COMERCIAL\SKU_Heroi.xlsx"), null, true),
+				    Planilha1_Sheet = Fonte{[Item="Planilha1",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Planilha1_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Data", type date}, {"Cod Vend", type text}, {"SKU", type text}, {"Flag", type text}, {"Combinacao", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

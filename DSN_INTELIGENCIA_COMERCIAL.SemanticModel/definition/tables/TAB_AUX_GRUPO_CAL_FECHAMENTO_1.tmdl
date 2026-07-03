@@ -1,0 +1,124 @@
+table TAB_AUX_GRUPO_CAL_FECHAMENTO_1
+	lineageTag: 09b95e34-5ec0-4f48-810b-71c9afe14435
+
+	calculationGroup
+
+		calculationItem JANEIRO = ```
+				CALCULATE( 
+				    SELECTEDMEASURE(),
+				    MDB_D_TEMPO[DESC_MES] = "JANEIRO"
+				)
+				```
+
+		calculationItem FEVEREIRO = ```
+				CALCULATE( 
+				    SELECTEDMEASURE(),
+				    MDB_D_TEMPO[DESC_MES] = "FEVEREIRO"
+				)
+				```
+
+		calculationItem MARÇO = ```
+				CALCULATE( 
+				    SELECTEDMEASURE(),
+				    MDB_D_TEMPO[DESC_MES] = "MARÇO"
+				)
+				```
+
+		calculationItem ABRIL = ```
+				CALCULATE( 
+				    SELECTEDMEASURE(),
+				    MDB_D_TEMPO[DESC_MES] = "ABRIL"
+				)
+				```
+
+		calculationItem MAIO = ```
+				CALCULATE( 
+				    SELECTEDMEASURE(),
+				    MDB_D_TEMPO[DESC_MES] = "MAIO"
+				)
+				```
+
+		calculationItem JUNHO = ```
+				CALCULATE( 
+				    SELECTEDMEASURE(),
+				    MDB_D_TEMPO[DESC_MES] = "JUNHO"
+				)
+				```
+
+		calculationItem JULHO = ```
+				CALCULATE( 
+				    SELECTEDMEASURE(),
+				    MDB_D_TEMPO[DESC_MES] = "JULHO"
+				)
+				```
+
+		calculationItem AGOSTO = ```
+				CALCULATE( 
+				    SELECTEDMEASURE(),
+				    MDB_D_TEMPO[DESC_MES] = "AGOSTO"
+				)
+				```
+
+		calculationItem SETEMBRO = ```
+				CALCULATE( 
+				    SELECTEDMEASURE(),
+				    MDB_D_TEMPO[DESC_MES] = "SETEMBRO"
+				)
+				```
+
+		calculationItem OUTUBRO = ```
+				CALCULATE( 
+				    SELECTEDMEASURE(),
+				    MDB_D_TEMPO[DESC_MES] = "OUTUBRO"
+				)
+				```
+
+		calculationItem NOVEMBRO = ```
+				CALCULATE( 
+				    SELECTEDMEASURE(),
+				    MDB_D_TEMPO[DESC_MES] = "NOVEMBRO"
+				)
+				```
+
+		calculationItem DEZEMBRO = ```
+				CALCULATE( 
+				    SELECTEDMEASURE(),
+				    MDB_D_TEMPO[DESC_MES] = "DEZEMBRO"
+				)
+				```
+
+		calculationItem TOTAL = ```
+				SELECTEDMEASURE()
+				
+				```
+
+		calculationItem YTD =
+				VAR ANO= SELECTEDVALUE('MDB_D_TEMPO'[NUM_ANO])
+				VAR MES = month(calculate(MAX(MDB_D_TEMPO[DATA_DIA]),MDB_D_TEMPO[NUM_ANO]= ANO))
+				RETURN
+				CALCULATE(SELECTEDMEASURE(),MDB_D_TEMPO[NUM_ANO]=ANO,MDB_D_TEMPO[NUM_MES]<=MES)
+
+		calculationItem 'YTD MÉDIA' =
+				VAR ANO = SELECTEDVALUE('MDB_D_TEMPO'[NUM_ANO])
+				VAR MES = MONTH(CALCULATE(MAX('MDB_D_TEMPO'[DATA_DIA]),MDB_D_TEMPO[NUM_ANO]=ANO))
+				VAR X = CALCULATE(SELECTEDMEASURE(), MDB_D_TEMPO[NUM_MES] <= MES)
+				VAR Y = X/MES
+				RETURN Y
+
+	column Name
+		dataType: string
+		lineageTag: 7e8b9c98-6578-4da9-a8c0-e7c36d4accc3
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		lineageTag: fe70a87c-8356-4614-8e55-acb382744e40
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+

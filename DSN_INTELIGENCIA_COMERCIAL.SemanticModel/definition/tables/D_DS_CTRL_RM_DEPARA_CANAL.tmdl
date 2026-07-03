@@ -1,0 +1,53 @@
+table D_DS_CTRL_RM_DEPARA_CANAL
+	lineageTag: 04b390d6-4b3e-4f52-9439-1706c6f149f0
+
+	column DESC_CANAL
+		dataType: string
+		lineageTag: 8c7d9cad-fa73-4b3c-b1e7-fcd9def71c79
+		summarizeBy: none
+		sourceColumn: DESC_CANAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_CANAL
+		dataType: string
+		lineageTag: c0cdc8c8-c578-408e-ac65-763b90015d65
+		summarizeBy: none
+		sourceColumn: COD_CANAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column INDICADOR
+		dataType: string
+		lineageTag: f921581c-a2af-456f-a90f-61f25a0ffa7d
+		summarizeBy: none
+		sourceColumn: INDICADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_CANAL_OCT
+		dataType: string
+		lineageTag: f6467ded-2bc1-4ab0-affa-c3010a8d0283
+		summarizeBy: none
+		sourceColumn: DESC_CANAL_OCT
+
+		annotation SummarizationSetBy = Automatic
+
+	partition D_DS_CTRL_RM_DEPARA_CANAL = m
+		mode: import
+		queryGroup: De_Para
+		source =
+				let
+				    Fonte = PowerPlatform.Dataflows(null),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"6bf4cc89-6fb2-433c-b81a-62e2d81dd871" = Workspaces{[workspaceId="6bf4cc89-6fb2-433c-b81a-62e2d81dd871"]}[Data],
+				    #"034f8020-7798-4b14-92e5-3d1993ab3ef0" = #"6bf4cc89-6fb2-433c-b81a-62e2d81dd871"{[dataflowId="034f8020-7798-4b14-92e5-3d1993ab3ef0"]}[Data],
+				    D_DS_CTRL_RM_DEPARA_CANAL_ = #"034f8020-7798-4b14-92e5-3d1993ab3ef0"{[entity="D_DS_CTRL_RM_DEPARA_CANAL",version=""]}[Data],
+				    #"Colunas Removidas" = Table.RemoveColumns(D_DS_CTRL_RM_DEPARA_CANAL_, {"DESC_CANAL_SAP", "DESC_GRUPO_CLIENTE_SAP", "DESC_CANAL_APS", "DES_CANAL_EY", "DESC_CANAL_DEMANDA", "DESC_CANAL_PRODUTIVIDADE"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

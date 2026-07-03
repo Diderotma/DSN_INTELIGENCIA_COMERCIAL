@@ -1,0 +1,305 @@
+expression ServidorTorre = "bhb58580-ch75828.snowflakecomputing.com" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 7eb173ff-0e39-495d-b8af-56f084d16c8d
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navegação
+
+expression WarehouseTorre = "PRD_CONSUMPTION_SMALL_WH" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 05f1da9a-96c4-4938-922c-50c9c6e7aa16
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Text
+
+expression RoleTorre = "PRD_COE_DB" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: dcbba6ef-a907-4f67-9ee3-5e26a68814d3
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Text
+
+expression Pasta = "\\mdbnasff214.mdb.com.br\mdbpwrbi$\Marketing\PLANEJAMENTO COMERCIAL" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: 42aeb8ba-974e-4ea1-a04f-9c723f54c024
+	queryGroup: Parametros
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Text
+
+expression OBIDB19C = "obihom19c-scan.mdb.com.br/obidb19c.mdb.com.br" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: cdc033f0-52f4-44ee-bc7f-fe757358c89a
+	queryGroup: Parametros
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Text
+
+expression LANCAMENTOS_MDB_TMP =
+		let
+		    Fonte = Excel.Workbook(File.Contents(Pasta & "\LANÇAMENTOS E REDUÇÕES.xlsx"), null, true),
+		    Lançamentos_Sheet = Fonte{[Item="Lançamentos e Reduções",Kind="Sheet"]}[Data],
+		    #"Cabeçalhos Promovidos1" = Table.PromoteHeaders(Lançamentos_Sheet, [PromoteAllScalars=true]),
+		    #"Colunas Renomeadas" = Table.RenameColumns(#"Cabeçalhos Promovidos1",{{"COD SKU ATUAL", "CÓD"}}),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"CÓD", type text}}),
+		    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each [COD SKU ANTERIOR] <> null and [COD SKU ANTERIOR] <> ""),
+		    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Linhas Filtradas",{{"COD SKU ANTERIOR", type text}}),
+		    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado1",{"CÓD"}),
+		    #"Colunas Renomeadas1" = Table.RenameColumns(#"Colunas Removidas",{{"COD SKU ANTERIOR", "CÓD"}, {"DESCRIÇÃO SKU ATUAL", "DESCRIÇÃO SKU ATUAL1"}, {"DESCRIÇÃO SKU ANTERIOR", "DESCRIÇÃO SKU ATUAL"}}),
+		    #"Colunas Removidas1" = Table.RemoveColumns(#"Colunas Renomeadas1",{"DESCRIÇÃO SKU ATUAL1", "Lançamento ou Redução?"}),
+		    #"Consultas Mescladas" = Table.NestedJoin(#"Colunas Removidas1", {"CÓD"}, LANCAMENTOS_MDB_TMP_2, {"CÓD"}, "LANCAMENTOS_MDB_TMP_2", JoinKind.FullOuter),
+		    #"LANCAMENTOS_MDB_TMP_2 Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "LANCAMENTOS_MDB_TMP_2", {"CÓD"}, {"LANCAMENTOS_MDB_TMP_2.CÓD"}),
+		    #"Linhas Filtradas1" = Table.SelectRows(#"LANCAMENTOS_MDB_TMP_2 Expandido", each ([CÓD] <> null and [CÓD] <> "") and ([LANCAMENTOS_MDB_TMP_2.CÓD] = null)),
+		    #"Colunas Removidas2" = Table.RemoveColumns(#"Linhas Filtradas1",{"LANCAMENTOS_MDB_TMP_2.CÓD"})
+		in
+		    #"Colunas Removidas2"
+	lineageTag: ef2fed1d-fcaf-41c5-aae4-c17978a0884a
+	queryGroup: Dimensoes
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression LANCAMENTOS_MDB_TMP_2 =
+		let
+		    Fonte = Excel.Workbook(File.Contents(Pasta & "\LANÇAMENTOS E REDUÇÕES.xlsx"), null, true),
+		    Lançamentos_Sheet = Fonte{[Item="Lançamentos e Reduções",Kind="Sheet"]}[Data],
+		    #"Cabeçalhos Promovidos1" = Table.PromoteHeaders(Lançamentos_Sheet, [PromoteAllScalars=true]),
+		    #"Colunas Renomeadas" = Table.RenameColumns(#"Cabeçalhos Promovidos1",{{"COD SKU ATUAL", "CÓD"}}),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"CÓD", type text}}),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Tipo Alterado",{"CÓD"}),
+		    #"Duplicatas Removidas" = Table.Distinct(#"Outras Colunas Removidas")
+		in
+		    #"Duplicatas Removidas"
+	lineageTag: 8448adc1-40c1-433a-bf2a-314932eef06d
+	queryGroup: Dimensoes
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression TAB_AUX_DATAFIX_REPRESENTANTE_2 =
+		let
+		    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("rZJLTgMxDIavYnVNYR6lFUs34wajTFySTBYgFry2VEJwBg7CUbgYDgU0giIhxCJKZP/548/x+flkUR9N9iarDOEEMEYxjImzRA3aDBmt7MgMXoMHND7CFNIxF7nHaLgnn6R4UAAjvSsmU3CDmngEgy6X7GFTNbpl9mx4iLAiThIROpVITKi5jsM+YMLTgdTAkgRLSTwkkk4iFxf/8ryB27vrzd3D/eXNRiOVrmK8vTe52FPO2eKTM8laiYAg8xn7Y/QGv/D+oPgv7vpwURdu8kqqhJSwCPmvvM2s/U48b+t3Yuq0zkCWxSNHiGsG5jHwTwKFjOuPXctZ4VI5RG9FI96Qc9tB+YSlrti8GUyVNmge0C0pvDWlnc1KST0GU+LaKc8CZ9gvUf7xq9t5uwXvbbEz2MkI9j2iyS1Ybw+MjI5aV0ch6rtRxx3dmO9DWzdNXR62gw5pVi9yFl+eBOzASofazcgu/3J+H6+qqjqaVztoLl4B", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Cod_FV = _t, Nome_FV = _t, Nome_GV = _t, REGIONAL = _t, DIRETORIA = _t, Nome_GC = _t, COD_REP_COMERCIAL = _t, NOM_REP_COMERCIAL = _t, NOM_VICE_PRESIDENTE = _t, USUARIO_AD = _t, QTD_CLIENTES2 = _t, FLAG_SIT_VENDA = _t, AREA = _t]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Cod_FV", type text}, {"Nome_FV", type text}, {"Nome_GV", type text}, {"REGIONAL", type text}, {"DIRETORIA", type text}, {"Nome_GC", type text}, {"COD_REP_COMERCIAL", type text}, {"NOM_REP_COMERCIAL", type text}, {"NOM_VICE_PRESIDENTE", type text}, {"USUARIO_AD", type text}, {"QTD_CLIENTES2", type text}, {"FLAG_SIT_VENDA", type text}, {"AREA", type text}}),
+		    #"Colunas Renomeadas1" = Table.RenameColumns(#"Tipo Alterado",{{"NOM_REP_COMERCIAL", "NOME_REP_COMERCIAL"}, {"NOM_VICE_PRESIDENTE", "NOME_DIRETOR"}, {"DIRETORIA", "NOME_GR"}})
+		in
+		    #"Colunas Renomeadas1"
+	lineageTag: d93e0be4-9eae-4627-96b8-03024e3aab2f
+	queryGroup: Auxiliares
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression TAB_AUX_DATAFIX_REPRESENTANTES =
+		let
+		    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("zZTRboMgFIZf5cTr2onIJpcorCNRMCBezPT9X2MgZtF2qS5Zuybo0fAfzvcfwXFMEKHoNTkkg1AcBnbSYJnqmREtcGl7IysnuTbCek1Oqb+HDOKjdd1WQpAWPp6GGyJK3/KgEQZq3TagNEjPkgIz/YczUBmh9KQjoaxTEF8Jynzg0hyBi3dh2ZQiofV5UtnkfBj3AURbcTwF8c7uLrnjuDNYjmJnen0Ng0n5YJh82aUtpA36e7Pi1QmbCb4Rd7n5Twc0o3i5uGWOs0FICzVTzAdhO1HL8JR6B15a4uJiO8zfgWa4jPWta15sV/tLThMoJ5FksXwKjZOf0OhKzyQoK9Z/q9UqsWxQ4dUZuiiV0fmMT7PewzE6+EH4S99/4O8G+bKrT+1iJ9r1Lnkw7PkL", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [COD_REP_COMERCIAL = _t, NOM_REP_COMERCIAL = _t, Cod_FV = _t, #"Cod. Sup" = _t, #"Nome Supervisor" = _t, #"Cod. GV" = _t, Nome_GV = _t, #"Cod. GC" = _t, Nome_GC = _t, #"Cod Regional" = _t, REGIONAL = _t, #"Cod. Diretor" = _t, DIRETORIA = _t]),
+		    #"Coluna Duplicada" = Table.DuplicateColumn(Fonte, "DIRETORIA", "DIRETORIA - Copiar"),
+		    #"Colunas Renomeadas" = Table.RenameColumns(#"Coluna Duplicada",{{"DIRETORIA - Copiar", "NOM_VICE_PRESIDENTE"}}),
+		    #"Colunas Removidas" = Table.RemoveColumns(#"Colunas Renomeadas",{"Cod. Sup", "Nome Supervisor", "Cod. GV", "Cod. GC", "Cod Regional", "Cod. Diretor"}),
+		    #"Linhas Filtradas" = Table.SelectRows(#"Colunas Removidas", each ([Cod_FV] <> "834") and ([NOM_REP_COMERCIAL] = "VEND VAGO SANTAREM DISTRIBUIDORES" or [NOM_REP_COMERCIAL] = "VEND VAGO TO DIST"))
+		in
+		    #"Linhas Filtradas"
+	lineageTag: c708a33e-6659-4c0d-a1fa-f5184d5eb1c0
+	queryGroup: Auxiliares
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression TAB_DE_PARA_TOP100_SEGMENTO =
+		let
+		    Fonte = Excel.Workbook(File.Contents(Pasta & "\de para top100.xlsx"), null, true),
+		    #"DE PARA _Sheet" = Fonte{[Item="DE PARA ",Kind="Sheet"]}[Data],
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"DE PARA _Sheet", [PromoteAllScalars=true]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"DESC MARCA", type text}, {"MARCA04", type text}, {"Column3", type any}, {"KAN KAR", type text}, {"SEGMENTO1", type text}, {"KAN KAR_1", type text}}),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Tipo Alterado",{"KAN KAR", "SEGMENTO1"}),
+		    #"Linhas Filtradas" = Table.SelectRows(#"Outras Colunas Removidas", each [SEGMENTO1] <> null and [SEGMENTO1] <> ""),
+		    #"Linhas Agrupadas" = Table.Group(#"Linhas Filtradas", {"SEGMENTO1"}, {{"DEPARA_TOP100_SEGMENTO", each List.Max([KAN KAR]), type nullable text}})
+		in
+		    #"Linhas Agrupadas"
+	lineageTag: 48f2d55e-7d44-445d-acba-944d3d023cdc
+	queryGroup: De_Para
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression ROWNUM = "AND 1=1" meta [IsParameterQuery=true, List={"AND ROWNUM<1000", "AND 1=1"}, DefaultValue="AND 1=1", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 2bff0228-8fae-4412-bd11-254f57b072df
+	queryGroup: Parametros
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+
+expression MDB_D_PRODUTO_RM = ```
+		let
+		    Fonte = Oracle.Database(OBIDB19C, [HierarchicalNavigation=true, Query=" 
+		 select COD_PRODUTO, COD_SUBFAMILIA, DESC_SUBFAMILIA, COD_SUBMARCA, DESC_SUBMARCA from MDB_DW_DMT.MDB_D_PRODUTO
+		GROUP BY
+		COD_PRODUTO, COD_SUBFAMILIA, DESC_SUBFAMILIA, COD_SUBMARCA, DESC_SUBMARCA"
+		, CommandTimeout=#duration(0, 6, 0, 0)]),
+		    #"Linhas Agrupadas" = Table.Group(Fonte, {"COD_PRODUTO"}, {{"COD_SUBFAMILIA", each List.Max([COD_SUBFAMILIA]), type nullable text}, {"DESC_SUBFAMILIA", each List.Max([DESC_SUBFAMILIA]), type nullable text}, {"COD_SUBMARCA", each List.Max([COD_SUBMARCA]), type nullable text}, {"DESC_SUBMARCA", each List.Max([DESC_SUBMARCA]), type nullable text}})
+		in
+		    #"Linhas Agrupadas"
+		```
+	lineageTag: 5dc837f8-f8e8-4b39-8401-52880c278824
+	queryGroup: Dimensoes
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+
+expression MDB_D_PRODUTO_TMP =
+		let
+		    Fonte = Oracle.Database(OBIDB19C, [HierarchicalNavigation=true]),
+		    MDB_BI = Fonte{[Schema="MDB_BI"]}[Data],
+		    MDB_D_PRODUTO1 = MDB_BI{[Name="MDB_D_PRODUTO"]}[Data],
+		    #"Outras Colunas Removidas" = Table.SelectColumns(MDB_D_PRODUTO1,{"SK_PRODUTO", "COD_PRODUTO", "DESC_PRODUTO", "COD_UNID_MEDID", "DESC_UNID_MEDID", "QUANT_EMBALAGEM", "QUANT_PESO_BRU", "QUANT_PESO_LIQ", "COD_TPPROD", "DESC_TPPROD", "COD_MARCA", "DESC_MARCA", "COD_FAMILIA", "DESC_FAMILIA", "FLAG_VAL_AGREGADO", "COD_TPPROD_MERC", "DESC_TPPROD_MERC", "DESC_PESO_LIQ_POR_EMBALAGEM", "MEDIA_VENDA_DIA", "FLAG_PRODUTO_ACABADO"}),
+		    #"Valor Substituído" = Table.ReplaceValue(#"Outras Colunas Removidas","[","",Replacer.ReplaceText,{"COD_PRODUTO"}),
+		    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído","]","",Replacer.ReplaceText,{"COD_PRODUTO"}),
+		    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Valor Substituído1",{"SK_PRODUTO", "COD_PRODUTO"}),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Outras Colunas Removidas1",{{"SK_PRODUTO", type text}}),
+		    #"Duplicatas Removidas" = Table.Distinct(#"Tipo Alterado")
+		in
+		    #"Duplicatas Removidas"
+	lineageTag: 2fde8e08-f52f-434c-9a17-f46f6573cf15
+	queryGroup: Dimensoes
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+
+expression DataAtualizacao_Carteira = ```
+		let
+		Source = Value.NativeQuery(
+		    Snowflake.Databases(ServidorTorre,WarehouseTorre,[CommandTimeout=360]){[Name=RoleTorre]}[Data], 
+		    "select max(DATA_CARGA_TIMESTAMP) AS ""DataAtualizacao"", 'Carteira' AS DADO from PRD_COE_DB.MERCADOR.FAT_COMERCIAL_NF", 
+		    null,[EnableFolding=true])
+		in
+		    Source
+		```
+	lineageTag: 022a7a81-646b-4e23-bb62-d53229961a30
+	queryGroup: Data_Atualizações
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression DataAtualizacao_Faturamento = ```
+		let
+		Source = Value.NativeQuery(
+		    Snowflake.Databases(ServidorTorre,WarehouseTorre,[CommandTimeout=360]){[Name=RoleTorre]}[Data], 
+		    "select max(DATA_CARGA_TIMESTAMP) AS ""DataAtualizacao"", 'Carteira' AS DADO from PRD_COE_DB.MERCADOR.FAT_COMERCIAL_NF", 
+		    null,[EnableFolding=true])
+		in
+		    Source
+		```
+	lineageTag: 0870607c-a6bf-48fe-b21c-6d30123956f7
+	queryGroup: Data_Atualizações
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression RangeEnd = #datetime(2026, 6, 1, 0, 0, 0) meta [IsParameterQuery=true, Type="DateTime", IsParameterQueryRequired=true]
+	lineageTag: e3f26b0a-a445-4036-b2b7-ee65a7864f41
+	queryGroup: Parametros
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = DateTime
+
+expression RangeStart = #datetime(2026, 5, 1, 0, 0, 0) meta [IsParameterQuery=true, Type="DateTime", IsParameterQueryRequired=true]
+	lineageTag: 1d10bef2-16b6-4496-ae85-ccc2f995a26c
+	queryGroup: Parametros
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = DateTime
+
+expression 'Transformar Arquivo' =
+		let
+		    Fonte = (Parâmetro1) => let
+		        Fonte = Excel.Workbook(Parâmetro1, null, true),
+		        Planilha1_Sheet = Fonte{[Item="Planilha1",Kind="Sheet"]}[Data],
+		        #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Planilha1_Sheet, [PromoteAllScalars=true])
+		    in
+		        #"Cabeçalhos Promovidos"
+		in
+		    Fonte
+	lineageTag: ba26488c-b8d4-45bf-a5ce-af3ae28c470d
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Function
+
+expression 'Arquivo de Amostra' =
+		let
+		    Fonte = SharePoint.Files("https://mdiasbranco.sharepoint.com/sites/ExelenciaComercial_BusinessIntelligence", [ApiVersion = 15]),
+		    #"Linhas Filtradas2" = Table.SelectRows(Fonte, each ([Extension] = ".xlsx") and ([Name] = "Distribuidores Desconsiderados.xlsx")),
+		    Navegação1 = #"Linhas Filtradas2"{0}[Content]
+		in
+		    Navegação1
+	lineageTag: 99f589ca-f6e5-4fbc-a05c-06de89aaf1d2
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transformar Arquivo (2)' =
+		let
+		    Fonte = (Parâmetro2 as binary) => let
+		    Fonte = Excel.Workbook(Parâmetro2, null, true),
+		    #"Base Verticalizada_Sheet" = Fonte{[Item="Base Verticalizada",Kind="Sheet"]}[Data]
+		in
+		    #"Base Verticalizada_Sheet"
+		in
+		    Fonte
+	lineageTag: af3abe57-404c-46b6-a25d-51ffb49cc4d3
+	queryGroup: Parametros
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Function
+
+expression 'Arquivo de Amostra (2)' =
+		let
+		    Fonte = SharePoint.Files("https://mdiasbranco.sharepoint.com/sites/ExelenciaComercial_BusinessIntelligence", [ApiVersion = 15]),
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Extension] = ".xlsx") and ([Name] = "BUILD_IN_BLOCKS_2026.xlsx")),
+		    Navegação1 = #"Linhas Filtradas"{0}[Content]
+		in
+		    Navegação1
+	lineageTag: 35e22605-57e7-4dbf-be3f-36cbae524493
+	queryGroup: Parametros
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Binary
+
+expression DataAtualizacao_tmp =
+		let
+		    Fonte = DataAtualizacao,
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([DADO] = null)),
+		    #"Personalização Adicionada" = Table.AddColumn(#"Linhas Filtradas", "DataMes", each Text.From(Date.Month([DataAtualizacao]))&"/1/"&Text.From(Date.Year([DataAtualizacao]))),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"DataMes", type date}})
+		in
+		    #"Tipo Alterado"
+	lineageTag: 7b7e000c-97de-442e-8791-9d8e9109f39a
+	queryGroup: Data_Atualizações
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression DataMesCorrente =
+		let
+		    Fonte = #"DataAtualizacao_tmp"[DataMes]
+		in
+		    Fonte
+	lineageTag: ceb978f1-463b-460b-992d-a21b324c4b36
+	queryGroup: Data_Atualizações
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = List
+

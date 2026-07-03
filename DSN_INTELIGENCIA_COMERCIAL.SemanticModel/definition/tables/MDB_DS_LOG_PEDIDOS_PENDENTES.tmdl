@@ -1,0 +1,260 @@
+table MDB_DS_LOG_PEDIDOS_PENDENTES
+	lineageTag: ed23d62c-9d62-405a-9d17-53fc51ab13f6
+
+	column DATA_REFERENCIA
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8192b523-bf41-42ee-b378-e378cb8bc686
+		summarizeBy: none
+		sourceColumn: DATA_REFERENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column PEDIDO_MERC
+		dataType: double
+		lineageTag: e7e752e6-fd1b-4ea2-93f9-9849b944b025
+		summarizeBy: sum
+		sourceColumn: PEDIDO_MERC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NUM_CNPJ
+		dataType: string
+		lineageTag: 7ac228b7-35bc-426b-913b-33a463576bd8
+		summarizeBy: none
+		sourceColumn: NUM_CNPJ
+
+		annotation SummarizationSetBy = Automatic
+
+	column TP_SITUACAO
+		dataType: string
+		lineageTag: 3caa9c88-0c5e-4002-b577-8d51f30f47fe
+		summarizeBy: none
+		sourceColumn: TP_SITUACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_ITEM
+		dataType: string
+		lineageTag: ecd8c027-9667-4540-a727-36faa5869d87
+		summarizeBy: none
+		sourceColumn: COD_ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_FV
+		dataType: double
+		lineageTag: f2c321e2-2c69-4c88-b99c-47b82212627e
+		summarizeBy: sum
+		sourceColumn: COD_FV
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TP_PEDIDO
+		dataType: string
+		lineageTag: c1133b7c-1e60-492b-b22a-d3792280640a
+		summarizeBy: none
+		sourceColumn: TP_PEDIDO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_UNIDADE
+		dataType: string
+		lineageTag: 0c183337-aaef-40d7-85c3-66a5a4f47b6c
+		summarizeBy: none
+		sourceColumn: COD_UNIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_RAMO2
+		dataType: string
+		lineageTag: a05894f1-aa62-4f31-b3d2-0255848ea70c
+		summarizeBy: none
+		sourceColumn: DESC_RAMO2
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_SOLIC_KG
+		dataType: double
+		lineageTag: 8feed844-23e9-4a62-b66e-ccc2968ae3ac
+		summarizeBy: sum
+		sourceColumn: QTD_SOLIC_KG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_SALDO_KG
+		dataType: double
+		lineageTag: 5aaafa54-179b-4a97-bfb9-eac03d0688de
+		summarizeBy: sum
+		sourceColumn: QTD_SALDO_KG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_SOLICITADO
+		dataType: double
+		lineageTag: e7d2703c-d3c8-4b7c-a6ec-db030f30580b
+		summarizeBy: sum
+		sourceColumn: VAL_SOLICITADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_SALDO
+		dataType: double
+		lineageTag: 3abf33cb-6523-48b8-8d0b-365fd24a9179
+		summarizeBy: sum
+		sourceColumn: VAL_SALDO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DATA_EXPEDICAO_AJUSTADO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4da32d25-4031-44db-a8d6-e3fb86ecf475
+		summarizeBy: none
+		sourceColumn: DATA_EXPEDICAO_AJUSTADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_EXPEDICAO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ac338724-cfb4-41b3-91e7-74115a9a8fa4
+		summarizeBy: none
+		sourceColumn: DATA_EXPEDICAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_EXPEDICAO_REFERENCIA
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2972e5a5-fbe7-4e85-9519-6a5c628f8e33
+		summarizeBy: none
+		sourceColumn: DATA_EXPEDICAO_REFERENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column TP_CARTEIRA_ATUAL
+		dataType: double
+		lineageTag: a8b43a8d-c97b-47ed-b188-0cedec7e0347
+		summarizeBy: sum
+		sourceColumn: TP_CARTEIRA_ATUAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COD_REP_COMERCIAL
+		dataType: string
+		lineageTag: b3549072-3893-43f4-ac2a-cbb7a045640c
+		summarizeBy: none
+		sourceColumn: COD_REP_COMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_CUTOFF
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 14460bd0-e42b-4467-be38-0210a7665599
+		summarizeBy: none
+		sourceColumn: DATA_CUTOFF
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_MES_ANO = YEAR(MDB_DS_LOG_PEDIDOS_PENDENTES[DATA_REFERENCIA]) & MONTH(MDB_DS_LOG_PEDIDOS_PENDENTES[DATA_REFERENCIA])
+		lineageTag: 23dc412c-0cff-456b-a30d-be49927987ee
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REP_COD_SKU = MDB_DS_LOG_PEDIDOS_PENDENTES[DATA_REFERENCIA]&MDB_DS_LOG_PEDIDOS_PENDENTES[COD_REP_COMERCIAL]&MDB_DS_LOG_PEDIDOS_PENDENTES[COD_ITEM]
+		lineageTag: 8c987618-e6c8-4267-99a3-300088d99a04
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MDB_DS_LOG_PEDIDOS_PENDENTES = m
+		mode: import
+		queryGroup: Fatos
+		source = ```
+				let
+				    Fonte = Oracle.Database(OBIDB19C, [HierarchicalNavigation=true, Query="
+				    select * from 
+				    (
+				SELECT
+				    CAST(TRUNC(a.data_referencia, 'MONTH') AS DATE) AS data_referencia,
+				    a.num_pedido_merc AS pedido_merc,
+				    TO_CHAR(a.num_cnpj) AS num_cnpj,
+				    a.tp_situacao,
+				    a.cod_item AS cod_item,
+				    TO_NUMBER(a.cod_fv DEFAULT NULL ON CONVERSION ERROR) AS cod_fv,
+				    a.TP_PEDIDO,
+				    a.DESC_EMPRESA AS COD_UNIDADE,
+				    a.DESC_RAMO2,
+				    SUM(TO_NUMBER(a.qtd_solic_kg DEFAULT NULL ON CONVERSION ERROR)) AS qtd_solic_kg,
+				    SUM(TO_NUMBER(a.qtd_saldo_kg DEFAULT NULL ON CONVERSION ERROR)) AS qtd_saldo_kg,
+				    SUM(TO_NUMBER(a.val_solicitado DEFAULT NULL ON CONVERSION ERROR)) AS val_solicitado,
+				    SUM(TO_NUMBER(a.val_saldo DEFAULT NULL ON CONVERSION ERROR)) AS val_saldo,
+				    CAST(a.data_expedicao_ajustado AS DATE) AS data_expedicao_ajustado,
+				    CAST(TRUNC(a.data_expedicao, 'MONTH') AS DATE) AS data_expedicao,
+				    TRUNC(CASE WHEN a.DESC_MOTIVO_REAGEN IS NULL THEN a.DATA_EXPEDICAO ELSE a.DATA_EXPEDICAO_AJUSTADO END, 'MONTH') AS DATA_EXPEDICAO_REFERENCIA,
+				    CASE WHEN (CASE WHEN a.DESC_MOTIVO_REAGEN IS NULL THEN a.DATA_EXPEDICAO ELSE a.DATA_EXPEDICAO_AJUSTADO END) <= a.DATA_REFERENCIA THEN 1 ELSE 0 END AS TP_CARTEIRA_ATUAL,
+				    TO_CHAR(a.COD_VENDEDOR) AS COD_REP_COMERCIAL,
+				    CAST(CASE WHEN TO_NUMBER(a.NUM_LEAD_TIME_CUT DEFAULT NULL ON CONVERSION ERROR) > 0 AND a.data_expedicao_ajustado IS NOT NULL THEN a.data_expedicao_ajustado + TO_NUMBER(a.NUM_LEAD_TIME_CUT DEFAULT NULL ON CONVERSION ERROR) ELSE a.data_expedicao_ajustado END AS DATE) AS DATA_CUTOFF
+				FROM
+				    mdb_ldw_sandbox.mdb_ds_log_pedidos_pendentes a
+				WHERE
+				    TO_NUMBER(QTD_SALDO_CX DEFAULT NULL ON CONVERSION ERROR) >= 0.001
+				    AND TP_PRODUTO NOT IN ('SUBPRODUTOS MARG/GOR', 'IMOBILIZADO', 'NAO CLASSIFICADO', 'OUTROS PRODUTOS - REC.OPERACIO')
+				    AND TP_PEDIDO_FATUR = 'VENDA'
+				    AND TRUNC(a.data_referencia) = (
+				        SELECT MAX(TRUNC(b.data_referencia))
+				        FROM mdb_ldw_sandbox.mdb_ds_log_pedidos_pendentes b
+				        WHERE 1=1
+				        and b.data_referencia>=to_date('"&Text.From(Date.Day(RangeStart))&"/"&Text.From(Date.Month(RangeStart))&"/"&Text.From(Date.Year(RangeStart))&"','DD/MM/YYYY hh24:mi:ss') 
+				        and b.data_referencia<to_date('"&Text.From(Date.Day(RangeEnd))&"/"&Text.From(Date.Month(RangeEnd))&"/"&Text.From(Date.Year(RangeEnd))&"','DD/MM/YYYY hh24:mi:ss')
+				    )
+				    and a.data_referencia>=to_date('"&Text.From(Date.Day(RangeStart))&"/"&Text.From(Date.Month(RangeStart))&"/"&Text.From(Date.Year(RangeStart))&"','DD/MM/YYYY hh24:mi:ss') 
+				    and a.data_referencia<to_date('"&Text.From(Date.Day(RangeEnd))&"/"&Text.From(Date.Month(RangeEnd))&"/"&Text.From(Date.Year(RangeEnd))&"','DD/MM/YYYY hh24:mi:ss')
+				    
+				GROUP BY 
+				    TRUNC(a.data_referencia, 'MONTH'),
+				    TO_CHAR(a.num_cnpj),
+				    a.num_pedido_merc,
+				    a.tp_situacao,
+				    a.cod_item,
+				    a.cod_fv,
+				    a.TP_PEDIDO,
+				    a.DESC_EMPRESA,
+				    a.DESC_RAMO2,
+				    a.data_expedicao_ajustado,
+				    TRUNC(a.data_expedicao, 'MONTH'),
+				    CASE WHEN (CASE WHEN a.DESC_MOTIVO_REAGEN IS NULL THEN a.DATA_EXPEDICAO ELSE a.DATA_EXPEDICAO_AJUSTADO END) <= a.DATA_REFERENCIA THEN 1 ELSE 0 END,
+				    TRUNC(CASE WHEN a.DESC_MOTIVO_REAGEN IS NULL THEN a.DATA_EXPEDICAO ELSE a.DATA_EXPEDICAO_AJUSTADO END, 'MONTH'),
+				    TO_CHAR(a.COD_VENDEDOR),
+				    NUM_LEAD_TIME_CUT
+				    )  "
+				    , CommandTimeout=#duration(0, 6, 0, 0)])
+				in
+				    Fonte
+				```
+
+	annotation PBI_IsMQueryFoldable = True
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

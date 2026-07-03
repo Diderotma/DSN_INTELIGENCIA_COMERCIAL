@@ -1,0 +1,278 @@
+table MDB_SELLERS
+	lineageTag: 7e230529-60c6-4a2e-9370-b36bfc7abe2a
+
+	column PARCEIRO_NOME
+		dataType: string
+		lineageTag: c2162bad-6347-4c95-8eba-798cbdbda384
+		summarizeBy: none
+		sourceColumn: PARCEIRO_NOME
+
+		annotation SummarizationSetBy = Automatic
+
+	column VENDA_TIPO
+		dataType: string
+		lineageTag: d937158e-e73a-43a8-8609-75042fb451b9
+		summarizeBy: none
+		sourceColumn: VENDA_TIPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column VENDA_VALOR
+		dataType: double
+		lineageTag: 100adda1-edd5-4788-b2f4-9ed53bc44cff
+		summarizeBy: sum
+		sourceColumn: VENDA_VALOR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VENDA_QUANTIDADE
+		dataType: double
+		lineageTag: c485a40b-fdd1-4483-8a5a-81ef3c72a8e5
+		summarizeBy: sum
+		sourceColumn: VENDA_QUANTIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PDV_CNPJ
+		dataType: string
+		lineageTag: 1bfc41ac-0d07-4d16-bd4a-269964b3005e
+		summarizeBy: none
+		sourceColumn: PDV_CNPJ
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_VENDA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3d6a7ecd-f59f-4216-8bde-8105c762f147
+		summarizeBy: none
+		sourceColumn: DATA_VENDA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column REGIAO_VENDA
+		dataType: string
+		lineageTag: d2269b68-d199-4f5b-a2d2-2d47f6855f9c
+		summarizeBy: none
+		sourceColumn: REGIAO_VENDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column REGIAO_VENDA_AJUSTADO
+		dataType: string
+		lineageTag: 97540c90-6e2f-4a3c-b268-1dc4e4d732d6
+		summarizeBy: none
+		sourceColumn: REGIAO_VENDA_AJUSTADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CNPJ_DISTRIBUIDOR
+		dataType: string
+		lineageTag: 9874e7b2-58a1-46ba-ad6b-4ebc807c899a
+		summarizeBy: none
+		sourceColumn: CNPJ_DISTRIBUIDOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column CNPJ_DISTRIBUIDOR_CHAVE
+		dataType: string
+		lineageTag: 92c9c4ef-dafb-4585-8044-e7dd23ae2ab5
+		summarizeBy: none
+		sourceColumn: CNPJ_DISTRIBUIDOR_CHAVE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHAVE
+		dataType: string
+		lineageTag: 3159cfe1-cb3f-4b23-8405-686e24de99c6
+		summarizeBy: none
+		sourceColumn: CHAVE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ENDERECO_MUNICIPIO
+		dataType: string
+		lineageTag: 8ec8bb79-34b1-4b25-9e2d-d0639696956c
+		summarizeBy: none
+		sourceColumn: ENDERECO_MUNICIPIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PARCEIRO_MARCA_PRODUTO
+		dataType: string
+		lineageTag: 602a4a22-2f4e-499f-9ab7-2a7ace674dc6
+		summarizeBy: none
+		sourceColumn: PARCEIRO_MARCA_PRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PARCEIRO_PRODUTO_CATEGORIA
+		dataType: string
+		lineageTag: 21fe883a-16bd-4a4a-b515-cfb71f59c773
+		summarizeBy: none
+		sourceColumn: PARCEIRO_PRODUTO_CATEGORIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column PARCEIRO_PRODUTO_SUBCATEGORIA
+		dataType: string
+		lineageTag: 7ad4a6e7-606a-4bc7-98d5-6b5641832cb2
+		summarizeBy: none
+		sourceColumn: PARCEIRO_PRODUTO_SUBCATEGORIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column PESO_TOTAL_ITEM
+		dataType: double
+		lineageTag: 905bb50e-9449-43be-acfb-c026e462e8a2
+		summarizeBy: sum
+		sourceColumn: PESO_TOTAL_ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PARCEIRO_PRODUTO_CODIGO_EAN
+		dataType: string
+		lineageTag: 08bc507d-ee29-4518-842a-ff8ca9b4b781
+		summarizeBy: none
+		sourceColumn: PARCEIRO_PRODUTO_CODIGO_EAN
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_PARCEIRO_PRODUTO_CODFAB
+		dataType: string
+		lineageTag: 6d672c47-0ff7-4af4-b75f-62148c85318b
+		summarizeBy: none
+		sourceColumn: COD_PARCEIRO_PRODUTO_CODFAB
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REP = RELATED(TAB_DEPARA_VENDEDORES_SELLERS[COD_REP])
+		lineageTag: ec9cee41-1285-484f-96f9-dfcaf0e3b208
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MDB_SELLERS = m
+		mode: import
+		queryGroup: Fatos
+		source = ```
+				let
+				    Source = Value.NativeQuery(
+				        Snowflake.Databases(
+				            ServidorTorre,
+				            WarehouseTorre,
+				            [CommandTimeout=360]
+				        ){[Name="PRD_STG_DB"]}[Data],
+				
+				        "WITH extensao AS (
+				    SELECT DISTINCT
+				        ext.id_cliente AS cod_cliente,
+				        ext.id_repres  AS id_rep_comercial,
+				        rep.regional   AS regional,
+				        CONCAT(ext.id_cliente::varchar, rep.regional) AS chave
+				    FROM PRD_COE_DB.mercador.dim_cliente_repres AS ext
+				    INNER JOIN prd_coe_db.mercador.dim_rep_comercial AS rep
+				        ON ext.id_repres = rep.id_rep_comercial
+				    WHERE COALESCE(rep.regional, '') <> ''
+				),
+				sellers AS (
+				    SELECT
+				        sel.*,
+				        prd.desc_tpprod,
+				        prd.desc_familia,
+				        CASE
+				            WHEN sel.DESC_REGIAO_VENDA_2 IN ('UN PE+PB+AL+RN','UN PE/PB/AL/RN') THEN 'UN PE/PB/AL/RN'
+				            WHEN sel.DESC_REGIAO_VENDA_2 IN ('UN CE+PI+MA','UN CE/PI/MA')         THEN 'UN CE/PI/MA'
+				            WHEN sel.DESC_REGIAO_VENDA_2 = 'UN SP'                                 THEN 'UN SP'
+				            WHEN sel.DESC_REGIAO_VENDA_2 = 'UN SUL'                                THEN 'UN SUL'
+				            WHEN sel.DESC_REGIAO_VENDA_2 IN ('UN BA+SE','UN BA/SE')                THEN 'UN BA/SE'
+				            WHEN sel.DESC_REGIAO_VENDA_2 IN ('UN NO+CO','UN NO/CO')                THEN 'UN NO/CO'
+				            WHEN sel.DESC_REGIAO_VENDA_2 IN ('UN RJ/ES/MG','UN RJ+ES+MG')          THEN 'UN RJ/ES/MG'
+				            ELSE 'UN SAUDABILIDADE'
+				        END AS regional,
+				        CONCAT(
+				            sel.NUM_CNPJ_DISTRIBUIDOR_2::varchar,
+				            CASE
+				                WHEN sel.DESC_REGIAO_VENDA_2 IN ('UN PE+PB+AL+RN','UN PE/PB/AL/RN') THEN 'UN PE/PB/AL/RN'
+				                WHEN sel.DESC_REGIAO_VENDA_2 IN ('UN CE+PI+MA','UN CE/PI/MA')         THEN 'UN CE/PI/MA'
+				                WHEN sel.DESC_REGIAO_VENDA_2 = 'UN SP'                                 THEN 'UN SP'
+				                WHEN sel.DESC_REGIAO_VENDA_2 = 'UN SUL'                                THEN 'UN SUL'
+				                WHEN sel.DESC_REGIAO_VENDA_2 IN ('UN BA+SE','UN BA/SE')                THEN 'UN BA/SE'
+				                WHEN sel.DESC_REGIAO_VENDA_2 IN ('UN NO+CO','UN NO/CO')                THEN 'UN NO/CO'
+				                WHEN sel.DESC_REGIAO_VENDA_2 IN ('UN RJ/ES/MG','UN RJ+ES+MG')          THEN 'UN RJ/ES/MG'
+				                ELSE 'UN SAUDABILIDADE'
+				            END
+				        ) AS chave
+				    FROM prd_stg_db.sellers.sellout_distribuidores AS sel
+				        LEFT JOIN prd_coe_db.mercador.dim_produto AS prd
+				        ON sel.COD_PARCEIRO_PRODUTO_CODFAB = prd.cod_produto
+				),
+				final AS (
+				    SELECT s.*, e.id_rep_comercial
+				    FROM sellers AS s
+				    LEFT JOIN extensao AS e
+				        ON s.chave = e.chave
+				)
+				SELECT 
+				    NOME_PARTNER_NAME AS PARCEIRO_NOME,
+				    TP_VENDA_TIPO AS VENDA_TIPO,
+				    VAL_VENDA_VALOR AS VENDA_VALOR,
+				    QTD_VENDA_QUANTIDADE AS VENDA_QUANTIDADE,
+				    ID_SALE_POINT_CNPJ AS PDV_CNPJ,
+				    DATA_VENDA,
+				    DESC_REGIAO_VENDA_2 AS REGIAO_VENDA,
+				    case when DESC_REGIAO_VENDA_2 = 'UN PE+PB+AL+RN' then 'UN PE/PB/AL/RN'
+				    when DESC_REGIAO_VENDA_2 = 'UN CE+PI+MA' then 'UN CE/PI/MA'
+				    when DESC_REGIAO_VENDA_2 = 'UN SP' then 'UN SP'
+				    when DESC_REGIAO_VENDA_2 = 'UN SUL' then 'UN SUL'
+				    when DESC_REGIAO_VENDA_2 = 'UN BA+SE' then 'UN BA/SE'
+				    when DESC_REGIAO_VENDA_2 = 'UN NO+CO' then 'UN NO/CO'
+				    when DESC_REGIAO_VENDA_2 = 'UN RJ+ES+MG' then 'UN RJ/ES/MG'
+				    else 'UN SAUDABILIDADE' end as REGIAO_VENDA_AJUSTADO,
+				    NUM_CNPJ_DISTRIBUIDOR AS CNPJ_DISTRIBUIDOR,
+				    NUM_CNPJ_DISTRIBUIDOR_2 AS CNPJ_DISTRIBUIDOR_CHAVE,
+				    concat(NUM_CNPJ_DISTRIBUIDOR_2, REGIAO_VENDA_AJUSTADO) as chave,
+				    DESC_ENDERECO_MUNICIPIO AS ENDERECO_MUNICIPIO,
+				    DESC_PARCEIRO_MARCA_PRODUTO AS PARCEIRO_MARCA_PRODUTO,
+				    DESC_PARCEIRO_PRODUTO_CATEGORIA AS PARCEIRO_PRODUTO_CATEGORIA,
+				    DESC_PARCEIRO_PRODUTO_SUBCATEGORIA AS PARCEIRO_PRODUTO_SUBCATEGORIA,
+				    VAL_PESO_TOTAL_ITEM AS PESO_TOTAL_ITEM,
+				    COD_PARCEIRO_PRODUTO_CODIGO_EAN AS PARCEIRO_PRODUTO_CODIGO_EAN,
+				    COD_PARCEIRO_PRODUTO_CODFAB
+				FROM final
+				WHERE DATA_VENDA >= TO_DATE('" & 
+				    Text.PadStart(Text.From(Date.Day(RangeStart)), 2, "0") & "/" & 
+				    Text.PadStart(Text.From(Date.Month(RangeStart)), 2, "0") & "/" & 
+				    Text.From(Date.Year(RangeStart)) & " " & 
+				    Text.PadStart(Text.From(Time.Hour(RangeStart)), 2, "0") & ":" & 
+				    Text.PadStart(Text.From(Time.Minute(RangeStart)), 2, "0") & ":" & 
+				    Text.PadStart(Text.From(Time.Second(RangeStart)), 2, "0") & 
+				    "', 'DD/MM/YYYY HH24:MI:SS')
+				AND DATA_VENDA < TO_DATE('" & 
+				    Text.PadStart(Text.From(Date.Day(RangeEnd)), 2, "0") & "/" & 
+				    Text.PadStart(Text.From(Date.Month(RangeEnd)), 2, "0") & "/" & 
+				    Text.From(Date.Year(RangeEnd)) & " " & 
+				    Text.PadStart(Text.From(Time.Hour(RangeEnd)), 2, "0") & ":" & 
+				    Text.PadStart(Text.From(Time.Minute(RangeEnd)), 2, "0") & ":" & 
+				    Text.PadStart(Text.From(Time.Second(RangeEnd)), 2, "0") & 
+				    "', 'DD/MM/YYYY HH24:MI:SS')
+				",
+				        null,
+				        [EnableFolding = true]
+				    )
+				in
+				    Source
+				```
+
+	annotation PBI_IsMQueryFoldable = True
+
+	annotation PBI_NavigationStepName = Navegação
+

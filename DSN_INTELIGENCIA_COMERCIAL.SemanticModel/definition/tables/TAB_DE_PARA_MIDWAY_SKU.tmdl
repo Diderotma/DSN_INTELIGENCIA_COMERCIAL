@@ -1,0 +1,44 @@
+table TAB_DE_PARA_MIDWAY_SKU
+	lineageTag: a9254a6b-87ad-43ad-aed9-b8be35c6ec8b
+
+	column Familia
+		dataType: string
+		lineageTag: 7076a962-abc4-45bf-b1c9-c115abd82786
+		summarizeBy: none
+		sourceColumn: Familia
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cod Produto'
+		dataType: string
+		lineageTag: e0d3b5c7-dbb9-46f1-b96c-626d7376b18b
+		summarizeBy: none
+		sourceColumn: Cod Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUTO
+		dataType: string
+		lineageTag: 1f733d7a-e0cf-4641-bace-722d4a74a362
+		summarizeBy: none
+		sourceColumn: PRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_DE_PARA_MIDWAY_SKU = m
+		mode: import
+		queryGroup: De_Para
+		source = ```
+				let
+				    Source = Value.NativeQuery(
+				        Snowflake.Databases(ServidorTorre,WarehouseTorre,[CommandTimeout=360]){[Name=RoleTorre]}[Data], 
+				        "SELECT DESC_FAMILIA AS ""Familia"", COD_PRODUTO AS ""Cod Produto"",  DESC_PRODUTO AS Produto FROM PRD_COE_DB.COM_DADOS_MANUAIS.DE_PARA_MIDWAY", 
+				        null, [EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

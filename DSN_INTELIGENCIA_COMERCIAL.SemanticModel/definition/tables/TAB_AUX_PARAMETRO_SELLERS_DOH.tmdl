@@ -1,0 +1,49 @@
+table TAB_AUX_PARAMETRO_SELLERS_DOH
+	lineageTag: 21240e90-f160-439d-93ce-6549b189de86
+
+	column TAB_AUX_PARAMETRO_SELLERS_DOH
+		lineageTag: 24f23bcf-6e70-44f3-bf80-825da0b6fff0
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'TAB_AUX_PARAMETRO_SELLERS_DOH Pedido'
+
+		relatedColumnDetails
+			groupByColumn: 'TAB_AUX_PARAMETRO_SELLERS_DOH Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TAB_AUX_PARAMETRO_SELLERS_DOH Campos'
+		isHidden
+		lineageTag: e84bb022-e7ba-4c4b-bb51-2fbfefa32255
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'TAB_AUX_PARAMETRO_SELLERS_DOH Pedido'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TAB_AUX_PARAMETRO_SELLERS_DOH Pedido'
+		isHidden
+		formatString: 0
+		lineageTag: 505c32b8-808c-4413-9a42-f77e61c01174
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_PARAMETRO_SELLERS_DOH = calculated
+		mode: import
+		source =
+				{
+				    ("Dias de Estoque", NAMEOF('01 Medidas'[SellersDOH_Delta_Mercado]), 0),
+				    ("Total em Estoque", NAMEOF('01 Medidas'[SellersDOH_Delta_Estoque_Mercado]), 1),
+				    ("Total em Estoque (R$)", NAMEOF('01 Medidas'[SellersDOH_Delta_Estoque_Mercado_Valor]), 2)
+				}
+
+	annotation PBI_Id = ae07ce025e574219b39f0205455f7a2f
+

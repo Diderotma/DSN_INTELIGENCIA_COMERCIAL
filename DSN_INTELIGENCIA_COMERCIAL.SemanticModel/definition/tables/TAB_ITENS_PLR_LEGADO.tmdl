@@ -1,0 +1,66 @@
+table TAB_ITENS_PLR_LEGADO
+	lineageTag: 6c9b9c4a-2192-489f-ae25-a9779f935bd8
+
+	column 'Código Produto'
+		dataType: int64
+		formatString: 0
+		lineageTag: 20d50ecf-c33c-4dba-b479-2dcb463e6844
+		summarizeBy: sum
+		sourceColumn: Código Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Força Vendas'
+		dataType: string
+		lineageTag: c1ead86e-70dd-4182-a01d-ed71fd931ef8
+		summarizeBy: none
+		sourceColumn: Código Força Vendas
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f4728d48-05e5-4632-ada3-342f808ae94d
+		summarizeBy: none
+		sourceColumn: DATA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column NUM_MES_ANO = YEAR(TAB_ITENS_PLR_LEGADO[DATA]) & FORMAT(TAB_ITENS_PLR_LEGADO[DATA],"mm")
+		dataType: int64
+		formatString: 0
+		lineageTag: f9416d00-5eaa-497e-af55-baff969c0d81
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_ITENS_PLR_LEGADO = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("\\mdbnasff214.mdb.com.br\mdbpwrbi$\Marketing\PLANEJAMENTO COMERCIAL\RELATÓRIO DE NOVOS PRODUTOS - META 2023 - SKU.FV - ENVIO COMERCIAL.xlsx"), null, true),
+				    Tabela3_Table = Fonte{[Item="Tabela3",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela3_Table,{{"Código Produto", type text}, {"Produto", type text}, {"Código Força Vendas", type text}, {"Nome FV", type text}, {"Mês", type text}, {"Sigla_Mês", type text}, {"Ano", type text}, {"Orç_2023", type number}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Tipo Alterado", "DATA", each Date.FromText(
+				
+				    Text.Combine({[Mês],"-","01","-",[Ano]}
+				
+				    ))),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"DATA", type date}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado1",{"Mês", "Sigla_Mês", "Ano", "Nome FV", "Produto", "Orç_2023"}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Colunas Removidas",{{"Código Produto", Int64.Type}})
+				in
+				    #"Tipo Alterado2"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

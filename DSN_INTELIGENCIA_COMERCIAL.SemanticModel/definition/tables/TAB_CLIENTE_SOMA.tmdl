@@ -1,0 +1,49 @@
+table TAB_CLIENTE_SOMA
+	lineageTag: 43628ea2-f24b-4b85-8ca9-9a3ee96138b2
+
+	column CNPJ
+		dataType: string
+		lineageTag: 8e25ca23-9326-4a25-a9a9-3f7fec1a86fa
+		summarizeBy: none
+		sourceColumn: CNPJ
+
+		annotation SummarizationSetBy = Automatic
+
+	column CNPJ_RAIZ
+		dataType: string
+		lineageTag: 53f3ba40-dd53-48a7-ba5d-f56470e826db
+		summarizeBy: none
+		sourceColumn: CNPJ_RAIZ
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLUSTER
+		dataType: string
+		lineageTag: 88ae7aff-d8e8-4434-9afa-3f55e57c98ac
+		summarizeBy: none
+		sourceColumn: CLUSTER
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_CLIENTE_SOMA = m
+		mode: import
+		queryGroup: Dimensoes
+		source = ```
+				let
+				Source = Value.NativeQuery(
+				    Snowflake.Databases(ServidorTorre,WarehouseTorre,[CommandTimeout=360]){[Name="PRD_COE_DB"]}[Data], 
+				"Select
+				    CNPJ,
+				   CNPJ_RAIZ,
+				    CLASSIFICACAO_SOMA
+				FROM PRD_COE_DB.COM_DADOS_MANUAIS.CLIENTE_SOMA", 
+				    null,[EnableFolding=true]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(Source,{{"CLASSIFICACAO_SOMA", "CLUSTER"}})
+				in
+				    #"Colunas Renomeadas"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

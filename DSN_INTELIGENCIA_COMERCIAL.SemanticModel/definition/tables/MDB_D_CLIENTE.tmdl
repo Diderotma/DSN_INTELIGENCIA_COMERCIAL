@@ -1,0 +1,85 @@
+table MDB_D_CLIENTE
+	lineageTag: e9da36c0-f110-482b-93d2-28588b055683
+
+	column COD_CNPJ_CLIENTE
+		dataType: string
+		lineageTag: af76f279-5910-4a04-93c8-348881860aca
+		summarizeBy: none
+		sourceColumn: COD_CNPJ_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_UF
+		dataType: string
+		lineageTag: 81ce36e3-76d1-4124-8d89-bac502d02710
+		summarizeBy: none
+		sourceColumn: COD_UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_CLIENTE
+		dataType: string
+		lineageTag: 067486c5-2ec6-4fef-88b1-e8631bd38f3b
+		summarizeBy: none
+		sourceColumn: ID_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOME_CLIENTE
+		dataType: string
+		lineageTag: 4c408fda-e0f2-4172-b358-9cf9b149c1c0
+		summarizeBy: none
+		sourceColumn: NOME_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_RAMO_ATIV2
+		dataType: string
+		lineageTag: 8a66e8a8-3c54-4758-aa4e-e137a9342811
+		summarizeBy: none
+		sourceColumn: DESC_RAMO_ATIV2
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_SEGMENTO
+		dataType: string
+		lineageTag: c45efd96-87f0-464f-bd92-e0cdc829c354
+		summarizeBy: none
+		sourceColumn: DESC_SEGMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DEPARA_TOP100_SEGMENTO
+		dataType: string
+		lineageTag: 18b832d6-24c1-4314-90ec-30caffb78af1
+		summarizeBy: none
+		sourceColumn: DEPARA_TOP100_SEGMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MDB_D_CLIENTE = m
+		mode: import
+		queryGroup: Dimensoes
+		source = ```
+				let
+				    Fonte = Oracle.Database(OBIDB19C, [HierarchicalNavigation=true, CommandTimeout=#duration(0, 6, 0, 0), Query="
+				SELECT 
+				    COD_CNPJ_CLIENTE,
+				    COD_UF,
+				    COD_CLIENTE as ID_CLIENTE,
+				    NOME_CLIENTE,
+				    DESC_RAMO_ATIV2,
+				    DESC_SEGMENTO
+				    FROM MDB_LDW_SANDBOX.MDB_DS_CORP_CLIENTE
+				    WHERE 1=1"&ROWNUM]),
+				    #"Consultas Mescladas1" = Table.NestedJoin(Fonte, {"DESC_SEGMENTO"}, TAB_DE_PARA_TOP100_SEGMENTO, {"SEGMENTO1"}, "TAB_DE_PARA_TOP100_SEGMENTO", JoinKind.LeftOuter),
+				    #"TAB_DE_PARA_TOP100_SEGMENTO Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas1", "TAB_DE_PARA_TOP100_SEGMENTO", {"DEPARA_TOP100_SEGMENTO"}, {"DEPARA_TOP100_SEGMENTO"}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"TAB_DE_PARA_TOP100_SEGMENTO Expandido",null,"Outros",Replacer.ReplaceValue,{"DEPARA_TOP100_SEGMENTO"})
+				in
+				    #"Valor Substituído"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

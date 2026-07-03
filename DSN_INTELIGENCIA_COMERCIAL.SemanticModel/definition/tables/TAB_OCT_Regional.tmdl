@@ -1,0 +1,65 @@
+table TAB_OCT_Regional
+	lineageTag: 0a335f11-ea56-4a58-9975-eb96788fd87f
+
+	column ESTADO
+		dataType: string
+		lineageTag: e8f7c33b-da53-40b9-b929-27b3badb3481
+		summarizeBy: none
+		sourceColumn: ESTADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_RAMO2
+		dataType: string
+		lineageTag: ef845582-c704-48b4-8d5b-8e18202aa678
+		summarizeBy: none
+		sourceColumn: DESC_RAMO2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OCT Interno'
+		dataType: double
+		lineageTag: 64f5adf2-115f-47ac-acd8-a09b3b8da4ac
+		summarizeBy: sum
+		sourceColumn: OCT Interno
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'OCT Total'
+		dataType: double
+		lineageTag: e02320f2-03ab-4027-8181-f210a8e5610f
+		summarizeBy: sum
+		sourceColumn: OCT Total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UF_CANAL
+		dataType: string
+		lineageTag: a4f0cc60-c062-4c38-ba77-ddc3594ba6f6
+		summarizeBy: none
+		sourceColumn: UF_CANAL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_OCT_Regional = m
+		mode: import
+		queryGroup: Fatos
+		source = ```
+				let
+				    Source = Value.NativeQuery(
+				        Snowflake.Databases(#"ServidorTorre",#"WarehouseTorre",[CommandTimeout=360]){[Name=#"RoleTorre"]}[Data], 
+				        "SELECT ESTADO, DESC_RAMO2, OCT_INTERNO AS ""OCT Interno"", OCT_TOTAL AS ""OCT Total"", ESTADO || DESC_RAMO2 AS UF_CANAL
+				        FROM PRD_COE_DB.COM_DADOS_MANUAIS.OCT_REGIONAL", 
+				        null, [EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

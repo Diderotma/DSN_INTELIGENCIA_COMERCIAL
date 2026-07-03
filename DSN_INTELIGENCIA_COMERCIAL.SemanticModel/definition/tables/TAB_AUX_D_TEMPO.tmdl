@@ -1,0 +1,79 @@
+table TAB_AUX_D_TEMPO
+	lineageTag: e0a1ed3e-08cb-4579-8033-8a20143e5065
+
+	column NUM_ANO_MES
+		dataType: string
+		lineageTag: b636e464-e4d5-4bdc-9564-a6f0bf7edf48
+		summarizeBy: none
+		sourceColumn: NUM_ANO_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_MES
+		dataType: double
+		lineageTag: 2a6aa0a4-e1ed-4cb4-99b7-aff20b7cd047
+		summarizeBy: sum
+		sourceColumn: NUM_MES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DESC_MES
+		dataType: string
+		lineageTag: 825c0c91-91e5-4413-9b1d-34bbcd9ed37d
+		summarizeBy: none
+		sourceColumn: DESC_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_MES_ANO
+		dataType: string
+		lineageTag: fcd52b10-a1d8-4b48-b754-d4e1815eb6aa
+		summarizeBy: none
+		sourceColumn: DESC_MES_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_ANO
+		dataType: double
+		lineageTag: 1707ff3e-b593-4afe-b637-7e2016fd4eb8
+		summarizeBy: sum
+		sourceColumn: NUM_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DATA = DATE(TAB_AUX_D_TEMPO[NUM_ANO],TAB_AUX_D_TEMPO[NUM_MES],1)
+		formatString: General Date
+		lineageTag: c1c752ed-df4e-4620-9bde-8ada6974eb02
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_D_TEMPO = m
+		mode: import
+		queryGroup: Auxiliares
+		source = ```
+				let
+				    Fonte = Value.NativeQuery(
+				    Snowflake.Databases(ServidorTorre,WarehouseTorre,[CommandTimeout=360]){[Name=RoleTorre]}[Data], 
+				    "select  
+				        DISTINCT 
+				        NUM_ANO_MES
+				        ,NUM_MES
+				        ,DESC_MES
+				        ,DESC_MES_ANO
+				        ,NUM_ANO
+				from PRD_COE_DB.MERCADOR.DIM_TEMPO
+				WHERE NUM_ANO BETWEEN YEAR(CURRENT_DATE()) -2 AND YEAR(CURRENT_DATE()) +2", 
+				    null,[EnableFolding=true])
+				in
+				    Fonte
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

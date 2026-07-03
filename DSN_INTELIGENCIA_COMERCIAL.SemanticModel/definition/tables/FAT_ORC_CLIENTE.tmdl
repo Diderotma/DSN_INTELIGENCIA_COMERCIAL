@@ -1,0 +1,79 @@
+table FAT_ORC_CLIENTE
+	lineageTag: 8bdccb16-f335-46f7-b0d4-ddae6f289e8b
+
+	column NUM_ANO_MES
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a5dc973e-025b-4e69-b67e-be33590d763e
+		summarizeBy: none
+		sourceColumn: NUM_ANO_MES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column COD_CLIENTE
+		dataType: string
+		lineageTag: 6850550d-9e9e-44a4-86f5-68afeaac6d8e
+		summarizeBy: none
+		sourceColumn: COD_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_REP_COMERCIAL
+		dataType: string
+		lineageTag: cd1957fe-594e-43d7-97ab-16d5e70fbf11
+		summarizeBy: none
+		sourceColumn: ID_REP_COMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_ITEM
+		dataType: string
+		lineageTag: 2669e020-eddc-4a47-95b0-7c7184896cd3
+		summarizeBy: none
+		sourceColumn: COD_ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column VAL_RECEITA_LIQUIDA_DD
+		dataType: double
+		lineageTag: 305686a1-c588-4363-9292-de47359e3097
+		summarizeBy: sum
+		sourceColumn: VAL_RECEITA_LIQUIDA_DD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_LIQUIDO
+		dataType: double
+		lineageTag: 248ad765-a65f-47bf-ada8-1a059c1c41d6
+		summarizeBy: sum
+		sourceColumn: QTD_LIQUIDO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FAT_ORC_CLIENTE = m
+		mode: directQuery
+		queryGroup: Fatos
+		source = ```
+				let
+				    Fonte = PowerPlatform.Dataflows(null),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"0d041275-2ab4-4069-9490-51cbc99da5df" = Workspaces{[workspaceId="0d041275-2ab4-4069-9490-51cbc99da5df"]}[Data],
+				    #"43d30625-9504-4316-bca6-4f44d063b397" = #"0d041275-2ab4-4069-9490-51cbc99da5df"{[dataflowId="43d30625-9504-4316-bca6-4f44d063b397"]}[Data],
+				    FAT_ORC_CLIENTE_ = #"43d30625-9504-4316-bca6-4f44d063b397"{[entity="FAT_ORC_CLIENTE",version=""]}[Data],
+				    
+				    // Remoção das colunas identificadas para reduzir o payload e uso de memória
+				    RemoverColunasDesnecessarias = Table.RemoveColumns(FAT_ORC_CLIENTE_, {"COD_FV", "COD_UNID_FAT", "UF", "COD_CANAL"})
+				in
+				    RemoverColunasDesnecessarias
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

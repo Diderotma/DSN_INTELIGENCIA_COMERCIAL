@@ -1,0 +1,50 @@
+table TAB_AUX_PARAMETRO_TORRE_RETAIL
+	lineageTag: fcf27d26-9a0e-41b4-900a-1f3caa98098a
+
+	column TAB_AUX_PARAMETRO_TORRE_RETAIL
+		lineageTag: bb4f667d-48e6-4721-9ff9-e5c02650bfd8
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'TAB_AUX_PARAMETRO_TORRE_RETAIL Pedido'
+
+		relatedColumnDetails
+			groupByColumn: 'TAB_AUX_PARAMETRO_TORRE_RETAIL Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TAB_AUX_PARAMETRO_TORRE_RETAIL Campos'
+		isHidden
+		lineageTag: fc647713-79a3-4c26-844d-230e2276f31c
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'TAB_AUX_PARAMETRO_TORRE_RETAIL Pedido'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TAB_AUX_PARAMETRO_TORRE_RETAIL Pedido'
+		isHidden
+		formatString: 0
+		lineageTag: 1ebd5f27-2e79-4b46-a19f-8a2019e3fc76
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_PARAMETRO_TORRE_RETAIL = calculated
+		mode: import
+		source =
+				{
+				    ("Categoria", NAMEOF('MDB_NIELSEN_RETAIL'[CATEGORIA]), 0),
+				    ("Canal", NAMEOF('TAB_AUX_CANAL_RETAIL'[Canal_Retail]), 1),
+				    ("Segmento", NAMEOF('MDB_NIELSEN_RETAIL'[SEGMENTO]), 2),
+				    ("Região/UF", NAMEOF('MDB_NIELSEN_RETAIL'[LOCAL]), 3)
+				}
+
+	annotation PBI_Id = ceeddfa1fd724269b205b6d43ede9045
+

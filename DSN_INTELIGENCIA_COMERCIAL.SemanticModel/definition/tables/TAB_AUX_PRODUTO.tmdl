@@ -1,0 +1,29 @@
+table TAB_AUX_PRODUTO
+	lineageTag: c22c88c3-5a8c-401e-813c-00ada779569c
+
+	column DESC_PRODUTO
+		lineageTag: 6a8b32bd-5de9-4bbd-99f2-dbbfa606192f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DESC_PRODUTO]
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_PRODUTO-f0f96b56-8bbe-43a7-97ab-78bfa1392d6e = calculated
+		mode: import
+		source =
+				
+				CALCULATETABLE(
+				    UNION(DISTINCT(SELECTCOLUMNS(
+				        FILTER(MDB_D_PRODUTO,
+				        ISBLANK(MDB_D_PRODUTO[DESC_PRODUTO])=FALSE()),
+				        "DESC_PRODUTO",MDB_D_PRODUTO[DESC_PRODUTO])),
+				    ROW("DESC_PRODUTO","OUTROS"))
+				)
+
+	changedProperty = IsHidden
+
+	annotation PBI_Id = ac0a18494b344cdf98ff6ed9ea2c6722
+

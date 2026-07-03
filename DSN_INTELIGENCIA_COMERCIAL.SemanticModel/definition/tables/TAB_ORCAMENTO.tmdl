@@ -1,0 +1,270 @@
+table TAB_ORCAMENTO
+	lineageTag: 4efb8342-a4a7-4d36-ab09-1935e8287f02
+
+	column DATA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9269959b-9690-4e8c-8c36-b5d4eec761cc
+		summarizeBy: none
+		sourceColumn: DATA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DES_CANAL_VENDAS
+		dataType: string
+		lineageTag: abbcac7b-ff54-4968-a89d-12a967082412
+		summarizeBy: none
+		sourceColumn: DES_CANAL_VENDAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_FORCA_VENDA
+		dataType: string
+		lineageTag: cabf7646-56a6-485a-af74-3047cb95e8c8
+		summarizeBy: none
+		sourceColumn: COD_FORCA_VENDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOME_UF
+		dataType: string
+		lineageTag: 11930982-e928-4cb3-9da4-b6f9ed1f83dc
+		summarizeBy: none
+		sourceColumn: NOME_UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_PRODUTO
+		dataType: string
+		lineageTag: f29c18fe-c414-45a3-8e91-201be254d81f
+		summarizeBy: none
+		sourceColumn: COD_PRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column VAL_RECEITA_LIQUIDA_DD
+		dataType: double
+		lineageTag: c889557c-d3b3-480c-9a41-c7aaee6c851e
+		summarizeBy: sum
+		sourceColumn: VAL_RECEITA_LIQUIDA_DD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_LIQUIDO
+		dataType: double
+		lineageTag: f76e8fba-13fb-4202-aac9-c8290be5f24d
+		summarizeBy: sum
+		sourceColumn: QTD_LIQUIDO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COD_REP_COMERCIAL
+		dataType: string
+		lineageTag: bd79d424-f9d0-412d-a9eb-edff1caf9e4d
+		summarizeBy: none
+		sourceColumn: COD_REP_COMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_ORCAMENTO = m
+		mode: import
+		queryGroup: Fatos
+		source = ```
+				let
+				Source = Value.NativeQuery(
+				    Snowflake.Databases(ServidorTorre,WarehouseTorre,[CommandTimeout=360]){[Name=RoleTorre]}[Data], 
+				    "-- Etapa 1: Coleta de representantes que possuem metas registradas nos últimos 3 anos
+				WITH Meta AS (
+				    SELECT DISTINCT 
+				        id_repres AS Rep_comercial, 
+				        cod_forca_venda 
+				    FROM prd_coe_db.mercador.fat_comercial_meta_merc meta
+				    LEFT JOIN prd_coe_db.mercador.dim_rep_comercial rep
+				        ON id_repres = rep.id_rep_comercial
+				    WHERE data_anomes BETWEEN current_date - INTERVAL '3 years' AND current_date
+				),
+				
+				-- Etapa 2: Coleta de representantes com faturamento nos últimos 3 anos
+				Fat AS (
+				    SELECT DISTINCT 
+				        nf.id_rep_comercial AS Rep_comercial, 
+				        cod_forca_venda
+				    FROM prd_coe_db.mercador.fat_comercial_nf nf
+				    LEFT JOIN prd_coe_db.mercador.dim_rep_comercial rep
+				        ON nf.id_rep_comercial = rep.id_rep_comercial
+				    WHERE data_previsao_cut_off BETWEEN current_date - INTERVAL '3 years' AND current_date
+				),
+				
+				-- Etapa 3: Coleta de representantes ativos na extensão comercial
+				ext AS (
+				    SELECT DISTINCT 
+				        ext.id_repres AS Rep_comercial, 
+				        cod_forca_venda
+				    FROM prd_coe_db.mercador.dim_cliente_repres ext
+				    LEFT JOIN prd_coe_db.mercador.dim_rep_comercial rep
+				        ON ext.id_repres = rep.id_rep_comercial
+				),
+				
+				-- Etapa 4: Coleta de forças de vendas com orçamento (últimos 2 anos)
+				orc AS (
+				    SELECT DISTINCT 
+				        CASE 
+				            WHEN RIGHT(cod_forca_venda, 3) = '_99' THEN '99' 
+				            ELSE RIGHT(cod_forca_venda, 3) 
+				        END AS Forca_vendas
+				    FROM prd_coe_db.mercador.fat_comercial_orcamento
+				    WHERE YEAR(data_meta) BETWEEN YEAR(current_date) - 2 AND YEAR(current_date)
+				      AND forca_vendas <> 'V_#'
+				),
+				
+				-- Etapa 5: Associa cada força de vendas a seu respectivo representante (via código)
+				vend_orc AS (
+				    SELECT DISTINCT 
+				        rep.id_rep_comercial AS Rep_Comercial, 
+				        forca_vendas 
+				    FROM orc
+				    INNER JOIN prd_coe_db.mercador.dim_rep_comercial rep
+				        ON orc.forca_vendas = rep.cod_forca_venda
+				),
+				
+				-- Etapa 6: Coleta de representantes com pedidos nos últimos 3 anos
+				pedido AS (
+				    SELECT DISTINCT 
+				        cod_vendedor AS Rep_comercial, 
+				        cod_forca_venda
+				    FROM prd_coe_db.mercador.fat_pedido ped
+				    LEFT JOIN prd_coe_db.mercador.dim_rep_comercial rep
+				        ON ped.cod_vendedor = rep.id_rep_comercial
+				    WHERE data_emissao BETWEEN current_date - INTERVAL '3 years' AND current_date
+				),
+				
+				-- Etapa 7: Consolidação das fontes anteriores (exceto orçamento) em uma única tabela
+				Consolidado AS (
+				    SELECT * FROM Meta
+				    UNION
+				    SELECT * FROM Fat
+				    UNION
+				    SELECT * FROM Pedido
+				    UNION
+				    SELECT * FROM ext
+				),
+				
+				-- Etapa 8: Identifica pares Força de Venda + Representante presentes no orçamento,
+				-- mas ausentes nas outras fontes consolidadas
+				delta_orcamento AS (
+				    SELECT 
+				        vo.Rep_comercial, 
+				        vo.Forca_vendas AS cod_forca_venda
+				    FROM vend_orc vo
+				    LEFT JOIN consolidado c
+				        ON vo.Forca_vendas = c.cod_forca_venda
+				    WHERE c.cod_forca_venda IS NULL
+				    
+				),
+				-- Etapa 9: Une os dados do orçamento com os dados consolidados
+				consolidado_final AS (
+				    SELECT * FROM consolidado
+				    UNION all
+				    SELECT * FROM delta_orcamento
+				),
+				
+				-- Etapa final: Junta os dados consolidados com a base de representantes e marca os que estão presentes
+				representante as (
+				SELECT 
+				    rep.*, 
+				    CASE 
+				       WHEN id_rep_comercial = Rep_Comercial THEN 'S' 
+				        ELSE 'N' 
+				    END AS Cheque
+				FROM prd_coe_db.mercador.dim_rep_comercial rep
+				LEFT JOIN consolidado_final c
+				    ON id_rep_comercial = Rep_comercial
+				WHERE Cheque = 'S' -- Filtra apenas os representantes presentes em pelo menos uma fonte;
+				),
+				auxiliar as (
+				select 
+				    cod_forca_venda,
+				    nome_gr, 
+				    max(cod_rep_comercial) as cod_rep_comercial
+				from
+				    representante
+				group by cod_forca_venda, nome_gr)
+				
+				select * from (
+				    select 
+				        data_meta as DATA,
+				        replace(cod_canal_vendas,'CV_','') AS DES_CANAL_VENDAS, 
+				        replace(orc.cod_forca_venda,'FV_','') AS COD_FORCA_VENDA,
+				        replace(cod_uf_cliente,'UF_','') AS NOME_UF,
+				        cod_produto,
+				        val_receita_liquida_dd,
+				        qtd_liquido,
+				        TO_VARCHAR(cod_rep_comercial) AS cod_rep_comercial
+				        from prd_coe_db.mercador.fat_comercial_orcamento orc
+				        left join auxiliar aux
+				        on
+				        replace(orc.cod_forca_venda,'FV_','') = aux.cod_forca_venda
+				) as ORC
+				    WHERE DATA >= TO_DATE('" & 
+				      Text.PadStart(Text.From(Date.Day(RangeStart)), 2, "0") & "/" & 
+				      Text.PadStart(Text.From(Date.Month(RangeStart)), 2, "0") & "/" & 
+				      Text.From(Date.Year(RangeStart)) & " " & 
+				      Text.PadStart(Text.From(Time.Hour(RangeStart)), 2, "0") & ":" & 
+				      Text.PadStart(Text.From(Time.Minute(RangeStart)), 2, "0") & ":" & 
+				      Text.PadStart(Text.From(Time.Second(RangeStart)), 2, "0") & 
+				      "', 'DD/MM/YYYY HH24:MI:SS')
+				AND DATA < TO_DATE('" & 
+				      Text.PadStart(Text.From(Date.Day(RangeEnd)), 2, "0") & "/" & 
+				      Text.PadStart(Text.From(Date.Month(RangeEnd)), 2, "0") & "/" & 
+				      Text.From(Date.Year(RangeEnd)) & " " & 
+				      Text.PadStart(Text.From(Time.Hour(RangeEnd)), 2, "0") & ":" & 
+				      Text.PadStart(Text.From(Time.Minute(RangeEnd)), 2, "0") & ":" & 
+				      Text.PadStart(Text.From(Time.Second(RangeEnd)), 2, "0") & 
+				      "', 'DD/MM/YYYY HH24:MI:SS')
+				  ", 
+				    null,[EnableFolding=true])
+				in
+				    Source
+				/*let
+				    Fonte = PowerPlatform.Dataflows(null),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"6bf4cc89-6fb2-433c-b81a-62e2d81dd871" = Workspaces{[workspaceId="6bf4cc89-6fb2-433c-b81a-62e2d81dd871"]}[Data],
+				    #"ff68e208-ad27-4580-b258-3d74b01d188f" = #"6bf4cc89-6fb2-433c-b81a-62e2d81dd871"{[dataflowId="ff68e208-ad27-4580-b258-3d74b01d188f"]}[Data],
+				    FT_META_HYP_ = #"ff68e208-ad27-4580-b258-3d74b01d188f"{[entity="FT_META_HYP",version=""]}[Data], DAT_CARGA = Table.TransformColumnTypes(DAT_META_HYP,{{"DAT_CARGA", type date}})
+				  , DAT_META_HYP = Table.TransformColumnTypes(FT_META_HYP_,{{"DAT_META_HYP", type datetime}})
+				  , DAT_CARGA_ = Table.TransformColumnTypes(DAT_META_HYP,{{"DAT_CARGA", type date}})
+				  , Num_Mes = Table.AddColumn(DAT_CARGA_, "Num_Mes", each Date.Month([DAT_META_HYP]))
+				  , Cod_Mes = Table.AddColumn(Num_Mes, "Cod_Mes", each Text.PadStart(Text.From([Num_Mes]),2,"0"))
+				  , Num_Ano = Table.AddColumn(Cod_Mes, "Num_Ano", each Date.Year([DAT_META_HYP]))
+				  , FORMAT_ANO_MES = Table.TransformColumnTypes(Num_Ano,{{"Num_Ano", type text},{"Cod_Mes", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(FORMAT_ANO_MES,{"DKY_ORG_INVENTARIO", "ORGANIZATION_ID", "Num_Mes", "Cod_Mes", "Num_Ano", "DKY_CLI_COMERCIAL", "DKY_PRODUTO"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas",{{"COD_UF_CLIENTE", "NOME_UF"}, {"VOL_RECEITA_LIQUIDA_DD", "QTD_LIQUIDO"}, {"DAT_CARGA", "DATA_CARGA"}, {"DAT_META_HYP", "DATA"}, {"COD_REP_COMERCIAL", "COD_FORCA_VENDA"}, {"DKY_REP_COMERCIAL", "COD_REP_COMERCIAL"}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"COD_REP_COMERCIAL", type text}}),
+				    #"Dividir Coluna por Delimitador" = Table.SplitColumn(#"Tipo Alterado", "COD_REP_COMERCIAL", Splitter.SplitTextByDelimiter(".", QuoteStyle.Csv), {"COD_REP_COMERCIAL.1", "COD_REP_COMERCIAL.2"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Dividir Coluna por Delimitador",{{"COD_REP_COMERCIAL.1", Int64.Type}, {"COD_REP_COMERCIAL.2", Int64.Type}}),
+				    #"Dividir Coluna por Delimitador1" = Table.SplitColumn(#"Tipo Alterado1", "COD_FORCA_VENDA", Splitter.SplitTextByDelimiter("_", QuoteStyle.Csv), {"COD_FORCA_VENDA.1", "COD_FORCA_VENDA.2"}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Dividir Coluna por Delimitador1",{{"COD_FORCA_VENDA.1", type text}, {"COD_FORCA_VENDA.2", Int64.Type}}),
+				    #"Dividir Coluna pelas Posições" = Table.SplitColumn(#"Tipo Alterado2", "COD_PRODUTO", Splitter.SplitTextByPositions({10}), {"COD_PRODUTO.1"}),
+				    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Dividir Coluna pelas Posições",{{"COD_PRODUTO.1", Int64.Type}}),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Tipo Alterado3",{"COD_REP_COMERCIAL.2", "COD_FORCA_VENDA.1"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Colunas Removidas1",{{"COD_REP_COMERCIAL.1", "COD_REP_COMERCIAL"}, {"COD_FORCA_VENDA.2", "COD_FORCA_VENDA"}, {"COD_PRODUTO.1", "COD_PRODUTO"}}),
+				    #"Tipo Alterado4" = Table.TransformColumnTypes(#"Colunas Renomeadas1",{{"COD_REP_COMERCIAL", type text}, {"COD_FORCA_VENDA", type text}, {"COD_PRODUTO", type text}}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Tipo Alterado4", {"COD_FORCA_VENDA"}, TAB_AUX_FV_REP, {"COD_FVENDA"}, "TAB_AUX_FV_REP", JoinKind.LeftOuter),
+				    #"TAB_AUX_FV_REP Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "TAB_AUX_FV_REP", {"COD_REPCOMERCIAL"}, {"TAB_AUX_FV_REP.COD_REPCOMERCIAL"}),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"TAB_AUX_FV_REP Expandido",{{"TAB_AUX_FV_REP.COD_REPCOMERCIAL", "REPCOMERCIAL"}})
+				in
+				    #"Colunas Renomeadas2"*/
+				```
+
+	annotation PBI_IsMQueryFoldable = True
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

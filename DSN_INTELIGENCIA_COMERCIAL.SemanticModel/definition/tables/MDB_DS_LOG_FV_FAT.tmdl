@@ -1,0 +1,240 @@
+table MDB_DS_LOG_FV_FAT
+	lineageTag: 9be3ff2e-382f-46a0-82cb-6359e307dd3b
+
+	column COD_CNPJ
+		dataType: string
+		lineageTag: 7a231d42-092c-4d6c-ade6-b7f6346ae571
+		summarizeBy: none
+		sourceColumn: COD_CNPJ
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_EXPEDICAO_AJUSTADO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6ce90d57-d264-41b5-b52c-2e9a44f04923
+		summarizeBy: none
+		sourceColumn: DATA_EXPEDICAO_AJUSTADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_ITEM
+		dataType: string
+		lineageTag: 4f77d8cc-fb7a-4cb3-8f13-bd9073d767b0
+		summarizeBy: none
+		sourceColumn: COD_ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_FV
+		dataType: string
+		lineageTag: 9e03835b-cb81-4c10-a26d-bcab1c272a35
+		summarizeBy: none
+		sourceColumn: COD_FV
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_PRIMEIRO_FATURAMENTO
+		dataType: string
+		lineageTag: 4ad98468-471c-47f8-9ddd-c8fa53e6ba8c
+		summarizeBy: none
+		sourceColumn: FLAG_PRIMEIRO_FATURAMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REP_COMERCIAL
+		dataType: string
+		lineageTag: 6c511bc3-a9b1-4d99-a2a0-7fb5a070c0eb
+		summarizeBy: none
+		sourceColumn: COD_REP_COMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_PEDIDO_MERC
+		dataType: double
+		lineageTag: 736a71bc-0142-4dd1-b064-77724fca02c2
+		summarizeBy: sum
+		sourceColumn: COD_PEDIDO_MERC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DATA_EMISSAO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8b64ea35-ba76-4f63-9ff9-75ec163e8efb
+		summarizeBy: none
+		sourceColumn: DATA_EMISSAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ST_SITUACAO
+		dataType: string
+		lineageTag: 437e2403-8579-400e-b9bc-60c77fa97b67
+		summarizeBy: none
+		sourceColumn: ST_SITUACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_MOT_CANCEL
+		dataType: string
+		lineageTag: cdadf71b-2f83-48dc-914a-f3ea415d16d6
+		summarizeBy: none
+		sourceColumn: COD_MOT_CANCEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_CANCELAMENTO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2f442d5c-2ad1-48e4-be55-473562324cd1
+		summarizeBy: none
+		sourceColumn: DATA_CANCELAMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_CANCEL_KG
+		dataType: double
+		lineageTag: 7ab2b304-76d9-4713-bd2f-e1ecc37edf0e
+		summarizeBy: sum
+		sourceColumn: QTD_CANCEL_KG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_CANCELADO
+		dataType: double
+		lineageTag: 7562a150-f9e5-4612-8659-ec7c35d2c608
+		summarizeBy: sum
+		sourceColumn: VAL_CANCELADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_SOLIC_KG
+		dataType: double
+		lineageTag: 50961c04-4111-42e3-8f7d-3b1c35e2cbb9
+		summarizeBy: sum
+		sourceColumn: QTD_SOLIC_KG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_SALDO_KG
+		dataType: double
+		lineageTag: dbfaf72f-0d33-4858-a603-c91c7c0bdc3d
+		summarizeBy: sum
+		sourceColumn: QTD_SALDO_KG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_SOLICITADO
+		dataType: double
+		lineageTag: dfc0dfb0-d89f-4b25-bb7e-b44ab6e9ee37
+		summarizeBy: sum
+		sourceColumn: VAL_SOLICITADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_SALDO
+		dataType: double
+		lineageTag: 68e97b81-4bee-4578-9b64-9097d64ea69f
+		summarizeBy: sum
+		sourceColumn: VAL_SALDO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_ATENDIDO
+		dataType: double
+		lineageTag: d6e85451-7e8e-40a8-9463-b034acac1adc
+		summarizeBy: sum
+		sourceColumn: VAL_ATENDIDO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition MDB_DS_LOG_FV_FAT = m
+		mode: import
+		queryGroup: Fatos
+		source = ```
+				let
+				    Fonte = Oracle.Database(OBIDB19C, [HierarchicalNavigation=true, Query="
+				    
+				WITH recent_months AS (
+				  SELECT 
+				    TRUNC(ADD_MONTHS(sysdate, -1), 'MM') AS recent_month1,
+				    TRUNC(sysdate, 'MM') AS recent_month2
+				  FROM 
+				    dual
+				)
+				SELECT 
+				  COD_CNPJ,
+				  CASE 
+				    WHEN DATA_EXPEDICAO_AJUSTADO >= recent_months.recent_month1 THEN DATA_EXPEDICAO_AJUSTADO
+				    ELSE TRUNC(DATA_EXPEDICAO_AJUSTADO, 'MM')
+				  END AS DATA_EXPEDICAO_AJUSTADO,
+				  COD_ITEM,
+				  COD_FV,
+				  FLAG_PRIMEIRO_FATURAMENTO,
+				  COD_VENDEDOR AS COD_REP_COMERCIAL,
+				  COD_PEDIDO_MERC,
+				  DATA_EMISSAO,
+				  ST_SITUACAO,
+				  COD_MOT_CANCEL,
+				  DATA_CANCELAMENTO,
+				  SUM(QTD_CANCEL_KG) AS QTD_CANCEL_KG,
+				  SUM(VAL_CANCELADO) AS VAL_CANCELADO,
+				  SUM(QTD_SOLIC_KG) AS QTD_SOLIC_KG,
+				  SUM(QTD_SALDO_KG) AS QTD_SALDO_KG,
+				  SUM(VAL_SOLICITADO) AS VAL_SOLICITADO,
+				  SUM(VAL_SALDO) AS VAL_SALDO,
+				  SUM(VAL_ATENDIDO) AS VAL_ATENDIDO
+				FROM 
+				  MDB_LDW_SANDBOX.MDB_DS_LOG_FV_FAT
+				JOIN 
+				  recent_months ON 1 = 1
+				WHERE 
+				  EXTRACT(YEAR FROM DATA_EMISSAO) >= EXTRACT(YEAR FROM SYSDATE) - 1
+				  AND DATA_EMISSAO < TRUNC(SYSDATE)
+				  AND DATA_EMISSAO >= TO_DATE('"&Text.From(Date.Day(RangeStart))&"/"&Text.From(Date.Month(RangeStart))&"/"&Text.From(Date.Year(RangeStart))&"', 'DD/MM/YYYY hh24:mi:ss')
+				  AND DATA_EMISSAO < TO_DATE('"&Text.From(Date.Day(RangeEnd))&"/"&Text.From(Date.Month(RangeEnd))&"/"&Text.From(Date.Year(RangeEnd))&"', 'DD/MM/YYYY hh24:mi:ss')
+				  AND TP_PED_FATUR = 'VENDA'
+				GROUP BY 
+				  COD_CNPJ,
+				  CASE 
+				    WHEN DATA_EXPEDICAO_AJUSTADO >= recent_months.recent_month1 THEN DATA_EXPEDICAO_AJUSTADO
+				    ELSE TRUNC(DATA_EXPEDICAO_AJUSTADO, 'MM')
+				  END,
+				  COD_ITEM,
+				  COD_FV,
+				  FLAG_PRIMEIRO_FATURAMENTO,
+				  COD_VENDEDOR,
+				  COD_PEDIDO_MERC,
+				  DATA_EMISSAO,
+				  ST_SITUACAO,
+				  COD_MOT_CANCEL,
+				  DATA_CANCELAMENTO
+				ORDER BY 
+				  DATA_EMISSAO DESC
+				
+				", CommandTimeout=#duration(0, 6, 0, 0)]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"COD_CNPJ", type text}})
+				in
+				    #"Tipo Alterado"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

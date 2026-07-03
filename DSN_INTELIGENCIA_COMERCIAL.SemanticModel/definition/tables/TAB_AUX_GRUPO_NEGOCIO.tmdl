@@ -1,0 +1,45 @@
+table TAB_AUX_GRUPO_NEGOCIO
+	lineageTag: fc957880-beba-4893-a85a-acf8ebf8f0a7
+
+	column DESC_GRUPO_NEGOCIO
+		lineageTag: c1565028-df89-46de-9c85-622c0456170b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DESC_GRUPO_NEGOCIO]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_GRUPO_NEGOCIO_MOD
+		lineageTag: 3bc3983b-fe72-40b8-9378-2a3774d99b91
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DESC_GRUPO_NEGOCIO_MOD]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_GRUPO_NEGOCIO-9f00f704-5277-47ce-83de-ea5e45a859d2 = calculated
+		mode: import
+		source =
+				CALCULATETABLE (
+				    UNION (
+				        DISTINCT (
+				            SELECTCOLUMNS (
+				                FILTER (
+				                    MDB_D_PRODUTO,
+				                    ISBLANK ( MDB_D_PRODUTO[DESC_GRUPO_NEGOCIO] ) = FALSE ()
+				                ),
+				                "DESC_GRUPO_NEGOCIO", MDB_D_PRODUTO[DESC_GRUPO_NEGOCIO],
+				                "DESC_GRUPO_NEGOCIO_MOD",
+				                    IF (
+				                        MDB_D_PRODUTO[DESC_GRUPO_NEGOCIO] = "GORDURAS",
+				                        "MARG. & GORDURAS",
+				                        MDB_D_PRODUTO[DESC_GRUPO_NEGOCIO]
+				                    )
+				            )
+				        ),
+				        ROW ( "DESC_GRUPO_NEGOCIO", "OUTROS", "DESC_GRUPO_NEGOCIO_MOD", "OUTROS" )
+				    )
+				)
+
+	annotation PBI_Id = 4eacaa4e95a24df38b2a3486c1afca9c
+

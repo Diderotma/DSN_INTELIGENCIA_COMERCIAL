@@ -1,0 +1,56 @@
+table TAB_AUX_PARAMETROS
+	lineageTag: 92705658-4bac-4873-b5b2-7791375b3e79
+
+	column TAB_AUX_PARAMETROS
+		lineageTag: ebd63e64-e607-4331-b362-3d33a251927c
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'TAB_AUX_PARAMETROS Pedido'
+
+		relatedColumnDetails
+			groupByColumn: 'TAB_AUX_PARAMETROS Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TAB_AUX_PARAMETROS Campos'
+		lineageTag: 2da01d7c-9658-4f72-8225-e65a628d0d22
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'TAB_AUX_PARAMETROS Pedido'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TAB_AUX_PARAMETROS Pedido'
+		formatString: 0
+		lineageTag: 918c9ed7-aca9-454a-a8fb-8dcc89b97093
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_PARAMETROS-c3cb61a2-ee61-401b-995f-be9b07b7b57c = calculated
+		mode: import
+		source =
+				{
+				    ("CATEGORIA", NAMEOF('MDB_D_PRODUTO'[DESC_TPPROD]), 0),
+				    ("FAMILIA", NAMEOF('MDB_D_PRODUTO'[DESC_FAMILIA]), 1),
+				    ("MARCA", NAMEOF('TAB_DE_PARA_MARCAS'[MARCA_03]), 2),
+				    ("FAM.ESTRAT.", NAMEOF('TAB_FAMILIAS_ESTRATEGICAS'[FAMILIA]), 3),
+				    ("REGIONAL", NAMEOF('TAB_REPRESENTANTES'[REGIONAL]), 4),
+				    ("GER.COM.", NAMEOF('TAB_REPRESENTANTES'[Nome_GC]), 5),
+				    ("FV", NAMEOF('TAB_REPRESENTANTES'[Nome_FV]), 6),
+				    ("UF", NAMEOF('MDB_D_CLIENTE'[COD_UF]), 7),
+				    ("TOP CLIENTES", NAMEOF('MDB_D_CLIENTE'[NOME_CLIENTE]), 8),
+				    ("FAM.BISC.", NAMEOF('TAB_AUX_FAM_BISC'[DESC_FAMILIA]), 9),
+				    ("FAM.MASS.", NAMEOF('TAB_AUX_FAM_MASS'[DESC_FAMILIA]), 10),
+				    ("UF.", NAMEOF('MDB_D_UF'[UF]), 11)
+				}
+
+	annotation PBI_Id = 192e7b7217414ef9bf11a677a076d513
+

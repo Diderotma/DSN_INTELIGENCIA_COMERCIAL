@@ -1,0 +1,53 @@
+table TAB_AUX_PARAMETRO_SAD_2
+	lineageTag: 2b26888f-f589-459c-9692-068dc2a9335f
+
+	column Parâmetro
+		lineageTag: 37cb68ee-736a-4812-a5e5-570840d41a5c
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parâmetro Pedido'
+
+		relatedColumnDetails
+			groupByColumn: 'Parâmetro Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parâmetro Campos'
+		lineageTag: 6182f22d-1ccd-4e42-beb3-1dba2c55b315
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parâmetro Pedido'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parâmetro Pedido'
+		formatString: 0
+		lineageTag: a558bf64-0be0-4834-81f7-aedbbe78ec74
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_PARAMETRO_SAD_2-9a6e21e7-4b0c-4d78-8bdb-546c132e54be = calculated
+		mode: import
+		source =
+				{
+				    ("CATEG.", NAMEOF('MDB_D_PRODUTO'[DESC_TPPROD]), 0),
+				    ("FAMILIA", NAMEOF('MDB_D_PRODUTO'[DESC_FAMILIA]), 1),
+				    ("FAM.EST.", NAMEOF('TAB_PRODUTOS_ESTRATEGICOS'[Estrategicos]), 2),
+				    ("MARCA", NAMEOF('TAB_DE_PARA_MARCAS_SAD'[MARCA_03]), 3),
+				    ("FV", NAMEOF('TAB_VENDEDORES'[NOM_FORCA_VENDA]), 4),
+				    ("VEND", NAMEOF('TAB_VENDEDORES'[NOME_VENDEDOR]), 5),
+				    ("CANAL", NAMEOF('MDB_D_CLIENTE'[DESC_RAMO_ATIV2]), 6),
+				    ("REDE", NAMEOF('MDB_D_CLIENTE_C'[REDE]), 7),
+				    ("CLIENTE", NAMEOF('MDB_D_CLIENTE'[NOME_CLIENTE]), 8)
+				}
+
+	annotation PBI_Id = 18d092b3146f44839dfeb25aaebe88ca
+

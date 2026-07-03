@@ -1,0 +1,29 @@
+table TAB_AUX_CANAL
+	lineageTag: 01cef35c-f872-4892-9a71-e36a8c60b865
+
+	column DESC_RAMO_ATIV2
+		lineageTag: ff17fa64-893c-418a-bcef-f1219db75abc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DESC_RAMO_ATIV2]
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_CANAL-2bdcc9e4-e207-4b46-a187-066ead53122c = calculated
+		mode: import
+		source =
+				
+				CALCULATETABLE(
+				    UNION(DISTINCT(SELECTCOLUMNS(
+				        FILTER(MDB_D_CLIENTE,
+				        ISBLANK(MDB_D_CLIENTE[DESC_RAMO_ATIV2])=FALSE()),
+				        "DESC_RAMO_ATIV2",MDB_D_CLIENTE[DESC_RAMO_ATIV2])),
+				    ROW("DESC_RAMO_ATIV2","OUTROS"))
+				)
+
+	changedProperty = IsHidden
+
+	annotation PBI_Id = c1e9f9eeb2c24db6ba0d84d756481b99
+

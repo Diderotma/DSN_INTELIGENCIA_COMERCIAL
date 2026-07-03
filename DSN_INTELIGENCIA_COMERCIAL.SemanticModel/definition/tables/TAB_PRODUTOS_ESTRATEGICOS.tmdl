@@ -1,0 +1,47 @@
+table TAB_PRODUTOS_ESTRATEGICOS
+	lineageTag: 46da5362-7385-4d43-927b-9448d14e1e3a
+
+	column CODIGO
+		dataType: double
+		lineageTag: 37e8fd60-2b5b-4cb8-835b-db506c0bc196
+		summarizeBy: sum
+		sourceColumn: CODIGO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SubFamília
+		dataType: string
+		lineageTag: 53dde769-3e02-4105-b03d-76c5e4260330
+		summarizeBy: none
+		sourceColumn: SubFamília
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estrategicos
+		dataType: string
+		lineageTag: 70062088-b84f-4f60-af0f-93f9d0315784
+		summarizeBy: none
+		sourceColumn: Estrategicos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_PRODUTOS_ESTRATEGICOS = m
+		mode: import
+		queryGroup: Dimensoes
+		source = ```
+				let
+				    Source = Value.NativeQuery(
+				        Snowflake.Databases(#"ServidorTorre",#"WarehouseTorre",[CommandTimeout=360]){[Name=#"RoleTorre"]}[Data], 
+				        "SELECT CODIGO, SUBFAMILIA AS ""SubFamília"", ESTRATEGICOS AS ""Estrategicos""
+				        FROM PRD_COE_DB.COM_DADOS_MANUAIS.PRODUTOS_ESTRATEGICOS", 
+				        null, [EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

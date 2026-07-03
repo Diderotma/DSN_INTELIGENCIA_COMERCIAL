@@ -1,0 +1,116 @@
+table MDB_DS_COM_ACOMP_VISITAS
+	lineageTag: 24439880-4908-4c99-8a57-134f7deaa1d9
+
+	column CODIGO_VENDEDOR
+		dataType: double
+		lineageTag: 04234c37-37dc-4cb5-91a4-d394e272c251
+		summarizeBy: sum
+		sourceColumn: CODIGO_VENDEDOR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DATA
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 740bf0ba-d61b-4332-a195-1a51ee5739f3
+		summarizeBy: none
+		sourceColumn: DATA
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLIENTE
+		dataType: string
+		lineageTag: 9b7501cf-bd74-46c0-8889-583c39566a8c
+		summarizeBy: none
+		sourceColumn: CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PREVISTO_AGENDA
+		dataType: string
+		lineageTag: d878f04e-e392-43ab-9ac9-ce5addfc93bf
+		summarizeBy: none
+		sourceColumn: PREVISTO_AGENDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column VISITA_REALIZADA
+		dataType: string
+		lineageTag: c2cf8a8c-1f89-4bfe-867b-9c0df8383458
+		summarizeBy: none
+		sourceColumn: VISITA_REALIZADA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_CHECKIN
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7c7740e8-6def-440a-bce6-23c18c41498e
+		summarizeBy: none
+		sourceColumn: DATA_CHECKIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column TEMPO_ATENDIMENTO
+		dataType: string
+		lineageTag: d275fb2e-4c07-4043-b1f5-e5d2eb529628
+		summarizeBy: none
+		sourceColumn: TEMPO_ATENDIMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column HOUVE_VENDA
+		dataType: string
+		lineageTag: 34b3af3d-e3c8-4d20-9150-c636d076a5ab
+		summarizeBy: none
+		sourceColumn: HOUVE_VENDA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MDB_DS_COM_ACOMP_VISITAS = m
+		mode: import
+		queryGroup: Fatos
+		source = ```
+				let
+				Source = Value.NativeQuery(
+				    Snowflake.Databases(ServidorTorre,WarehouseTorre,[CommandTimeout=360]){[Name=RoleTorre]}[Data], 
+				"SELECT DISTINCT
+				    visi.CODIGO_VENDEDOR, 
+				    visi.DATA, 
+				    visi.CLIENTE, 
+				    visi.PREVISTO_AGENDA, 
+				    visi.VISITA_REALIZADA, 
+				    visi.DATA_CHECKIN,
+				    visi.TEMPO_ATENDIMENTO,
+				    visi.HOUVE_VENDA
+				FROM MERCADOR.FAT_COMERCIAL_POS_ACOMP_VISITAS visi
+				WHERE visi.DATA >= TO_DATE('" & 
+				      Text.PadStart(Text.From(Date.Day(RangeStart)), 2, "0") & "/" & 
+				      Text.PadStart(Text.From(Date.Month(RangeStart)), 2, "0") & "/" & 
+				      Text.From(Date.Year(RangeStart)) & " " & 
+				      Text.PadStart(Text.From(Time.Hour(RangeStart)), 2, "0") & ":" & 
+				      Text.PadStart(Text.From(Time.Minute(RangeStart)), 2, "0") & ":" & 
+				      Text.PadStart(Text.From(Time.Second(RangeStart)), 2, "0") & 
+				      "', 'DD/MM/YYYY HH24:MI:SS')
+				  AND visi.DATA < TO_DATE('" & 
+				      Text.PadStart(Text.From(Date.Day(RangeEnd)), 2, "0") & "/" & 
+				      Text.PadStart(Text.From(Date.Month(RangeEnd)), 2, "0") & "/" & 
+				      Text.From(Date.Year(RangeEnd)) & " " & 
+				      Text.PadStart(Text.From(Time.Hour(RangeEnd)), 2, "0") & ":" & 
+				      Text.PadStart(Text.From(Time.Minute(RangeEnd)), 2, "0") & ":" & 
+				      Text.PadStart(Text.From(Time.Second(RangeEnd)), 2, "0") & 
+				      "', 'DD/MM/YYYY HH24:MI:SS')", 
+				    null,[EnableFolding=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Source,{{"CLIENTE", type text}})
+				in
+				    #"Tipo Alterado"
+				```
+
+	annotation PBI_IsMQueryFoldable = True
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

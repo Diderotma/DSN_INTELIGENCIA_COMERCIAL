@@ -1,0 +1,152 @@
+table Ultimos6M
+	lineageTag: 0f4977c8-74e6-4637-8f22-5b65cd85529f
+
+	measure METRICA_6M = ```
+				
+				VAR _offset = SELECTEDVALUE(Ultimos6M[Offset])
+				VAR _mesRef  = EDATE(TODAY(), -_offset)
+				VAR _anoFiltro  = YEAR(_mesRef)
+				VAR _mesFiltro  = MONTH(_mesRef)
+				RETURN
+				CALCULATE(
+				    [Sellers_Seletor_Metrica],
+				    ALL(MDB_D_TEMPO),          -- ignora o filtro de página
+				    FILTER(
+				        ALL('MDB_D_TEMPO'),
+				        YEAR('MDB_D_TEMPO'[DATA_DIA]) = _anoFiltro &&
+				        MONTH('MDB_D_TEMPO'[DATA_DIA]) = _mesFiltro
+				    )
+				)
+			```
+		formatString: General Number
+		displayFolder: 15. Últimos 6 Meses
+		lineageTag: fa4338f7-1ee9-4d09-a301-ac9011723738
+
+	measure DOH_6M = ```
+				
+				VAR _offset = SELECTEDVALUE(Ultimos6M[Offset])
+				VAR _mesRef  = EDATE(TODAY(), -_offset)
+				VAR _anoFiltro  = YEAR(_mesRef)
+				VAR _mesFiltro  = MONTH(_mesRef)
+				RETURN
+				CALCULATE(
+				    [Sellers_DOH],
+				    ALL(MDB_D_TEMPO),          -- ignora o filtro de página
+				    FILTER(
+				        ALL('MDB_D_TEMPO'),
+				        YEAR('MDB_D_TEMPO'[DATA_DIA]) = _anoFiltro &&
+				        MONTH('MDB_D_TEMPO'[DATA_DIA]) = _mesFiltro
+				    )
+				)
+			```
+		formatString: 0
+		displayFolder: 15. Últimos 6 Meses
+		lineageTag: cb029a44-3de4-46a7-b9b2-81e8e79b750c
+
+	measure SOKG_6M = ```
+				
+				VAR _offset = SELECTEDVALUE(Ultimos6M[Offset])
+				VAR _mesRef  = EDATE(TODAY(), -_offset)
+				VAR _anoFiltro  = YEAR(_mesRef)
+				VAR _mesFiltro  = MONTH(_mesRef)
+				RETURN
+				CALCULATE(
+				    [Sellers_Venda_Kg],
+				    ALL(MDB_D_TEMPO),          -- ignora o filtro de página
+				    FILTER(
+				        ALL('MDB_D_TEMPO'),
+				        YEAR('MDB_D_TEMPO'[DATA_DIA]) = _anoFiltro &&
+				        MONTH('MDB_D_TEMPO'[DATA_DIA]) = _mesFiltro
+				    )
+				)
+			```
+		formatString: General Number
+		displayFolder: 15. Últimos 6 Meses
+		lineageTag: 27f72db0-c18e-4f42-aecf-9c19c80c2a1b
+
+	measure TICKET_MEDIO_6M = ```
+				
+				VAR _offset = SELECTEDVALUE(Ultimos6M[Offset])
+				VAR _mesRef  = EDATE(TODAY(), -_offset)
+				VAR _anoFiltro  = YEAR(_mesRef)
+				VAR _mesFiltro  = MONTH(_mesRef)
+				
+				VAR FiltroEAN =
+				    TREATAS(
+				        VALUES(MDB_D_PRODUTO[COD_PRODUTO]),
+				        MDB_SELLERS[COD_PARCEIRO_PRODUTO_CODFAB]
+				    )
+				
+				VAR FiltroCliente2 =
+				    TREATAS(
+				        VALUES(MDB_SELLERS_DOH[CNPJ_DISTRIBUIDOR]),
+				        MDB_SELLERS[CNPJ_DISTRIBUIDOR_CHAVE]
+				    )
+				
+				VAR FiltroTempo =
+				    FILTER(
+				        ALL('MDB_D_TEMPO'),
+				        YEAR('MDB_D_TEMPO'[DATA_DIA]) = _anoFiltro &&
+				        MONTH('MDB_D_TEMPO'[DATA_DIA]) = _mesFiltro
+				    )
+				
+				VAR VendaTotalRS =
+				    IF(
+				        SELECTEDVALUE(TAB_AUX_MODO_VISUALIZACAO[VISUALIZACAO]) = "Meta S&OP",
+				        CALCULATE([venda_sellers], FiltroEAN, FiltroCliente2, ALL(MDB_D_TEMPO), FiltroTempo),
+				        CALCULATE([venda_sellers], FiltroEAN, ALL(MDB_D_TEMPO), FiltroTempo)
+				    )
+				
+				VAR Positivacao =
+				    CALCULATE([Sellers_Positivacao], FiltroEAN, ALL(MDB_D_TEMPO), FiltroTempo)
+				
+				RETURN
+				    DIVIDE(VendaTotalRS, Positivacao)
+			```
+		formatString: 0
+		displayFolder: 15. Últimos 6 Meses
+		lineageTag: ea8032bd-7566-47fe-99d0-7db432c54477
+
+	measure SKUS_TOTAIS_6M = ```
+				
+				VAR _offset = SELECTEDVALUE(Ultimos6M[Offset])
+				VAR _mesRef  = EDATE(TODAY(), -_offset)
+				VAR _anoFiltro  = YEAR(_mesRef)
+				VAR _mesFiltro  = MONTH(_mesRef)
+				
+				VAR FiltroEAN =
+				    TREATAS(
+				        VALUES(MDB_D_PRODUTO[COD_PRODUTO]),
+				        MDB_SELLERS[COD_PARCEIRO_PRODUTO_CODFAB]
+				    )
+				
+				VAR FiltroTempo =
+				    FILTER(
+				        ALL('MDB_D_TEMPO'),
+				        YEAR('MDB_D_TEMPO'[DATA_DIA]) = _anoFiltro &&
+				        MONTH('MDB_D_TEMPO'[DATA_DIA]) = _mesFiltro
+				    )
+				
+				VAR SKUPDV      = CALCULATE([Sellers_SKUPDV],      FiltroEAN, ALL(MDB_D_TEMPO), FiltroTempo)
+				VAR Positivacao = CALCULATE([Sellers_Positivacao], FiltroEAN, ALL(MDB_D_TEMPO), FiltroTempo)
+				
+				RETURN
+				    SKUPDV * Positivacao
+			```
+		formatString: General Number
+		displayFolder: 15. Últimos 6 Meses
+		lineageTag: 3143d07d-9bfc-4d0a-8537-29a46362d97c
+
+	column Offset
+		lineageTag: 5d2b510f-33d7-43d0-ab34-bb68eb32fe23
+		isNameInferred
+		sourceColumn: [Offset]
+
+	column AnoMes = FORMAT(EDATE(TODAY(), -[Offset]), "MMM/YY")
+		lineageTag: 9a9ca884-9382-44f0-ae4f-58669fdfe11c
+		sortByColumn: Offset
+
+	partition 'New Calculated Table' = calculated
+		mode: import
+		source = DATATABLE("Offset", INTEGER, {{0},{1},{2},{3},{4},{5}})
+

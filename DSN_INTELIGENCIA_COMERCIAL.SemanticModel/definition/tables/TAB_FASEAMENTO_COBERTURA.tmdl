@@ -1,0 +1,59 @@
+table TAB_FASEAMENTO_COBERTURA
+	lineageTag: dd7e660b-9b7c-4748-9ebb-491db271dfb7
+
+	column DAY_SD
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c10493a9-4c6f-4dd5-9921-5483653c01ff
+		summarizeBy: none
+		sourceColumn: DAY_SD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column REGIONAL
+		dataType: string
+		lineageTag: 97739bad-c0f6-459d-80fc-5cbdfc0ce62a
+		summarizeBy: none
+		sourceColumn: REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column %Acm
+		dataType: double
+		lineageTag: c0893f60-00b4-421d-a920-88e755057ad3
+		summarizeBy: sum
+		sourceColumn: %Acm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'TAB_VENDEDORES.COD_REP_COMERCIAL'
+		dataType: string
+		lineageTag: 78279717-5ecd-466e-acaf-db632b401217
+		summarizeBy: none
+		sourceColumn: TAB_VENDEDORES.COD_REP_COMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_FASEAMENTO_COBERTURA = m
+		mode: import
+		queryGroup: Fatos
+		source = ```
+				let
+				    #"Tipo Alterado" = Value.NativeQuery(
+				        Snowflake.Databases(#"ServidorTorre",#"WarehouseTorre",[CommandTimeout=360]){[Name=#"RoleTorre"]}[Data], 
+				        "SELECT DAY_SD, REGIONAL, ACM AS ""%Acm"" FROM PRD_COE_DB.COM_DADOS_MANUAIS.FASEAMENTO_COBERTURA", 
+				        null, [EnableFolding=true]),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Tipo Alterado", {"REGIONAL"}, TAB_VENDEDORES, {"REGIONAL"}, "TAB_VENDEDORES", JoinKind.LeftOuter),
+				    #"TAB_VENDEDORES Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "TAB_VENDEDORES", {"COD_REP_COMERCIAL"}, {"TAB_VENDEDORES.COD_REP_COMERCIAL"})
+				in
+				    #"TAB_VENDEDORES Expandido"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

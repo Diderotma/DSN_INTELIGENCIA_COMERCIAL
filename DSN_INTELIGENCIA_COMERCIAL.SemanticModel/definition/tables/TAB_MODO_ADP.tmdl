@@ -1,0 +1,25 @@
+table TAB_MODO_ADP
+	lineageTag: 6c29894e-efe9-4bc5-bdf1-e9fa7c9cc6ba
+
+	column Categoria
+		dataType: string
+		lineageTag: 2641883d-a682-40e9-a2d0-9f125f3f02ab
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_MODO_ADP = m
+		mode: import
+		queryGroup: Paramentros_Dash
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WUlUIS81LSSxWitUBcQLzShQ8S1LzgPxYAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Categoria = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Categoria", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

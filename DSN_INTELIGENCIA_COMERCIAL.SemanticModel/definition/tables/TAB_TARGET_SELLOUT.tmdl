@@ -1,0 +1,24 @@
+table TAB_TARGET_SELLOUT
+	lineageTag: a0d08130-429a-47b9-8552-eba0e847d89b
+
+	column Categoria
+		dataType: string
+		lineageTag: adbb708d-3a35-4199-9e20-3b0c9ff4c6d4
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_TARGET_SELLOUT = m
+		mode: import
+		queryGroup: Paramentros_Dash
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WigxxUYrViVZyzMtXcMwrSS3KzC8CC/geXlWMLrIyJTNRwcwXmWcM5aWWJCrFxgIA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Categoria = _t])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

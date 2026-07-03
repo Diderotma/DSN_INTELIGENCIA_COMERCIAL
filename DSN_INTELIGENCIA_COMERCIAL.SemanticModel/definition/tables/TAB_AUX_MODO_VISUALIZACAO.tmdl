@@ -1,0 +1,25 @@
+table TAB_AUX_MODO_VISUALIZACAO
+	lineageTag: 5609a4d4-6193-4811-9ca4-555748c5a575
+
+	column VISUALIZACAO
+		dataType: string
+		lineageTag: ef76f440-d6a9-4b0e-a1f3-ee29623d6f95
+		summarizeBy: none
+		sourceColumn: VISUALIZACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_MODO_VISUALIZACAO = m
+		mode: import
+		queryGroup: Auxiliares
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45W8i9KTsxNzSvJV4rViVbyTS1JVAiOKTUwMDLzD1CKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [VISUALIZACAO = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"VISUALIZACAO", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

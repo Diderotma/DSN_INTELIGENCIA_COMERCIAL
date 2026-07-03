@@ -1,0 +1,29 @@
+table Parâmetro_DOH_Inicial
+	lineageTag: aa3facc5-bab9-48b6-86df-ed2f3fe9fd87
+
+	measure 'Valor Parâmetro_DOH_Inicial' =
+			
+			SELECTEDVALUE ( 'Parâmetro_DOH_Inicial'[Parâmetro_DOH_Inicial], 45 )
+		formatString: 0
+		displayFolder: 02. DOH
+		lineageTag: 76056df8-b5fd-43a1-93ed-ec22c8cc1df4
+
+	column Parâmetro_DOH_Inicial
+		formatString: 0
+		lineageTag: b57718fb-f5d0-4432-9e23-d828b6ce51f6
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition Parâmetro_DOH_Inicial = calculated
+		mode: import
+		source = GENERATESERIES(0, 100, 1)
+
+	annotation PBI_Id = 0accb020218b4f4cb01f572e7faf5550
+

@@ -1,0 +1,45 @@
+table D_DSN_ACCDB_LOG_TBL_DE_PARA_UNIDADES
+	lineageTag: c645a111-380d-42f3-9368-b4a8dd52cdf8
+
+	column NOME
+		dataType: string
+		lineageTag: 88054976-9e40-464f-b481-07743c06d853
+		summarizeBy: none
+		sourceColumn: NOME
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD
+		dataType: string
+		lineageTag: 40dc938e-7b9a-4728-acbc-75d60089ee0b
+		summarizeBy: none
+		sourceColumn: COD
+
+		annotation SummarizationSetBy = Automatic
+
+	column REGIONAL
+		dataType: string
+		lineageTag: 3f4a8bb7-80ca-4b94-9dbc-f10c36a76cf9
+		summarizeBy: none
+		sourceColumn: REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition D_DSN_ACCDB_LOG_TBL_DE_PARA_UNIDADES = m
+		mode: import
+		queryGroup: De_Para
+		source =
+				let
+				    Fonte = PowerPlatform.Dataflows(null),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"6bf4cc89-6fb2-433c-b81a-62e2d81dd871" = Workspaces{[workspaceId="6bf4cc89-6fb2-433c-b81a-62e2d81dd871"]}[Data],
+				    #"3f0249bc-3339-498a-8b79-7af0a98b9254" = #"6bf4cc89-6fb2-433c-b81a-62e2d81dd871"{[dataflowId="3f0249bc-3339-498a-8b79-7af0a98b9254"]}[Data],
+				    D_DSN_ACCDB_LOG_TBL_DE_PARA_UNIDADES_ = #"3f0249bc-3339-498a-8b79-7af0a98b9254"{[entity="D_DSN_ACCDB_LOG_TBL_DE_PARA_UNIDADES",version=""]}[Data],
+				    #"Colunas Removidas" = Table.RemoveColumns(D_DSN_ACCDB_LOG_TBL_DE_PARA_UNIDADES_, {"NOME_MERCADOR", "NOME TRANSF", "COD_CNPJ", "COD_AREA_UNIDADE", "GESTOR_LOG", "CIDADE", "BAIRRO", "ESTADO", "REGIONAL_LOG", "COD_AREA_REGIONAL", "OPL", "DIRETORIA_COMERCIAL", "TIPO_UNIDADE", "BALANCA"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

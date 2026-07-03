@@ -1,0 +1,51 @@
+table TAB_AUX_PARAMETRO_TORRE_ADP
+	lineageTag: c6129520-6e40-4c41-b8a1-8a9dc9364769
+
+	column TAB_AUX_PARAMETRO_TORRE_ADP
+		lineageTag: 97564c28-cfa8-44d1-b867-9ab9380f9572
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'TAB_AUX_PARAMETRO_TORRE_ADP Pedido'
+
+		relatedColumnDetails
+			groupByColumn: 'TAB_AUX_PARAMETRO_TORRE_ADP Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TAB_AUX_PARAMETRO_TORRE_ADP Campos'
+		isHidden
+		lineageTag: 24b9757b-ce70-4e22-9604-564445640ab0
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'TAB_AUX_PARAMETRO_TORRE_ADP Pedido'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TAB_AUX_PARAMETRO_TORRE_ADP Pedido'
+		isHidden
+		formatString: 0
+		lineageTag: 56a7681b-5774-416d-8ea2-0828e9aedf32
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_PARAMETRO_TORRE_ADP = calculated
+		mode: import
+		source =
+				{
+				    ("REGIONAL", NAMEOF('TAB_AUX_UF_DOH'[Regional_DOH]), 0),
+				    ("UF", NAMEOF('TAB_AUX_UF_DOH'[UF]), 1),
+				    ("MARCA", NAMEOF('MDB_D_PRODUTO'[MARCA_03]), 2),
+				    ("CATEGORIA", NAMEOF('MDB_D_PRODUTO'[GRUPO_NEGOCIO]), 3),
+				    ("FAMILIA", NAMEOF('MDB_D_PRODUTO'[DESC_FAMILIA]), 4)
+				}
+
+	annotation PBI_Id = 6a8d21f3d33a461c8e3b3869bcfe08b8
+

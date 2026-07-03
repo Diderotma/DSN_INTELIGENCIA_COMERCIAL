@@ -1,0 +1,50 @@
+table TAB_AUX_REG_REP
+	lineageTag: a6d5fa9f-1de8-4bd1-8ba3-f8fbf5ec761c
+
+	column REGIONAL
+		dataType: string
+		lineageTag: 30c8f6bb-70eb-4750-92fb-1319e4bcdeb7
+		summarizeBy: none
+		sourceColumn: REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REPCOMERCIAL
+		dataType: string
+		lineageTag: 2105bfb3-41d2-4f8c-baff-b72097a2b2f8
+		summarizeBy: none
+		sourceColumn: COD_REPCOMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_REG_REP = m
+		mode: import
+		queryGroup: Auxiliares
+		source = ```
+				let
+				    Source = Value.NativeQuery(
+				        Snowflake.Databases(ServidorTorre,WarehouseTorre,[CommandTimeout=360]){[Name=RoleTorre]}[Data], 
+				        "SELECT
+				            REGIONAL,
+				            MAX(CAST(COD_REPCOMERCIAL AS VARCHAR)) AS COD_REPCOMERCIAL
+				        FROM (
+				            SELECT
+				                REGIONAL        AS REGIONAL,
+				                id_rep_comercial    AS COD_REPCOMERCIAL,
+				                cod_forca_venda     AS COD_FVENDA,
+				                flag_sit_venda
+				            FROM PRD_COE_DB.MERCADOR.DIM_REP_COMERCIAL
+				            WHERE flag_sit_venda = '1'
+				            AND nome_gc <> 'NÃO IDENTIFICADO'
+				            AND regional is not null
+				        )
+				        GROUP BY REGIONAL", 
+				        null, [EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,70 @@
+table TAB_TOP15_SKU
+	lineageTag: 7ae2f425-c310-422f-b729-75dfe3b4dc22
+
+	column REGIONAL
+		dataType: string
+		lineageTag: ab8c4ece-3a58-43b2-b3db-b5c5521c7db4
+		summarizeBy: none
+		sourceColumn: REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORIA
+		dataType: string
+		lineageTag: 009d706a-ded2-4b4f-abce-1862cde3d0e9
+		summarizeBy: none
+		sourceColumn: CATEGORIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cod Produto'
+		dataType: string
+		lineageTag: acd00839-633f-4e0b-b130-f62714140684
+		summarizeBy: none
+		sourceColumn: Cod Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: 64f86760-1ccf-45af-8230-eb330c2678f8
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column EAN
+		dataType: string
+		lineageTag: 4d85b6fa-1409-46f8-ba89-71f48e944c2f
+		summarizeBy: none
+		sourceColumn: EAN
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHAVE
+		dataType: string
+		lineageTag: 6fa540dd-ecf9-4a4c-8e4a-3d801abaaa46
+		summarizeBy: none
+		sourceColumn: CHAVE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_TOP15_SKU = m
+		mode: import
+		queryGroup: Dimensoes
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("\\mdbnasff214.mdb.com.br\mdbpwrbi$\Marketing\PLANEJAMENTO COMERCIAL\TOP_15_SKU.xlsx"), null, true),
+				    #"2025-03-11 10_54am (1)_Sheet" = Fonte{[Item="Planilha1",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"2025-03-11 10_54am (1)_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"REGIONAL", type text}, {"CATEGORIA", type text}, {"Cod Produto", type text}, {"Produto", type text}, {"EAN", type text}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Tipo Alterado", "CHAVE", each [Cod Produto] & [CATEGORIA] & [REGIONAL]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"CHAVE", type text}}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Tipo Alterado1", {"CHAVE"})
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

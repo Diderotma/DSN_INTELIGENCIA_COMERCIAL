@@ -1,0 +1,42 @@
+table TAB_AUX_UF_DOH
+	lineageTag: b583320a-0a49-4334-b3af-09935f0ce71a
+
+	column UF
+		dataType: string
+		lineageTag: 3d306f2b-d922-4cc2-a529-c5ca55a4c649
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column Regional_DOH
+		dataType: string
+		lineageTag: 6392de78-f259-4a07-9cd7-da6885f35663
+		summarizeBy: none
+		sourceColumn: Regional_DOH
+
+		annotation SummarizationSetBy = Automatic
+
+	column Local_DOH
+		dataType: string
+		lineageTag: 32f3377b-f0cd-42be-9934-049a0d0bd86f
+		summarizeBy: none
+		sourceColumn: Local_DOH
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_UF_DOH = m
+		mode: import
+		queryGroup: Auxiliares
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("dZNNjsIwDIWvUnWNlDM4qQlBzY/sVBoJcRg0a07Vi40bM4KqZEXa7/X52Q632whuPI1LGlI2LssxZao43k9CZiUFTbEGZkNJXsAMPgOrIna/LT1iQYkFwyhHC5cAjThU4qReMHHTOQRaH41OZ6V0NcgmenmaAlcKNQ9nnJAk7qZDPuiQy/psQoZUs8p+BOSlUub3YQM+75P7HNaHogiHgBEI0mX9VdNWbV87hgQ8eIkXXia8948gubxU5zxMknDRNmLtyhrXgXZmXKBL7LedFulifVpdQ8GvEqQE0S5Oy5dwGEUJsKxPpaR0a0bd02uLdD1MiII0jsMVEgZS91bxEGETerESsQzq3RPlXrdEXcKfCffO/ytg96nZrg4MDiqQrFQFuL/KjORD0QL8+gO0X5YLMhRYZm2vfg98/wM=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [UF = _t, Local_DOH = _t, Regional_DOH = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"UF", type text}, {"Local_DOH", type text}, {"Regional_DOH", type text}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"Local_DOH", "Regional_DOH"}, {"Regional_DOH", "Local_DOH"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,45 @@
+table TAB_DE_PARA_UF_SELLOUT
+	lineageTag: ba139ab5-f29e-4362-872b-aab403a32154
+
+	column ÁREA
+		dataType: string
+		lineageTag: efa09297-7276-4e55-bab4-d3866259c6f0
+		summarizeBy: none
+		sourceColumn: ÁREA
+
+		annotation SummarizationSetBy = Automatic
+
+	column REGIONAL
+		dataType: string
+		lineageTag: 90e45489-5391-4545-b99f-01a5a39cb738
+		summarizeBy: none
+		sourceColumn: REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: c626aacc-7953-4b38-832f-96644575c2c0
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_DE_PARA_UF_SELLOUT = m
+		mode: import
+		queryGroup: De_Para
+		source = ```
+				let
+				    Source = Value.NativeQuery(
+				        Snowflake.Databases(ServidorTorre,WarehouseTorre,[CommandTimeout=360]){[Name=RoleTorre]}[Data], 
+				        "SELECT AREA AS ""ÁREA"", REGIONAL, UF
+				        FROM PRD_COE_DB.COM_DADOS_MANUAIS.DE_PARA_UF_SELLOUT", 
+				        null, [EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,22 @@
+table TAB_AUX_METRICAS_MKTSHARE
+	lineageTag: f7835951-5dde-4f42-924c-0e377c606907
+
+	column Metricas
+		lineageTag: e34fc141-b910-41d9-ac94-a2d09707be50
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_METRICAS_MKTSHARE = calculated
+		mode: import
+		source =
+				
+				{
+				    ("Market Share"),
+				    ("Price Index"),
+				    ("Valor Unitário")
+				}
+
+	annotation PBI_Id = 5d5f61a863824567bf13775a297dc9b5
+

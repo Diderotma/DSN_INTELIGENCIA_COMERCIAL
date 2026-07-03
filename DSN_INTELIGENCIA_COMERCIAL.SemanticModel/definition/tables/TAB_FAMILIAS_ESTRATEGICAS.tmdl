@@ -1,0 +1,38 @@
+table TAB_FAMILIAS_ESTRATEGICAS
+	lineageTag: 803d038e-4a11-4740-acc7-607c5dd83e81
+
+	column Estrategicos
+		dataType: string
+		lineageTag: eb08c16f-6837-41f7-93b9-2d182ddec19c
+		summarizeBy: none
+		sourceColumn: Estrategicos
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_FAMILIA
+		dataType: string
+		lineageTag: fbea4866-75ff-4b23-8148-2149ea9bc5b7
+		summarizeBy: none
+		sourceColumn: COD_FAMILIA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_FAMILIAS_ESTRATEGICAS = m
+		mode: import
+		queryGroup: Dimensoes
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(Pasta &"\FAMILIAS ESTRATEGICAS.xlsx"), null, true),
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Kind] = "Sheet")),
+				    #"Data Expandido" = Table.ExpandTableColumn(#"Linhas Filtradas", "Data", {"Column1", "Column2", "Column3"}, {"Data.Column1", "Data.Column2", "Data.Column3"}),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Data Expandido", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Familias Estrategicas", type text}, {"Estrategicos", type text}, {"COD_FAMILIA", type text}, {"FAMILIA", type text}, {"Familias Estrategicas_1", type text}, {"Sheet", type text}, {"false", type logical}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Sheet", "false", "FAMILIA", "Familias Estrategicas_1", "Familias Estrategicas"}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Colunas Removidas",{"Estrategicos", "COD_FAMILIA"})
+				in
+				    #"Colunas Reordenadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

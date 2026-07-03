@@ -1,0 +1,82 @@
+table TAB_BUILD_IN_BLOCKS
+	lineageTag: c528061e-2d5f-49a7-8571-f7e58f3e1a58
+
+	column COD_PRODUTO
+		dataType: string
+		lineageTag: 72808190-13fc-41ba-bad2-7a37f6e1454d
+		summarizeBy: none
+		sourceColumn: COD_PRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REP_COMERCIAL
+		dataType: string
+		lineageTag: 9d9ab732-88f4-47d6-9966-3dd957f77017
+		summarizeBy: none
+		sourceColumn: COD_REP_COMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 801e3703-811a-4da0-8c66-353b8f452da9
+		summarizeBy: none
+		sourceColumn: DATA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TT_SKU_META_ABS
+		dataType: double
+		lineageTag: 4357c444-0323-4b1d-bbfe-d75699c21aba
+		summarizeBy: sum
+		sourceColumn: TT_SKU_META_ABS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column META_COBERTURA
+		dataType: double
+		lineageTag: 3af98ed5-b98c-4293-a0e1-3e6b10f30faa
+		summarizeBy: sum
+		sourceColumn: META_COBERTURA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column META_POSITIVACAO
+		dataType: double
+		lineageTag: 9c134996-a04f-4d48-9196-aaf2acf884d3
+		summarizeBy: sum
+		sourceColumn: META_POSITIVACAO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition TAB_BUILD_IN_BLOCKS = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = SharePoint.Files("https://mdiasbranco.sharepoint.com/sites/ExelenciaComercial_BusinessIntelligence", [ApiVersion = 15]),
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Extension] = ".xlsx") and ([Name] = "BUILD_IN_BLOCKS_2026.xlsx")),
+				    #"Arquivos Ocultos Filtrados1" = Table.SelectRows(#"Linhas Filtradas", each [Attributes]?[Hidden]? <> true),
+				    #"Invocar Função Personalizada1" = Table.AddColumn(#"Arquivos Ocultos Filtrados1", "Transformar Arquivo (2)", each #"Transformar Arquivo (2)"([Content])),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Invocar Função Personalizada1", {"Name", "Nome da Origem"}),
+				    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Colunas Renomeadas1", {"Nome da Origem", "Transformar Arquivo (2)"}),
+				    #"Coluna de Tabela Expandida1" = Table.ExpandTableColumn(#"Outras Colunas Removidas1", "Transformar Arquivo (2)", Table.ColumnNames(#"Transformar Arquivo (2)"(#"Arquivo de Amostra (2)"))),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Coluna de Tabela Expandida1", [PromoteAllScalars=true]),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Cabeçalhos Promovidos",{"BUILD_IN_BLOCKS_2026.xlsx", "CHAVE", "TT_SKU_META_PERC", "TT_SKU_25", "TT_SKU_ADD", "CHAVE_PRODUTO", "DESC_FAMILIA", "CHAVE_COD", "COD_FAMILIA", "REGIONAL", "Cod_REGIONAL", "DESC_TPPROD", "COD_TPPROD"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Removidas",{{"COD_PRODUTO", type text}, {"COD_REP_COMERCIAL", type text}, {"DATA", type date}, {"TT_SKU_META_ABS", type number}, {"META_COBERTURA", type number}, {"META_POSITIVACAO", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

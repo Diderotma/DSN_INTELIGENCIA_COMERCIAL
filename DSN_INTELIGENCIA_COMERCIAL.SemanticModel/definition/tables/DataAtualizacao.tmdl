@@ -1,0 +1,54 @@
+table DataAtualizacao
+	excludeFromModelRefresh
+	lineageTag: f8df2247-26f5-41c7-9bc0-db896833955a
+
+	column DataAtualizacao
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c18c4c2d-175f-475c-b314-a8366ce25dad
+		summarizeBy: none
+		sourceColumn: DataAtualizacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column DADO
+		dataType: string
+		lineageTag: 8c8af3aa-daf5-4d5d-877d-1d6b0d02cc41
+		summarizeBy: none
+		sourceColumn: DADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data = trunc(DataAtualizacao[DataAtualizacao])-1
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1883a2f3-15b1-40d3-b7c1-b8eacb0a2782
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition DataAtualizacao = m
+		mode: import
+		queryGroup: Data_Atualizações
+		source =
+				let
+				    Fonte = DateTime.LocalNow(),
+				    #"Convertido para Tabela" = #table(1, {{Fonte}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Convertido para Tabela",{{"Column1", "DataAtualizacao"}}),
+				    #"Tipo Alterado com Localidade" = Table.TransformColumnTypes(#"Colunas Renomeadas", {{"DataAtualizacao", type datetime}}, "pt-BR"),
+				    #"Consulta Acrescentada" = Table.Combine({#"Tipo Alterado com Localidade", DataAtualizacao_Carteira, DataAtualizacao_Faturamento})
+				in
+				    #"Consulta Acrescentada"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

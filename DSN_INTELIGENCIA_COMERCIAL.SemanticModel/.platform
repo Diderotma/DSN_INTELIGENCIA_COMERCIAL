@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "DSN_INTELIGENCIA_COMERCIAL"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "779166e0-fae2-485e-8af3-f2d4ace840a6"
+  }
+}

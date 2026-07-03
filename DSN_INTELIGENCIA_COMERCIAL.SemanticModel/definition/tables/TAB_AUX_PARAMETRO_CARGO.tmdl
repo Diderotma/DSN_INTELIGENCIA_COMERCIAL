@@ -1,0 +1,48 @@
+table TAB_AUX_PARAMETRO_CARGO
+	lineageTag: 6470fb6a-fec8-459f-8681-f1c13fe2bb52
+
+	column TAB_AUX_PARAMETRO_CARGO
+		lineageTag: 362dbf82-9b98-43f0-ba7a-ae8b0f0d9561
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'TAB_AUX_PARAMETRO_CARGO Pedido'
+
+		relatedColumnDetails
+			groupByColumn: 'TAB_AUX_PARAMETRO_CARGO Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TAB_AUX_PARAMETRO_CARGO Campos'
+		lineageTag: fbf9d7b0-9478-492f-bf5a-4118ff4a7714
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'TAB_AUX_PARAMETRO_CARGO Pedido'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TAB_AUX_PARAMETRO_CARGO Pedido'
+		formatString: 0
+		lineageTag: 216a1c79-3231-4c33-8f1f-f2ee6a8cb5cc
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_PARAMETRO_CARGO-9de7c831-527a-4a50-ace1-0999119a5a8b = calculated
+		mode: import
+		source =
+				{
+				    ("REGIONAL", NAMEOF('TAB_VENDEDORES'[COD_REGIONAL]), 0),
+				    ("GERENTE COMERCIAL", NAMEOF('TAB_VENDEDORES'[COD_GERENTE_COMERCIAL]), 1),
+				    ("GERENTE DE VENDAS", NAMEOF('TAB_VENDEDORES'[COD_GERENTE_VENDAS]), 2),
+				    ("SUPERVISOR", NAMEOF('TAB_VENDEDORES'[COD_SUPERVISOR]), 3)
+				}
+
+	annotation PBI_Id = d2b4cfe054814e348a504050c654c209
+

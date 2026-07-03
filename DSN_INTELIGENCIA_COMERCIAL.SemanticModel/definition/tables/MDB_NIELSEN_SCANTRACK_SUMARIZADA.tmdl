@@ -1,0 +1,186 @@
+table MDB_NIELSEN_SCANTRACK_SUMARIZADA
+	lineageTag: f7b42cf5-0800-414a-aa6b-04a19ba6aa31
+
+	column ITEM
+		dataType: string
+		lineageTag: 192a9fd7-f839-46cb-9e12-d258383bf800
+		summarizeBy: none
+		sourceColumn: ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANO_MES
+		dataType: string
+		lineageTag: e304f3c0-b50c-4eb8-a99e-ee58cda3eb27
+		summarizeBy: none
+		sourceColumn: ANO_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_PERIODO_ACUMULADO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6272cd53-cf32-4d30-b96c-988f9b423ca1
+		summarizeBy: none
+		sourceColumn: DATA_PERIODO_ACUMULADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CANAL
+		dataType: string
+		lineageTag: c29704ea-0413-4ce6-bc7f-dcb2e67eafed
+		summarizeBy: none
+		sourceColumn: CANAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column CODIGO_UF
+		dataType: string
+		lineageTag: 2de3e240-8e47-419d-8aa1-51b52ef3cf1d
+		summarizeBy: none
+		sourceColumn: CODIGO_UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_NEGOCIO
+		dataType: string
+		lineageTag: 6fb415df-aed3-4f8b-a497-99dac0694b72
+		summarizeBy: none
+		sourceColumn: GRUPO_NEGOCIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRICAO_ITEM
+		dataType: string
+		lineageTag: 6e31299a-f952-46c6-8307-260bd6e219a2
+		summarizeBy: none
+		sourceColumn: DESCRICAO_ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column INT_DE_PESO
+		dataType: string
+		lineageTag: 5d3a7876-5e49-465a-8a26-dd49572702a1
+		summarizeBy: none
+		sourceColumn: INT_DE_PESO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEGMENTO
+		dataType: string
+		lineageTag: e78a5c0f-f764-412b-9b09-9e8cb2b5a9cc
+		summarizeBy: none
+		sourceColumn: SEGMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FABRICANTE
+		dataType: string
+		lineageTag: d6771841-346d-4328-a953-efd1a1308c87
+		summarizeBy: none
+		sourceColumn: FABRICANTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOCAL
+		dataType: string
+		lineageTag: 9f34e83d-7e58-4f25-aaf2-6b861747d6fa
+		summarizeBy: none
+		sourceColumn: LOCAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column MARCA
+		dataType: string
+		lineageTag: 17f43500-da8f-47a2-8105-80f9ef2bcc33
+		summarizeBy: none
+		sourceColumn: MARCA
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUBMARCA
+		dataType: string
+		lineageTag: d6c03e66-c6a5-4b4e-9643-c2c85f457b70
+		summarizeBy: none
+		sourceColumn: SUBMARCA
+
+		annotation SummarizationSetBy = Automatic
+
+	column VENDAS_EM_VOLUME
+		dataType: double
+		lineageTag: f5fd839d-3541-4f64-bd91-af0e673a9450
+		summarizeBy: sum
+		sourceColumn: VENDAS_EM_VOLUME
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VENDAS_EM_VALOR
+		dataType: double
+		lineageTag: c33707b7-9774-4137-b555-d110dc160aeb
+		summarizeBy: sum
+		sourceColumn: VENDAS_EM_VALOR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GRUPO_NEGOCIO_SEGMENTO = MDB_NIELSEN_SCANTRACK_SUMARIZADA[GRUPO_NEGOCIO]&MDB_NIELSEN_SCANTRACK_SUMARIZADA[SEGMENTO]
+		lineageTag: 5fb7eea9-f1a3-49bb-b55b-e045c09c6f1c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MDB_NIELSEN_SCANTRACK_SUMARIZADA = m
+		mode: import
+		queryGroup: Fatos
+		source = ```
+				let
+				    Source = Value.NativeQuery(
+				        Snowflake.Databases(
+				           ServidorTorre,
+				            WarehouseTorre,
+				            [CommandTimeout=360]
+				        ){[Name=RoleTorre]}[Data],
+				
+				        "SELECT 
+				            COD_UPC AS Item,
+				            DATA_ANO_MES AS Ano_Mes,
+				            DATA_PERIODO_ACUMULADO,
+				            DESC_CANAL AS Canal,
+				            DESC_CODIGO_UF AS Codigo_UF,
+				            DESC_GRUPO_NEGOCIO AS Grupo_Negocio,
+				            DESC_ITEM AS Descricao_Item,
+				            DESC_PESO AS Int_de_Peso,
+				            DESC_SEGMENTO AS Segmento,
+				            NOME_FABRICANTE AS Fabricante,
+				            NOME_LOCAL AS Local,
+				            NOME_MARCA AS Marca,
+				            NOME_SUBMARCA AS Submarca,
+				            ROUND(VAL_VENDAS_KG,2) AS vendas_em_volume,
+				            ROUND(VAL_VENDAS_VALOR,2) AS vendas_em_valor
+				        FROM NIELSEN_SCANTRACK.MART_NIELSEN_SCANTRACK__TORRE_DE_CONTROLE
+				        WHERE 
+				            NOME_MARCA = '.TODAS AS MARCAS'
+				            AND COD_UPC = '.TODOS OS ITENS'
+				            AND DESC_PESO = '.TODOS OS INTERVALOS DE PESO'
+				            AND NOME_SUBMARCA = '.TODAS AS SUBMARCAS'
+				            AND DESC_CANAL IN ('CASH','AS')
+				            AND DESC_CODIGO_UF <> 'TOTAL BRASIL'
+				            AND DATA_PERIODO >= TO_DATE('" & Text.From(Date.Day(RangeStart)) & "/" & Text.From(Date.Month(RangeStart)) & "/" & Text.From(Date.Year(RangeStart)) & "', 'DD/MM/YYYY')
+				            AND DATA_PERIODO < TO_DATE('" & Text.From(Date.Day(RangeEnd)) & "/" & Text.From(Date.Month(RangeEnd)) & "/" & Text.From(Date.Year(RangeEnd)) & "', 'DD/MM/YYYY')",
+				
+				        null,
+				        [EnableFolding=true]
+				    )
+				in
+				    Source
+				```
+
+	annotation PBI_IsMQueryFoldable = True
+
+	annotation PBI_NavigationStepName = Navegação
+

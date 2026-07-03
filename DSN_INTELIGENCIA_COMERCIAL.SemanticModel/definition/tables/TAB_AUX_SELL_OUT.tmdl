@@ -1,0 +1,34 @@
+table TAB_AUX_SELL_OUT
+	lineageTag: ae676b42-bc3a-4a86-a9f8-86e636857053
+
+	column NUM
+		dataType: int64
+		formatString: 0
+		lineageTag: 417010d7-1ff0-473f-9de1-58837e2862a3
+		summarizeBy: sum
+		sourceColumn: NUM
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: 7bdfbca6-599d-495b-ac3e-b758af5504d7
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_SELL_OUT = m
+		mode: import
+		queryGroup: Auxiliares
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUQp29fFR8PRTitWJVjKC8f1DQ8ACJkAB1+AQ/8BQVzDfFMh38XQMVnD1VUAWN0bSqKABVKGpFBsLAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [NUM = _t, Tipo = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"NUM", Int64.Type}, {"Tipo", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

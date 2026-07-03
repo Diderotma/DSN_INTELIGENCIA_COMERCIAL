@@ -1,0 +1,49 @@
+table TAB_PARAMETRO_TEMPO
+	lineageTag: d25b00f4-fd78-411f-bcb9-444c96793453
+
+	column TAB_PARAMETRO_TEMPO
+		lineageTag: aee8a26b-6a3f-4625-aa56-6d404322e160
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'TAB_PARAMETRO_TEMPO Pedido'
+
+		relatedColumnDetails
+			groupByColumn: 'TAB_PARAMETRO_TEMPO Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TAB_PARAMETRO_TEMPO Campos'
+		isHidden
+		lineageTag: 09e7f153-0e59-4e3d-9b57-b4fe16b5dd15
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'TAB_PARAMETRO_TEMPO Pedido'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TAB_PARAMETRO_TEMPO Pedido'
+		isHidden
+		formatString: 0
+		lineageTag: 88005ccc-0abe-432d-a0ce-ac449da5141b
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_PARAMETRO_TEMPO-1a37d8f0-51fc-43e0-be63-2624ca90aad2 = calculated
+		mode: import
+		source =
+				{
+				    ("NUM_DIA", NAMEOF('MDB_D_TEMPO'[NUM_DIA]), 0),
+				    ("DESC_SEMANA_MES", NAMEOF('MDB_D_TEMPO'[DESC_SEMANA_MES]), 1),
+				    ("DESC_MES", NAMEOF('MDB_D_TEMPO'[DESC_MES]), 2)
+				}
+
+	annotation PBI_Id = d3270bfe529d4b8faf84c595928437b8
+

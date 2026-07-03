@@ -1,0 +1,56 @@
+table TAB_AUX_FV_REP
+	lineageTag: 94bd7b60-8da4-47e9-9d28-c5e92a9ed98e
+
+	column REGIONAL
+		dataType: string
+		lineageTag: f4a81a94-d989-4eae-97f7-d3c5c39fa027
+		summarizeBy: none
+		sourceColumn: REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_FVENDA
+		dataType: string
+		lineageTag: fd88e199-5410-4006-b13f-50b3a54c6382
+		summarizeBy: none
+		sourceColumn: COD_FVENDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REPCOMERCIAL
+		dataType: double
+		lineageTag: 1a00a110-b125-4290-8027-f7aebd6fb45c
+		summarizeBy: sum
+		sourceColumn: COD_REPCOMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition TAB_AUX_FV_REP = m
+		mode: import
+		queryGroup: Auxiliares
+		source = ```
+				let
+				    Source = Value.NativeQuery(
+				        Snowflake.Databases(ServidorTorre,WarehouseTorre,[CommandTimeout=360]){[Name=RoleTorre]}[Data], 
+				        "    SELECT
+				                C.COD_FORCA_VENDA as COD_FVENDA,
+				                MAX(A.ID_REP_COMERCIAL) AS COD_REPCOMERCIAL,
+				                MAX(C.REGIONAL)         AS Regional
+				            FROM PRD_COE_DB.MERCADOR.FAT_COMERCIAL_NF A
+				            LEFT JOIN PRD_COE_DB.MERCADOR.DIM_REP_COMERCIAL C
+				                ON C.ID_REP_COMERCIAL = A.ID_REP_COMERCIAL
+				            WHERE A.DATA_EMISSAO_NOTA >= DATEADD(MONTH, -36, CURRENT_DATE()) 
+				            GROUP BY
+				                C.COD_FORCA_VENDA
+				            HAVING SUM(A.VAL_FAT_LIQ_RS) > 0", 
+				        null, [EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,116 @@
+table FAT_LOG_FV
+	lineageTag: 4b4d2d77-9620-4b55-aaeb-f5e3799d907f
+
+	column COD_CNPJ
+		dataType: string
+		lineageTag: 7ed28283-2bd8-4de0-a0f0-d9f9338fa26d
+		summarizeBy: none
+		sourceColumn: COD_CNPJ
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_EXPEDICAO_AJUSTADO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 48151ab3-32bb-4668-8355-7848b1133f96
+		summarizeBy: none
+		sourceColumn: DATA_EXPEDICAO_AJUSTADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_ITEM
+		dataType: string
+		lineageTag: 78d8a7be-4aeb-4238-966c-f07210bd311b
+		summarizeBy: none
+		sourceColumn: COD_ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_FV
+		dataType: string
+		lineageTag: a7bf28c9-0c1b-4734-ba25-2a140a37c321
+		summarizeBy: none
+		sourceColumn: COD_FV
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REP_COMERCIAL
+		dataType: string
+		lineageTag: f1178ee4-a446-40aa-80e9-9bfc0ed335bb
+		summarizeBy: none
+		sourceColumn: COD_REP_COMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_EMISSAO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d8889eff-5fef-467a-87f7-ef246d102f4c
+		summarizeBy: none
+		sourceColumn: DATA_EMISSAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ST_SITUACAO
+		dataType: string
+		lineageTag: bc4f1757-0829-4f76-b101-90834a12eb7a
+		summarizeBy: none
+		sourceColumn: ST_SITUACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_MOT_CANCEL
+		dataType: string
+		lineageTag: f11d4fe4-2d9d-4a0c-a935-ff37c7b00cbb
+		summarizeBy: none
+		sourceColumn: COD_MOT_CANCEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_ATUALIZACAO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a80b914d-1732-40fb-9374-c3fa55b3aecf
+		summarizeBy: none
+		sourceColumn: DATA_ATUALIZACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_SOLIC_KG
+		dataType: double
+		lineageTag: 6be245a5-6b15-4e61-b469-283330783cb6
+		summarizeBy: sum
+		sourceColumn: QTD_SOLIC_KG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_SOLICITADO
+		dataType: double
+		lineageTag: 3f26531d-197e-4e0c-849c-27053f17263c
+		summarizeBy: sum
+		sourceColumn: VAL_SOLICITADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FAT_LOG_FV = m
+		mode: directQuery
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = PowerPlatform.Dataflows(null),
+				    Workspaces = Fonte{[Id="Workspaces"]}[Data],
+				    #"0d041275-2ab4-4069-9490-51cbc99da5df" = Workspaces{[workspaceId="0d041275-2ab4-4069-9490-51cbc99da5df"]}[Data],
+				    #"99e7bc78-6c98-4965-9f0d-0c34a979049f" = #"0d041275-2ab4-4069-9490-51cbc99da5df"{[dataflowId="99e7bc78-6c98-4965-9f0d-0c34a979049f"]}[Data],
+				    FAT_LOG_FV_ = #"99e7bc78-6c98-4965-9f0d-0c34a979049f"{[entity="FAT_LOG_FV",version=""]}[Data],
+				    #"Colunas Removidas" = Table.RemoveColumns(FAT_LOG_FV_, {"ST_SITUACAO_PED_EBS", "COD_PEDIDO_CLIENTE", "TP_PEDIDO", "VAL_LEAD_TIME_CUT", "TP_PED_FATUR", "DESC_MOTIVO_REAGEN", "FLAG_PRIMEIRO_FATURAMENTO", "ST_SITUACAO_AGENDAMENTO", "DESC_MOTIVO_BLOQ_CRE", "DES_ORIGEM", "DESC_METODO_ENTREGA", "COD_VENDEDOR", "ST_CUTOFF", "DATA_FATURAMENTO", "QTD_CANCEL_KG", "VAL_SALDO", "DATA_CANCELAMENTO", "QTD_REAGENDAMENTO", "DATA_ENTREGA_AJUSTADA", "QTD_ATEND_KG", "DATA_CORTEAJUSTADO", "COD_PEDIDO_MERC", "VAL_CANCELADO", "QTD_SALDO_KG", "DATA_REAGENDAMENTO", "VAL_ATENDIDO"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,68 @@
+table MDB_ROTAS_DE_VISITAS
+	lineageTag: dbf47dc2-2d23-41f1-99cc-e01269bd6bdd
+
+	column DB_ROTA_CODIGO
+		dataType: string
+		lineageTag: d1e51fac-c7f2-41b9-a12b-5178a8cba99a
+		summarizeBy: none
+		sourceColumn: DB_ROTA_CODIGO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DB_ROTA_REPRES
+		dataType: string
+		lineageTag: d4fc7fb4-909b-40b6-841d-f60967a249ba
+		summarizeBy: none
+		sourceColumn: DB_ROTA_REPRES
+
+		annotation SummarizationSetBy = Automatic
+
+	column DB_ROTAL_CLIENTE
+		dataType: string
+		lineageTag: 2595a894-d88e-46a4-9ab2-73bd9810aa7b
+		summarizeBy: none
+		sourceColumn: DB_ROTAL_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_ATUALIZACAO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 600b6833-9f2f-42a7-b3cd-f0fe33442235
+		summarizeBy: none
+		sourceColumn: DATA_ATUALIZACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_ROTA_DATAF
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7057e396-d88a-4a59-b2a5-310fa4eec3be
+		summarizeBy: none
+		sourceColumn: DATA_ROTA_DATAF
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MDB_ROTAS_DE_VISITAS = m
+		mode: import
+		queryGroup: Dimensoes
+		source = ```
+				let
+				Source = Value.NativeQuery(
+				    Snowflake.Databases(ServidorTorre,WarehouseTorre,[CommandTimeout=360]){[Name="PRD_COE_DB"]}[Data], 
+				" SELECT
+				    CAST(cod_rota       AS VARCHAR) AS DB_ROTA_CODIGO,
+				    CAST(cod_repres     AS VARCHAR) AS DB_ROTA_REPRES,
+				    CAST(id_cliente     AS VARCHAR) AS DB_ROTAL_CLIENTE,
+				    data_rota_dataf,
+				    data_carga_mart as data_atualizacao
+				FROM PRD_COE_DB.MERCADOR.DIM_COM_ROTAS_VISITAS", 
+				    null,[EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

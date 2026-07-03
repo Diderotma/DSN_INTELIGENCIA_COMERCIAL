@@ -1,0 +1,159 @@
+table MDB_NIELSEN_RETAIL
+	lineageTag: 1fab2eaa-692d-4fad-a0c7-38888f1ee590
+
+	column PERIODO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f801a0a7-355e-47b8-bc14-4df325b5fdf8
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DATA_PERIODO_ACUMULADO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cd1f79f3-4d6f-47d7-9619-475f887c6333
+		summarizeBy: none
+		sourceColumn: DATA_PERIODO_ACUMULADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CANAL
+		dataType: string
+		lineageTag: 76fa1892-5a4e-43ae-9444-bd5e1768526d
+		summarizeBy: none
+		sourceColumn: CANAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOCAL
+		dataType: string
+		lineageTag: 5306ff1d-5dee-47f9-b518-9d7d0063e179
+		summarizeBy: none
+		sourceColumn: LOCAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column CODIGO_UF
+		dataType: string
+		lineageTag: 0e076c71-df16-4605-aa26-15c397e7c151
+		summarizeBy: none
+		sourceColumn: CODIGO_UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORIA
+		dataType: string
+		lineageTag: 5545f644-ce3c-4549-b9e5-8b91867a899c
+		summarizeBy: none
+		sourceColumn: CATEGORIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column FABRICANTE
+		dataType: string
+		lineageTag: 318caed9-f18d-49bc-9783-2e03480d2eb2
+		summarizeBy: none
+		sourceColumn: FABRICANTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEGMENTO
+		dataType: string
+		lineageTag: 6ad70cc6-4f58-46e4-89cc-226559f7e5cd
+		summarizeBy: none
+		sourceColumn: SEGMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MARCA
+		dataType: string
+		lineageTag: 9e3afd56-3409-43cc-a01a-12c084ae6d66
+		summarizeBy: none
+		sourceColumn: MARCA
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUBMARCA
+		dataType: string
+		lineageTag: 16c4c124-cebb-4c19-94a9-c90029f9fe1e
+		summarizeBy: none
+		sourceColumn: SUBMARCA
+
+		annotation SummarizationSetBy = Automatic
+
+	column VENDAS_EM_VALOR
+		dataType: double
+		lineageTag: c1592d24-f751-4356-bd8a-fd5089bd1db3
+		summarizeBy: sum
+		sourceColumn: VENDAS_EM_VALOR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VENDAS_EM_VOLUME
+		dataType: double
+		lineageTag: dbfb3edc-def7-4768-b00d-0f5ee3334146
+		summarizeBy: sum
+		sourceColumn: VENDAS_EM_VOLUME
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VENDAS_UNIDADE
+		dataType: double
+		lineageTag: 2aaae41a-86be-4db8-baa9-8577b2f49be5
+		summarizeBy: sum
+		sourceColumn: VENDAS_UNIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DIST_NUM_REACH
+		dataType: double
+		lineageTag: 53bb706d-72a8-4a7c-adc7-6cc83756382c
+		summarizeBy: sum
+		sourceColumn: DIST_NUM_REACH
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DIST_POND_REACH
+		dataType: double
+		lineageTag: 44574e3f-8c68-4068-986c-d5089749ffb6
+		summarizeBy: sum
+		sourceColumn: DIST_POND_REACH
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition MDB_NIELSEN_RETAIL = m
+		mode: import
+		queryGroup: Fatos
+		source = ```
+				let
+				Source = Value.NativeQuery(
+				    Snowflake.Databases(ServidorTorre,WarehouseTorre,[CommandTimeout=360]){[Name=RoleTorre]}[Data], 
+				    "SELECT DATA_PERIODO as Periodo, DATA_PERIODO_ACUMULADO, DESC_CANAL as Canal, NOME_LOCAL as Local, DESC_CODIGO_UF as Codigo_UF, DESC_CATEGORIA as Categoria, NOME_FABRICANTE as Fabricante, NOME_SEGMENTO as Segmento, NOME_MARCA as Marca, NOME_SUBMARCA as Submarca, VAL_VENDAS_VALOR as vendas_em_valor, VAL_VENDAS_KG as vendas_em_volume, QTD_VENDAS_UNIDADES as vendas_unidade, QTD_DIST_NUMERICA_VENDEDORA as dist_num_reach, QTD_DIST_PONDERADA_REACH as dist_pond_reach
+				        FROM NIELSEN_RETAIL.MART_NIELSEN_RETAIL__TORRE_DE_CONTROLE 
+				        WHERE DATA_PERIODO>=to_date('"&Text.From(Date.Day(RangeStart))&"/"&Text.From(Date.Month(RangeStart))&"/"&Text.From(Date.Year(RangeStart))&"','DD/MM/YYYY') 
+				        and DATA_PERIODO<to_date('"&Text.From(Date.Day(RangeEnd))&"/"&Text.From(Date.Month(RangeEnd))&"/"&Text.From(Date.Year(RangeEnd))&"','DD/MM/YYYY')", 
+				    null,[EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_IsMQueryFoldable = True
+
+	annotation PBI_NavigationStepName = Navegação
+

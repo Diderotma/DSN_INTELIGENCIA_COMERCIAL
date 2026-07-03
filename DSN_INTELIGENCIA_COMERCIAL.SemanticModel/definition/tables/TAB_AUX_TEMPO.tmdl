@@ -1,0 +1,47 @@
+table TAB_AUX_TEMPO
+	lineageTag: ce2f4e8e-eccb-4b83-a4d0-fbc8464ff1a3
+
+	column MaxDia
+		formatString: General Date
+		lineageTag: 7fbc1c67-b29d-444b-8c21-04a03d3e7194
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MaxDia]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_SEMANA_MES
+		lineageTag: d065fa72-76df-4a4e-a23c-7aa3f2a1ed50
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DESC_SEMANA_MES]
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_RANK_SEMANA = [ranksemana]
+		formatString: 0
+		lineageTag: 0b6b01dd-8e62-4473-9fc3-7eb1cce01f38
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_TEMPO-c1b2d3e6-b577-49b7-a028-9168c0ce92d6 = calculated
+		mode: import
+		source =
+				VAR d =
+				        CALCULATE (
+				            MAX ( DataAtualizacao[Data] ),
+				            ISBLANK ( DataAtualizacao[DADO] ) = TRUE ()
+				        )
+				    RETURN
+				        SUMMARIZE (
+				            SELECTCOLUMNS (
+				                FILTER ( MDB_D_TEMPO, MDB_D_TEMPO[DATA_DIA] <= d ),
+				                "DESC_SEMANA_MES", MDB_D_TEMPO[DESC_SEMANA_MES]
+				            ),
+				            [DESC_SEMANA_MES],
+				            "MaxDia", MAX ( MDB_D_TEMPO[DATA_DIA] )
+				        )
+
+	annotation PBI_Id = 0ecdb5eeef3d4c3a9e7cd699f95cdce0
+

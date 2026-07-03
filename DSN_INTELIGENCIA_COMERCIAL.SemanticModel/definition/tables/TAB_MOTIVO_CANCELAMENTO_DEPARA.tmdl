@@ -1,0 +1,45 @@
+table TAB_MOTIVO_CANCELAMENTO_DEPARA
+	lineageTag: 2fa43a74-eedd-4199-93ae-eba57d160e58
+
+	column COD_MOTIVO_CANCEL
+		dataType: string
+		lineageTag: 95677e45-b006-44a7-9a4c-07ef3455604f
+		summarizeBy: none
+		sourceColumn: COD_MOTIVO_CANCEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_MOTIVO_CANCEL
+		dataType: string
+		lineageTag: 00c7948d-e94a-409b-b545-640079fc7564
+		summarizeBy: none
+		sourceColumn: DESC_MOTIVO_CANCEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column MOTIVO_RESUMIDO
+		dataType: string
+		lineageTag: aad22ae1-35a4-4c1d-bcfe-f9e1b3914ea7
+		summarizeBy: none
+		sourceColumn: MOTIVO_RESUMIDO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_MOTIVO_CANCELAMENTO_DEPARA = m
+		mode: import
+		queryGroup: Dimensoes
+		source = ```
+				let
+				    Source = Value.NativeQuery(
+				        Snowflake.Databases(#"ServidorTorre",#"WarehouseTorre",[CommandTimeout=360]){[Name=#"RoleTorre"]}[Data], 
+				        "SELECT COD_MOTIVO_CANCEL, DESC_MOTIVO_CANCEL, MOTIVO_RESUMIDO
+				        FROM PRD_COE_DB.COM_DADOS_MANUAIS.MOTIVO_CANCELAMENTO", 
+				        null, [EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

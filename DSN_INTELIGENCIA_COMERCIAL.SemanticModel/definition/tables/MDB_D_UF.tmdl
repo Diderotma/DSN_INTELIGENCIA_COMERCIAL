@@ -1,0 +1,41 @@
+table MDB_D_UF
+	lineageTag: 2279cabf-c89c-4698-9e3e-18c34d19f673
+
+	column 'Código UF'
+		dataType: string
+		lineageTag: 69bc40bc-b46b-4bc8-ad8e-1f7df7cb270f
+		summarizeBy: none
+		sourceColumn: Código UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unidade da Federação'
+		dataType: string
+		lineageTag: e864e75c-fafa-4a56-bba0-d31994455b9d
+		summarizeBy: none
+		sourceColumn: Unidade da Federação
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: 7b47b245-fb50-4b6c-93e6-20869bb9dcde
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MDB_D_UF = m
+		mode: import
+		queryGroup: Dimensoes
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("ZVHLboMwEPwVxLmHEkgfR0IIalRSC3KoFOWwCVZiKbEjA1LVv4l6zq1/wI/V40Wqqp48zC6zM7ubTRhF4V1YGd0M31oR8Fu4vXP8xOF0byWejKkY+EyfRlMLWDKdeAVL6uz/r5idOizIDle8KXMPLHDxZCqYfHR4bfakO6Uhu2YDExgryZI+Dl8GmEUmMCYU9cMN4IVJWMvkOC7LmfTGlAkKJ9LIoDHBytgOiaoVd4wmabjt4F3MmIZPIa2m867fY7YYFeE1PdHB8AJemX1yuJb2oC7QrsfeZ4dndPRLnbH32GdSbn1BId3CIFIWXEKsvL0MN6s6E9RuHRic11yNxyguxpK0VBbFaslFpKjdkgJB/QmFmlebRGM8zVfgyySYBH0KMurIOjsg+MZJ/G9ndX8Cx0am9/4qHRpM25rfhnJsiP424GvNFcwtjBquiF3wlaeYN1dt51MvZOPWArX5gss4Yf7RSauMBXwPt9sf", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Código UF" = _t, #"Unidade da Federação" = _t, UF = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Código UF", type text}, {"Unidade da Federação", type text}, {"UF", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,363 @@
+table MDB_DS_LOG_FATUR_LT_CLIENTE
+	lineageTag: 24446dc8-d363-446b-9bdc-02cf5623add8
+
+	column DATA_DIA_CUT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4047c9f5-2f8a-495e-a00a-10c4cd764d60
+		summarizeBy: none
+		sourceColumn: DATA_DIA_CUT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column COD_FV
+		dataType: string
+		lineageTag: 6b503bd4-1e11-49ac-810d-c1176da80335
+		summarizeBy: none
+		sourceColumn: COD_FV
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_EMISSAO_NOTA
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 36cfdc74-993d-4d23-93ac-683eda79804e
+		summarizeBy: none
+		sourceColumn: DATA_EMISSAO_NOTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_RAMO_ATIV2
+		dataType: string
+		lineageTag: 4a0ae4cd-7b1b-48de-b6e8-f00f0c2d14e6
+		summarizeBy: none
+		sourceColumn: DESC_RAMO_ATIV2
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_EMPRESA
+		dataType: string
+		lineageTag: 65ef5f7d-c479-4b29-abe3-13bd299eb2de
+		summarizeBy: none
+		sourceColumn: COD_EMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_TIPO_PEDIDO
+		dataType: string
+		lineageTag: 9f4f9619-c894-4934-9a55-2dbee596e169
+		summarizeBy: none
+		sourceColumn: DESC_TIPO_PEDIDO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_SKU
+		dataType: string
+		lineageTag: b43c0595-bab8-4740-a49b-f1ad906a960d
+		summarizeBy: none
+		sourceColumn: COD_SKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_CLIENTE
+		dataType: string
+		lineageTag: 66765347-0144-4696-bc9f-192eff1987ee
+		summarizeBy: none
+		sourceColumn: ID_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REP_COMERCIAL
+		dataType: string
+		lineageTag: d161e446-e6d4-401c-a5cb-ae5c94835235
+		summarizeBy: none
+		sourceColumn: COD_REP_COMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_VENDA_KG
+		dataType: double
+		lineageTag: 5650cf59-8b91-4590-be14-df0d364f7626
+		summarizeBy: sum
+		sourceColumn: QTD_VENDA_KG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_FATUR_LIQUIDO_FINANC
+		dataType: double
+		lineageTag: 98125951-7ebf-4c40-820d-6bdb5a6ffa30
+		summarizeBy: sum
+		sourceColumn: VAL_FATUR_LIQUIDO_FINANC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_FATUR_BRUTO
+		dataType: double
+		lineageTag: 52adbaa0-bd2c-4863-9ae1-840fd23f961f
+		summarizeBy: sum
+		sourceColumn: VAL_FATUR_BRUTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FAT_DIA
+		dataType: double
+		lineageTag: 5fc8fd5c-c071-4f45-8591-2f29690d7eec
+		summarizeBy: sum
+		sourceColumn: FAT_DIA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CHAVE
+		dataType: string
+		lineageTag: bda79807-70dc-4db1-9961-de283db3b1e9
+		summarizeBy: none
+		sourceColumn: CHAVE
+
+		annotation SummarizationSetBy = Automatic
+
+	column REP_RECENTE
+		dataType: string
+		lineageTag: 68d2ee6d-73df-4a15-94d4-42b882e4a6e6
+		summarizeBy: none
+		sourceColumn: REP_RECENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG
+		dataType: string
+		lineageTag: b111bd02-6737-43be-a0a8-4d6fb7cc4826
+		summarizeBy: none
+		sourceColumn: FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_ENTREGA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 831faf91-a136-46a3-946c-7f5d65cefb33
+		summarizeBy: none
+		sourceColumn: DATA_ENTREGA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column COD_REP_COD_SKU = [DATA_DIA_CUT_AGR]&MDB_DS_LOG_FATUR_LT_CLIENTE[COD_REP_COMERCIAL]&MDB_DS_LOG_FATUR_LT_CLIENTE[COD_SKU]
+		lineageTag: f613d246-418e-4ebe-9327-6391c64db81b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_DIA_CUT_AGR = DATE(YEAR(MDB_DS_LOG_FATUR_LT_CLIENTE[DATA_DIA_CUT]),MONTH(MDB_DS_LOG_FATUR_LT_CLIENTE[DATA_DIA_CUT]), "01")
+		formatString: Long Date
+		lineageTag: 598c18f2-4e09-4189-9e9f-9769ea310f0d
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Familia_Marca = CONCATENATE(MDB_DS_LOG_FATUR_LT_CLIENTE[Familia] , MDB_DS_LOG_FATUR_LT_CLIENTE[Marca])
+		lineageTag: 85bc401e-f920-432f-8a4a-373cbf175fe5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_NEGOCIO_FAMILIA = MDB_DS_LOG_FATUR_LT_CLIENTE[GRUPO_NEGOCIO_SAUDAVEIS_DOH]&MDB_DS_LOG_FATUR_LT_CLIENTE[Familia]
+		lineageTag: 0e0b2e5d-663a-404b-b3ce-329232ab6557
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_NEGOCIO_SAUDAVEIS_DOH = ```
+			
+			LOOKUPVALUE(
+			    MDB_D_PRODUTO[GRUPO_NEGOCIO_SAUDAVEIS],
+			    MDB_D_PRODUTO[COD_PRODUTO],
+			    MDB_DS_LOG_FATUR_LT_CLIENTE[COD_SKU])  
+			```
+		lineageTag: 5de4cbe6-2534-47ac-8301-d632ed73cbde
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_CLIENTE_COD_PRODUTO = MDB_DS_LOG_FATUR_LT_CLIENTE[ID_CLIENTE]& MDB_DS_LOG_FATUR_LT_CLIENTE[COD_SKU]
+		lineageTag: 1f80e711-f081-4a5e-84d6-00f8a144adc5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Familia =
+			
+			LOOKUPVALUE(
+			    MDB_D_PRODUTO[DESC_FAMILIA],
+			    MDB_D_PRODUTO[COD_PRODUTO],
+			    MDB_DS_LOG_FATUR_LT_CLIENTE[COD_SKU])  // Formata COD_SKU como inteiro para conseguir relacionar com a COD_PRODUTO que é string
+		lineageTag: 5291082a-cc8a-492f-bf01-6082e6a26d79
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Marca =
+			
+			LOOKUPVALUE(
+			    MDB_D_PRODUTO[DESC_MARCA],
+			    MDB_D_PRODUTO[COD_PRODUTO],
+			    MDB_DS_LOG_FATUR_LT_CLIENTE[COD_SKU])  // Formata COD_SKU como inteiro para conseguir relacionar com a COD_PRODUTO que é string
+		lineageTag: 4b093455-bd50-4636-b901-adf97c2cfbcf
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CANAL_DOH =
+			
+			SWITCH(
+			    RELATED(TAB_D_CANAL[Canal_venda]),
+			    "Cash & Carry", "CASH",
+			    "Hiper", "AS",
+			    "Super Grande", "AS",
+			    "Super Pequeno", "AS",
+			    BLANK()
+			)
+		lineageTag: 81ed4937-a488-432c-8fd3-265fe89393e1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MDB_DS_LOG_FATUR_LT_CLIENTE = m
+		mode: import
+		queryGroup: Fatos
+		source = ```
+				let
+				    Source = Value.NativeQuery(
+				        Snowflake.Databases(ServidorTorre,WarehouseTorre,[CommandTimeout=360]){[Name=RoleTorre]}[Data], 
+				        "
+				-- CTE 1: EXTENSAO
+				WITH extensao AS (
+				    SELECT 
+				        id_cliente AS cod_cliente,
+				        MAX(id_repres) AS id_rep_comercial,
+				        cod_regional AS COD_REGIONAL,
+				        flag_sit_venda,
+				        CONCAT(id_cliente, cod_regional) AS chave,
+				        CASE
+				            WHEN cod_regional IN ('200', '201', '202', '203', '205', '206', '207') THEN 'BISCOITOS/MASSAS'
+				            WHEN cod_regional = '217' THEN 'SAUDAVEIS'
+				            WHEN cod_regional IN ('208', '45') THEN 'MOINHOS'
+				            WHEN cod_regional = '218' THEN 'FARELO'
+				            WHEN cod_regional = '209' THEN 'EXPORTACAO'
+				        END AS OPERACAO,
+				        'Extensao' AS Flag
+				    FROM PRD_COE_DB.mercador.dim_cliente_repres ext
+				    LEFT JOIN prd_coe_db.mercador.dim_rep_comercial rep
+				        ON ext.id_repres = id_rep_comercial
+				    WHERE operacao <> ''
+				    GROUP BY id_cliente, cod_regional, flag_sit_venda
+				),
+				
+				-- CTE 2: HISTORICO RECENTE OTIMIZADO
+				recente AS (
+				    SELECT 
+				        cod_cliente,
+				        cod_regional,
+				        CONCAT(cod_cliente, cod_regional) AS chave,
+				        nf.id_rep_comercial,
+				        data_emissao_nota AS data,
+				        'Historico' AS Flag
+				    FROM prd_coe_db.mercador.fat_comercial_nf nf
+				    LEFT JOIN prd_coe_db.mercador.dim_rep_comercial rep
+				        ON nf.id_rep_comercial = rep.id_rep_comercial
+				    WHERE data_emissao_nota 
+				        BETWEEN DATE_TRUNC('month', CURRENT_DATE()) - INTERVAL '3 years' 
+				        AND CURRENT_DATE()
+				    QUALIFY ROW_NUMBER() OVER (
+				        PARTITION BY cod_regional, cod_cliente
+				        ORDER BY data_emissao_nota DESC
+				    ) = 1
+				)
+				
+				SELECT 
+				    TO_DATE(nf.DATA_PREVISAO_CUT_OFF) AS DATA_DIA_CUT,
+				    rep.COD_FORCA_VENDA AS COD_FV,
+				    nf.DATA_EMISSAO_NOTA,
+				    cli.DESC_RAMO_ATIV2,
+				    nf.COD_EMPRESA,
+				    nf.DESC_TIPO_PEDIDO,
+				    nf.COD_PRODUTO AS COD_SKU,
+				    TO_VARCHAR(nf.COD_CLIENTE) AS ID_CLIENTE,
+				    TO_VARCHAR(nf.ID_REP_COMERCIAL) AS COD_REP_COMERCIAL,
+				
+				    SUM(VAL_FAT_LIQ_KG)    AS QTD_VENDA_KG,
+				    SUM(VAL_FAT_LIQ_RS)    AS VAL_FATUR_LIQUIDO_FINANC,
+				    SUM(VAL_FAT_BRUTO_RS)  AS VAL_FATUR_BRUTO,
+				
+				    MAX(CASE WHEN nf.DATA_EMISSAO_NOTA >= CURRENT_DATE() THEN 1 ELSE NULL END) AS FAT_DIA,
+				
+				    CONCAT(nf.COD_CLIENTE, rep.COD_REGIONAL)              AS CHAVE,
+				    TO_VARCHAR(COALESCE(ext.ID_REP_COMERCIAL, rec.ID_REP_COMERCIAL)) AS REP_RECENTE,
+				    COALESCE(ext.FLAG, rec.FLAG)                          AS FLAG,
+				    TO_DATE(nf.data_entrega)                              AS data_entrega
+				
+				FROM prd_coe_db.mercador.fat_comercial_nf AS nf
+				LEFT JOIN prd_coe_db.mercador.dim_rep_comercial AS rep
+				    ON nf.ID_REP_COMERCIAL = rep.ID_REP_COMERCIAL
+				LEFT JOIN prd_coe_db.mercador.dim_cli_comercial AS cli
+				    ON nf.cod_cliente = cli.cod_cliente
+				LEFT JOIN extensao AS ext
+				    ON CONCAT(nf.COD_CLIENTE, rep.COD_REGIONAL) = ext.CHAVE
+				LEFT JOIN recente AS rec
+				    ON CONCAT(nf.COD_CLIENTE, rep.COD_REGIONAL) = rec.CHAVE
+				WHERE nf.DATA_EMISSAO_NOTA >= TO_TIMESTAMP('"
+				      & Text.PadStart(Text.From(Date.Day(RangeStart)), 2, "0") & "/" &
+				        Text.PadStart(Text.From(Date.Month(RangeStart)), 2, "0") & "/" &
+				        Text.From(Date.Year(RangeStart)) & " " &
+				        Text.PadStart(Text.From(Time.Hour(RangeStart)), 2, "0") & ":" &
+				        Text.PadStart(Text.From(Time.Minute(RangeStart)), 2, "0") & ":" &
+				        Text.PadStart(Text.From(Time.Second(RangeStart)), 2, "0") &
+				     "', 'DD/MM/YYYY HH24:MI:SS')
+				  AND nf.DATA_EMISSAO_NOTA <  TO_TIMESTAMP('"
+				      & Text.PadStart(Text.From(Date.Day(RangeEnd)), 2, "0") & "/" &
+				        Text.PadStart(Text.From(Date.Month(RangeEnd)), 2, "0") & "/" &
+				        Text.From(Date.Year(RangeEnd)) & " " &
+				        Text.PadStart(Text.From(Time.Hour(RangeEnd)), 2, "0") & ":" &
+				        Text.PadStart(Text.From(Time.Minute(RangeEnd)), 2, "0") & ":" &
+				        Text.PadStart(Text.From(Time.Second(RangeEnd)), 2, "0") &
+				     "', 'DD/MM/YYYY HH24:MI:SS')
+				GROUP BY 
+				    TO_DATE(nf.DATA_PREVISAO_CUT_OFF),
+				    rep.COD_FORCA_VENDA,
+				    nf.DATA_EMISSAO_NOTA,
+				    cli.DESC_RAMO_ATIV2,
+				    nf.COD_EMPRESA,
+				    nf.DESC_TIPO_PEDIDO,
+				    nf.COD_PRODUTO,
+				    nf.COD_CLIENTE,
+				    nf.ID_REP_COMERCIAL,
+				    CONCAT(nf.COD_CLIENTE, rep.COD_REGIONAL),
+				    COALESCE(ext.ID_REP_COMERCIAL, rec.ID_REP_COMERCIAL),
+				    COALESCE(ext.FLAG, rec.FLAG),
+				    TO_DATE(nf.data_entrega)
+				", 
+				    null,[EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_IsMQueryFoldable = True
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

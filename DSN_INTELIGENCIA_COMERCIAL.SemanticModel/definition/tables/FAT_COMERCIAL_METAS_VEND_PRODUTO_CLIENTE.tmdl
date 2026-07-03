@@ -1,0 +1,106 @@
+table FAT_COMERCIAL_METAS_VEND_PRODUTO_CLIENTE
+	lineageTag: 879fa3c2-3d46-45ee-ae76-ec21a0c1117c
+
+	column DATA_INICIO_MES
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 35af8eba-30fe-48f9-bdab-a5103bd0c78f
+		summarizeBy: none
+		sourceColumn: DATA_INICIO_MES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ID_CLIENTE
+		dataType: string
+		lineageTag: 636419ae-60c6-437f-a9b0-d18f97d9b6f4
+		summarizeBy: none
+		sourceColumn: ID_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_REPRES
+		dataType: string
+		lineageTag: b0d4a494-f980-45e1-9b6e-d993e3a9ce60
+		summarizeBy: none
+		sourceColumn: ID_REPRES
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_PRODUTO
+		dataType: string
+		lineageTag: f3cfc10f-889a-4dbc-8c2d-a91b8093092f
+		summarizeBy: none
+		sourceColumn: ID_PRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TP_TPPROD
+		dataType: string
+		lineageTag: e4be319a-f95a-4259-ab87-c769cc6f8f7d
+		summarizeBy: none
+		sourceColumn: TP_TPPROD
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTDE_KG
+		dataType: double
+		lineageTag: 785ed1ab-b105-462d-8d4d-9480baeb5639
+		summarizeBy: sum
+		sourceColumn: QTDE_KG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR
+		dataType: double
+		lineageTag: e9ef9f17-9119-44fa-ba8f-444f94ce7afc
+		summarizeBy: sum
+		sourceColumn: VALOR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CHAVE_SKUHEROI = FAT_COMERCIAL_METAS_VEND_PRODUTO_CLIENTE[DATA_INICIO_MES]&FAT_COMERCIAL_METAS_VEND_PRODUTO_CLIENTE[ID_REPRES]&FAT_COMERCIAL_METAS_VEND_PRODUTO_CLIENTE[ID_PRODUTO]
+		lineageTag: 44f99cbe-3f76-4b6c-8702-5cb1d248b65e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FAT_COMERCIAL_METAS_VEND_PRODUTO_CLIENTE = m
+		mode: import
+		queryGroup: Metas
+		source = ```
+				let
+				    // Reformatando RangeStart e RangeEnd para o formato esperado
+				    FormattedRangeStart = Date.ToText(DateTime.Date(#"RangeStart"), "dd/MM/yyyy") & " " & Time.ToText(DateTime.Time(#"RangeStart"), "HH:mm:ss"),
+				    FormattedRangeEnd = Date.ToText(DateTime.Date(#"RangeEnd"), "dd/MM/yyyy") & " " & Time.ToText(DateTime.Time(#"RangeEnd"), "HH:mm:ss"),
+				    Source = Value.NativeQuery(
+				        Snowflake.Databases(#"ServidorTorre",#"WarehouseTorre", [CommandTimeout=360]){[Name=#"RoleTorre"]}[Data], 
+				        "SELECT
+				            TO_DATE(NOME_ANOMES || '/01', 'YYYY/MM/DD') AS DATA_INICIO_MES,
+				            ID_CLIENTE,
+				            ID_REPRES,
+				            ID_PRODUTO,
+				            TPPROD AS TP_TPPROD,
+				            ROUND(QTDE_KG, 2) AS QTDE_KG,
+				            ROUND(VALOR, 2) AS VALOR
+				        FROM MERCADOR.FAT_COMERCIAL_METAS_VEND_PRODUTO_CLIENTE
+				        WHERE TO_DATE(NOME_ANOMES || '/01', 'YYYY/MM/DD') >= TO_TIMESTAMP('" & FormattedRangeStart & "', 'DD/MM/YYYY HH24:MI:SS')
+				          AND TO_DATE(NOME_ANOMES || '/01', 'YYYY/MM/DD') < TO_TIMESTAMP('" & FormattedRangeEnd & "', 'DD/MM/YYYY HH24:MI:SS')", 
+				        null, [EnableFolding=true]
+				    ),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Source, {{"ID_CLIENTE", type text}, {"ID_REPRES", type text}, {"ID_PRODUTO", type text}})
+				in
+				    #"Tipo Alterado"
+				```
+
+	annotation PBI_IsMQueryFoldable = True
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,84 @@
+table MDB_F_COMERCIAL_META_SEOP_FUT
+	lineageTag: 4cf0e0a4-f72c-4e75-9da0-86184648d418
+
+	column DATA_ITEM
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 312fb914-c9b7-4bdc-927e-cf4b3b770ff0
+		summarizeBy: none
+		sourceColumn: DATA_ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_FORCA_VENDAS
+		dataType: string
+		lineageTag: 9b879091-557c-4474-b6a8-91f4e9a33a6a
+		summarizeBy: none
+		sourceColumn: COD_FORCA_VENDAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_PROD
+		dataType: string
+		lineageTag: 68ce4720-3d44-4dfb-b3ca-081e697773c7
+		summarizeBy: none
+		sourceColumn: COD_PROD
+
+		annotation SummarizationSetBy = Automatic
+
+	column VAL_KG
+		dataType: double
+		lineageTag: 9d685b3e-b6c8-4687-8205-8268ab4514fd
+		summarizeBy: sum
+		sourceColumn: VAL_KG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VAL_RS
+		dataType: double
+		lineageTag: fe7c0fc5-a327-4b9f-a42c-07be28516332
+		summarizeBy: sum
+		sourceColumn: VAL_RS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition MDB_F_COMERCIAL_META_SEOP_FUT = m
+		mode: import
+		queryGroup: Metas
+		source = ```
+				let
+				    Fonte = Oracle.Database(#"OBIDB19C", [HierarchicalNavigation=true, CommandTimeout=#duration(0, 6, 0, 0), Query="
+				     SELECT
+					TRUNC (DATA_ITEM, 'MONTH') DATA_ITEM
+					,COD_FORCA_VENDAS
+					,COD_PROD  
+					,VAL_KG 
+					,VAL_RS 
+					FROM MDB_LDW_SANDBOX.MDB_DS_LOG_DEMANDA_LIQ A
+					WHERE DATA_ITEM >= trunc(SYSDATE)
+					AND TRUNC (DATA_ITEM, 'MONTH') = TRUNC (SYSDATE, 'MONTH')
+					AND DATA_CRIACAO = (SELECT MAX(DATA_CRIACAO) 
+				    						FROM  MDB_LDW_SANDBOX.MDB_DS_LOG_DEMANDA_LIQ B
+				    						WHERE TRUNC (B.DATA_ITEM, 'MONTH') = TRUNC (A.DATA_ITEM, 'MONTH')) 
+				   	AND EXISTS (SELECT 1  FROM
+					MDB_LDW_SANDBOX.MDB_DS_CORP_PRODUTO B 
+					WHERE B.DESC_TPPROD_MERC NOT  IN ('SUBPRODUTOS MARG/GOR', 'IMOBILIZADO','NAO CLASSIFICADO' , 'OUTROS PRODUTOS - REC.OPERACIO')
+					AND COD_PRODUTO NOT LIKE '%G%'
+				    AND COD_PRODUTO NOT LIKE '%INC%'
+					AND B.COD_PRODUTO= LPAD(A.COD_PROD,15,'0'))
+					 "]),
+				    #"Valor Substituído" = Table.ReplaceValue(Fonte,",",".",Replacer.ReplaceText,{"VAL_KG", "VAL_RS"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Valor Substituído",{{"VAL_KG", type number}, {"VAL_RS", type number}}),
+				    #"Linhas Agrupadas" = Table.Group(#"Tipo Alterado", {"DATA_ITEM", "COD_FORCA_VENDAS", "COD_PROD"}, {{"VAL_KG", each List.Sum([VAL_KG]), type nullable number}, {"VAL_RS", each List.Sum([VAL_RS]), type nullable number}})
+				in
+				    #"Linhas Agrupadas"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,320 @@
+table TAB_VENDEDORES
+	lineageTag: 65d096e6-9fb8-4dfd-9f22-f15baf77501b
+
+	column ID_REP_COMERCIAL
+		dataType: string
+		lineageTag: 6b939f91-72f9-4e62-87e8-86a2ff1e3712
+		summarizeBy: none
+		sourceColumn: ID_REP_COMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REP_COMERCIAL
+		dataType: string
+		lineageTag: 9beb4a42-da94-40cf-8379-2b4280fbad5c
+		summarizeBy: none
+		sourceColumn: COD_REP_COMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOME_VENDEDOR
+		dataType: string
+		lineageTag: cf09e927-373f-4bf5-9f01-f2f13b2c37be
+		summarizeBy: none
+		sourceColumn: NOME_VENDEDOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_SIT_VENDA
+		dataType: string
+		lineageTag: 334a9bfb-628e-4799-a728-c6de9f7c8a46
+		summarizeBy: none
+		sourceColumn: FLAG_SIT_VENDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_FORCA_VENDA
+		dataType: string
+		lineageTag: 2444eadb-e2be-4377-a26b-2b4f74c10dc6
+		summarizeBy: none
+		sourceColumn: COD_FORCA_VENDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOM_FORCA_VENDA
+		dataType: string
+		lineageTag: 86feacc3-38a0-4c1a-ad6a-38f71e8e0bd6
+		summarizeBy: none
+		sourceColumn: NOM_FORCA_VENDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REGIONAL
+		dataType: string
+		lineageTag: 43bef41b-57cd-4148-be01-8219a1cf44dc
+		summarizeBy: none
+		sourceColumn: COD_REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column REGIONAL
+		dataType: string
+		lineageTag: a43aede6-1627-4d48-b870-6b2fa2a4c0d3
+		summarizeBy: none
+		sourceColumn: REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_SUPERVISOR
+		dataType: string
+		lineageTag: f5e473b9-5071-47a6-8562-23c3c461eb74
+		summarizeBy: none
+		sourceColumn: COD_SUPERVISOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOM_SUPERVISOR
+		dataType: string
+		lineageTag: 20c5325a-9508-4a68-8566-6ba9f4ae87dd
+		summarizeBy: none
+		sourceColumn: NOM_SUPERVISOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_GERENTE_VENDAS
+		dataType: string
+		lineageTag: df994b05-e861-4e26-8681-54bc99d8fb34
+		summarizeBy: none
+		sourceColumn: COD_GERENTE_VENDAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOME_GV
+		dataType: string
+		lineageTag: 3efa34d7-1398-4581-a7ea-f400fb86f1b9
+		summarizeBy: none
+		sourceColumn: NOME_GV
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_GERENTE_COMERCIAL
+		dataType: string
+		lineageTag: d4928beb-b815-427a-af86-29537602c805
+		summarizeBy: none
+		sourceColumn: COD_GERENTE_COMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOME_GC
+		dataType: string
+		lineageTag: ee17d0f2-05e5-447f-9d54-d5d2e71a20a5
+		summarizeBy: none
+		sourceColumn: NOME_GC
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOME_GR
+		dataType: string
+		lineageTag: 6fa26e68-d31c-42af-8fa0-b23845672c34
+		summarizeBy: none
+		sourceColumn: NOME_GR
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_DIRETOR
+		dataType: string
+		lineageTag: 7d02aa70-3901-4e5f-b2d3-3b5f1708cc9d
+		summarizeBy: none
+		sourceColumn: COD_DIRETOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOME_DIRETOR
+		dataType: string
+		lineageTag: f253cc6f-f339-4c9c-bbd7-3db3b2875034
+		summarizeBy: none
+		sourceColumn: NOME_DIRETOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column AREA_RESUMO
+		dataType: string
+		lineageTag: 5fc9f96d-db90-411d-bb2c-dc2280b8bdc6
+		summarizeBy: none
+		sourceColumn: AREA_RESUMO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_POSSUI_META
+		dataType: string
+		lineageTag: acc27342-e734-47fe-ad4b-9754b63981ab
+		summarizeBy: none
+		sourceColumn: FLAG_POSSUI_META
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_POSSUI_PEDIDO
+		dataType: string
+		lineageTag: 33958330-9594-4768-95f4-9b9be18b2f6d
+		summarizeBy: none
+		sourceColumn: FLAG_POSSUI_PEDIDO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_POSSUI_NF
+		dataType: string
+		lineageTag: dcb41bc2-d642-463a-afee-f7767eaea550
+		summarizeBy: none
+		sourceColumn: FLAG_POSSUI_NF
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_POSSUI_ORC
+		dataType: string
+		lineageTag: 99612e63-3224-41d4-be57-afb799e0677f
+		summarizeBy: none
+		sourceColumn: FLAG_POSSUI_ORC
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_POSSUI_CLIENTE_REPRES
+		dataType: string
+		lineageTag: 062d95a3-5cd5-4463-98b4-52b0bef4c85c
+		summarizeBy: none
+		sourceColumn: FLAG_POSSUI_CLIENTE_REPRES
+
+		annotation SummarizationSetBy = Automatic
+
+	column REGIONAL_DEPARA = RELATED(TAB_DEPARA_DIRETORIA[REGIONAL])
+		lineageTag: d9d92050-3113-4f59-a4a7-4a5bfbab8964
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIRETOR_DEPARA = RELATED(TAB_DEPARA_DIRETORIA[DIRETOR])
+		lineageTag: c4bef819-3d1c-4451-b853-406faecff4aa
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_VENDEDORES = m
+		mode: import
+		queryGroup: Dimensoes
+		source = ```
+				let
+				    Source = Value.NativeQuery(
+				        Snowflake.Databases(#"ServidorTorre",#"WarehouseTorre",[CommandTimeout=360]){[Name=#"RoleTorre"]}[Data], 
+				        "WITH Meta AS (
+				    SELECT DISTINCT 
+				        id_repres AS Rep_comercial, 
+				        cod_forca_venda 
+				    FROM prd_coe_db.mercador.fat_comercial_meta_merc meta
+				    LEFT JOIN prd_coe_db.mercador.dim_rep_comercial rep
+				        ON id_repres = rep.id_rep_comercial
+				    WHERE data_anomes BETWEEN current_date - INTERVAL '3 years' AND current_date
+				),
+				Fat AS (
+				    SELECT DISTINCT 
+				        nf.id_rep_comercial AS Rep_comercial, 
+				        cod_forca_venda
+				    FROM prd_coe_db.mercador.fat_comercial_nf nf
+				    LEFT JOIN prd_coe_db.mercador.dim_rep_comercial rep
+				        ON nf.id_rep_comercial = rep.id_rep_comercial
+				    WHERE data_previsao_cut_off BETWEEN current_date - INTERVAL '3 years' AND current_date
+				),
+				ext AS (
+				    SELECT DISTINCT 
+				        ext.id_repres AS Rep_comercial, 
+				        cod_forca_venda
+				    FROM prd_coe_db.mercador.dim_cliente_repres ext
+				    LEFT JOIN prd_coe_db.mercador.dim_rep_comercial rep
+				        ON ext.id_repres = rep.id_rep_comercial
+				),
+				orc AS (
+				    SELECT DISTINCT 
+				        CASE 
+				            WHEN RIGHT(cod_forca_venda, 3) = '_99' THEN '99' 
+				            ELSE RIGHT(cod_forca_venda, 3) 
+				        END AS Forca_vendas
+				    FROM prd_coe_db.mercador.fat_comercial_orcamento
+				    WHERE YEAR(data_meta) BETWEEN YEAR(current_date) - 2 AND YEAR(current_date)
+				      AND forca_vendas <> 'V_#'
+				),
+				vend_orc AS (
+				    SELECT DISTINCT 
+				        rep.id_rep_comercial AS Rep_Comercial, 
+				        forca_vendas 
+				    FROM orc
+				    INNER JOIN prd_coe_db.mercador.dim_rep_comercial rep
+				        ON orc.forca_vendas = rep.cod_forca_venda
+				),
+				pedido AS (
+				    SELECT DISTINCT 
+				        cod_vendedor AS Rep_comercial, 
+				        cod_forca_venda
+				    FROM prd_coe_db.mercador.fat_pedido ped
+				    LEFT JOIN prd_coe_db.mercador.dim_rep_comercial rep
+				        ON ped.cod_vendedor = rep.id_rep_comercial
+				    WHERE data_emissao BETWEEN current_date - INTERVAL '3 years' AND current_date
+				),
+				Consolidado AS (
+				    SELECT * FROM Meta
+				    UNION
+				    SELECT * FROM Fat
+				    UNION
+				    SELECT * FROM Pedido
+				    UNION
+				    SELECT * FROM ext
+				),
+				delta_orcamento AS (
+				    SELECT 
+				        vo.Rep_comercial, 
+				        vo.Forca_vendas AS cod_forca_venda
+				    FROM vend_orc vo
+				    LEFT JOIN consolidado c
+				        ON vo.Forca_vendas = c.cod_forca_venda
+				    WHERE c.cod_forca_venda IS NULL
+				),
+				consolidado_final AS (
+				    SELECT * FROM consolidado
+				    UNION ALL
+				    SELECT * FROM delta_orcamento
+				)
+				
+				SELECT 
+				    CAST(rep.ID_REP_COMERCIAL AS VARCHAR) AS ID_REP_COMERCIAL, 
+				    CAST(rep.COD_REP_COMERCIAL AS VARCHAR) AS COD_REP_COMERCIAL, 
+				    rep.NOME_VENDEDOR, 
+				    CAST(rep.FLAG_SIT_VENDA AS VARCHAR) AS FLAG_SIT_VENDA, 
+				    CAST(rep.COD_FORCA_VENDA AS VARCHAR) AS COD_FORCA_VENDA, 
+				    rep.NOME_FORCA_VENDA AS NOM_FORCA_VENDA, 
+				    rep.COD_REGIONAL, 
+				    rep.REGIONAL, 
+				    CAST(rep.COD_SUPERVISOR AS VARCHAR) AS COD_SUPERVISOR, 
+				    rep.NOME_SUPERVISOR AS NOM_SUPERVISOR, 
+				    CAST(rep.COD_GV AS VARCHAR) AS COD_GERENTE_VENDAS, 
+				    rep.NOME_GV, 
+				    CAST(rep.COD_GC AS VARCHAR) AS COD_GERENTE_COMERCIAL, 
+				    rep.NOME_GC, 
+				    rep.NOME_GR, 
+				    CAST(rep.COD_DIRETOR AS VARCHAR) AS COD_DIRETOR, 
+				    rep.NOME_DIRETOR, 
+				    rep.AREA_RESUMO, 
+				    rep.FLAG_POSSUI_META, 
+				    rep.FLAG_POSSUI_PEDIDO, 
+				    rep.FLAG_POSSUI_NF, 
+				    rep.FLAG_POSSUI_ORC, 
+				    rep.FLAG_POSSUI_CLIENTE_REPRES
+				FROM prd_coe_db.mercador.dim_rep_comercial rep
+				INNER JOIN consolidado_final c
+				    ON rep.id_rep_comercial = c.Rep_comercial
+				QUALIFY ROW_NUMBER() OVER (PARTITION BY rep.COD_REP_COMERCIAL ORDER BY rep.ID_REP_COMERCIAL) = 1", 
+				        null, [EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

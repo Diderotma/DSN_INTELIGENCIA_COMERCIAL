@@ -1,0 +1,140 @@
+table TAB_GABARITO_SHARE
+	lineageTag: 665ec61e-5406-4f14-a914-b0c12b2b51fb
+
+	column PERIODO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0fe87641-96d9-4dd8-9c93-9a38c0d7c8cd
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Categoria
+		dataType: string
+		lineageTag: 0ae388cf-4ccd-41c0-93f5-5b678345a167
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CÓD SKU MDB'
+		dataType: double
+		lineageTag: d79b4b4d-e6ed-4975-8cf8-e4a9c1bba826
+		summarizeBy: sum
+		sourceColumn: CÓD SKU MDB
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'EAN M.Dias'
+		dataType: string
+		lineageTag: 1d0f8af6-6b9b-41ab-85ad-5f3fc49dbe66
+		summarizeBy: none
+		sourceColumn: EAN M.Dias
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Produto  Mdias'
+		dataType: string
+		lineageTag: 4f439b00-9f26-4d8b-9f5d-8eccc6791546
+		summarizeBy: none
+		sourceColumn: Produto  Mdias
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: 75788dc5-948b-497b-a483-cce3ab467444
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CANAL AJUSTE'
+		dataType: string
+		lineageTag: 49e7ad0e-eac4-4915-b16b-546b16186ef1
+		summarizeBy: none
+		sourceColumn: CANAL AJUSTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PPC Regular'
+		dataType: double
+		lineageTag: 28e7e0ec-327b-4870-93f7-b76bfe9f8eba
+		summarizeBy: sum
+		sourceColumn: PPC Regular
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'PPC Promo corrigido'
+		dataType: double
+		lineageTag: 67f0b575-e99d-4a3a-b9f7-41354ae42eeb
+		summarizeBy: sum
+		sourceColumn: PPC Promo corrigido
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'PPC Ponderado'
+		dataType: double
+		lineageTag: 3abe9fc9-9e76-4400-9a7a-b5f3bd967a48
+		summarizeBy: sum
+		sourceColumn: PPC Ponderado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FLAG_TOP15
+		dataType: string
+		lineageTag: 6f36ad08-1494-444f-a7a4-792492288e1d
+		summarizeBy: none
+		sourceColumn: FLAG_TOP15
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano_Mes = CONCATENATE(YEAR(TAB_GABARITO_SHARE[PERIODO]),FORMAT(MONTH(TAB_GABARITO_SHARE[PERIODO]),"00"))
+		lineageTag: 49611503-bbc8-4421-ac10-711c17c74d4e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chave Aderência' = [Ano_Mes] & "-" & [EAN M.Dias] & "-" & [CANAL AJUSTE] & "-" & [UF]
+		lineageTag: 1787f8db-3d26-4637-aabe-086649b53eee
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_GABARITO_SHARE = m
+		mode: import
+		queryGroup: Fatos
+		source = ```
+				let
+				    #"Personalização Adicionada1" = Value.NativeQuery(
+				        Snowflake.Databases(#"ServidorTorre",#"WarehouseTorre",[CommandTimeout=360]){[Name=#"RoleTorre"]}[Data], 
+				        "SELECT CAST(VIGENCIA AS DATE) AS PERIODO, 
+				    TIPO_PROD AS ""Categoria"", COD_PRODUTO AS ""CÓD SKU MDB"", EAN AS ""EAN M.Dias"", DESC_PRODUTO AS ""Produto  Mdias"", UF_CLIENTE AS UF, CLIENTE AS ""CANAL AJUSTE"", PPC_REGULAR AS ""PPC Regular"", PPC_PROMO AS ""PPC Promo corrigido"", PPC_PONDERADO AS ""PPC Ponderado"", CASE WHEN UF_CLIENTE IN ('BA', 'SE') THEN 'UN BA/SE' WHEN UF_CLIENTE IN ('CE', 'PI', 'MA') THEN 'UN CE/PI/MA' WHEN UF_CLIENTE IN ('PE', 'PB', 'AL', 'RN') THEN 'UN PE/PB/AL/RN' WHEN UF_CLIENTE IN ('RJ', 'ES', 'MG') THEN 'UN RJ/ES/MG' WHEN UF_CLIENTE = 'SP' THEN 'UN SP' WHEN UF_CLIENTE IN ('PR', 'RS', 'SC') THEN 'UN SUL' ELSE 'UN NO/CO' END AS REGIONAL, COD_PRODUTO || TIPO_PROD || CASE WHEN UF_CLIENTE IN ('BA', 'SE') THEN 'UN BA/SE' WHEN UF_CLIENTE IN ('CE', 'PI', 'MA') THEN 'UN CE/PI/MA' WHEN UF_CLIENTE IN ('PE', 'PB', 'AL', 'RN') THEN 'UN PE/PB/AL/RN' WHEN UF_CLIENTE IN ('RJ', 'ES', 'MG') THEN 'UN RJ/ES/MG' WHEN UF_CLIENTE = 'SP' THEN 'UN SP' WHEN UF_CLIENTE IN ('PR', 'RS', 'SC') THEN 'UN SUL' ELSE 'UN NO/CO' END AS CHAVE FROM PRD_COE_DB.COM_DADOS_MANUAIS.GABARITO_SHARE", 
+				        null, [EnableFolding=true]),
+				    
+				    // Mesclagem com TAB_TOP15_SKU
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Personalização Adicionada1", {"CHAVE"}, TAB_TOP15_SKU, {"CHAVE"}, "TAB_TOP15_SKU", JoinKind.LeftOuter),
+				    #"TAB_TOP15_SKU Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "TAB_TOP15_SKU", {"CHAVE"}, {"TOP15_CHAVE"}),
+				    
+				    // Flag Top 15
+				    #"Personalização Adicionada2" = Table.AddColumn(#"TAB_TOP15_SKU Expandido", "FLAG_TOP15", each if [TOP15_CHAVE] = null then "Não" else "Sim", type text),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Personalização Adicionada2", {"CHAVE", "TOP15_CHAVE", "REGIONAL"})
+				in
+				    #"Colunas Removidas"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

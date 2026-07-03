@@ -1,0 +1,73 @@
+table TAB_DISTRIBUIDORES_DESCONSIDERADOS
+	lineageTag: ff26f17e-9361-4318-b698-c1001671d42b
+
+	column RAIZ
+		dataType: string
+		lineageTag: 09ecb3c7-9a29-49e7-aece-bf14744709ea
+		summarizeBy: none
+		sourceColumn: RAIZ
+
+		annotation SummarizationSetBy = Automatic
+
+	column CNPJ
+		dataType: string
+		lineageTag: eb134c5e-fe68-4939-8028-8fa89395a526
+		summarizeBy: none
+		sourceColumn: CNPJ
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CNPJ SEM ZERO'
+		dataType: string
+		lineageTag: 66b50425-71c3-4f83-951d-1f22c8448d2e
+		summarizeBy: none
+		sourceColumn: CNPJ SEM ZERO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_REPRESENTANTE
+		dataType: string
+		lineageTag: aa62b3f1-27fc-44a6-acd9-906a6ca0b933
+		summarizeBy: none
+		sourceColumn: ID_REPRESENTANTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORIGEM
+		dataType: string
+		lineageTag: d0c9b1b4-d9a5-4f47-b8c9-8b9723bae9af
+		summarizeBy: none
+		sourceColumn: ORIGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column6
+		dataType: string
+		lineageTag: 20b38cd1-8d46-4037-82e5-b6d23e45ace5
+		summarizeBy: none
+		sourceColumn: Column6
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_DISTRIBUIDORES_DESCONSIDERADOS = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = SharePoint.Files("https://mdiasbranco.sharepoint.com/sites/ExelenciaComercial_BusinessIntelligence", [ApiVersion = 15]),
+				    #"Linhas Filtradas2" = Table.SelectRows(Fonte, each ([Extension] = ".xlsx") and ([Name] = "Distribuidores Desconsiderados.xlsx")),
+				    #"Arquivos Ocultos Filtrados1" = Table.SelectRows(#"Linhas Filtradas2", each [Attributes]?[Hidden]? <> true),
+				    #"Invocar Função Personalizada1" = Table.AddColumn(#"Arquivos Ocultos Filtrados1", "Transformar Arquivo", each #"Transformar Arquivo"([Content])),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Invocar Função Personalizada1", {"Name", "Nome da Origem"}),
+				    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Colunas Renomeadas1", {"Nome da Origem", "Transformar Arquivo"}),
+				    #"Coluna de Tabela Expandida1" = Table.ExpandTableColumn(#"Outras Colunas Removidas1", "Transformar Arquivo", Table.ColumnNames(#"Transformar Arquivo"(#"Arquivo de Amostra"))),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna de Tabela Expandida1",{{"Nome da Origem", type text}, {"RAIZ", Int64.Type}, {"CNPJ", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Nome da Origem"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Removidas",{{"RAIZ", type text}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

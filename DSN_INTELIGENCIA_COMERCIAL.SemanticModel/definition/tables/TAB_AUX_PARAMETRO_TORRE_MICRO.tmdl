@@ -1,0 +1,60 @@
+table TAB_AUX_PARAMETRO_TORRE_MICRO
+	lineageTag: 93e26bca-fcb7-41ba-a69b-dfe314fa84e0
+
+	column TAB_AUX_PARAMETRO_TORRE_MICRO
+		lineageTag: 7e5b5bf7-f417-4cd5-b9ba-ffc27731270e
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'TAB_AUX_PARAMETRO_TORRE_MICRO Pedido'
+
+		relatedColumnDetails
+			groupByColumn: 'TAB_AUX_PARAMETRO_TORRE_MICRO Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TAB_AUX_PARAMETRO_TORRE_MICRO Campos'
+		isHidden
+		lineageTag: 8af72508-44e0-4579-8540-d9c583d7375d
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'TAB_AUX_PARAMETRO_TORRE_MICRO Pedido'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TAB_AUX_PARAMETRO_TORRE_MICRO Pedido'
+		isHidden
+		formatString: 0
+		lineageTag: 865d2889-094d-48e7-a398-61c6cfc8e363
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_AUX_PARAMETRO_TORRE_MICRO = calculated
+		mode: import
+		source =
+				{
+				    ("MARCA", NAMEOF('MDB_D_PRODUTO'[DESC_MARCA]), 0),
+				    ("CATEG", NAMEOF('MDB_D_PRODUTO'[DESC_TPPROD]), 1),
+				    ("FAMILIA", NAMEOF('MDB_D_PRODUTO'[DESC_FAMILIA]), 2),
+				    ("UF", NAMEOF('MDB_D_UF'[UF]), 3),
+				    ("MACRO CANAL", NAMEOF('TAB_D_CANAL'[MACRO_CANAL]), 4),
+				    ("CANAL", NAMEOF('TAB_D_CANAL'[Canal_Venda]), 5),
+				    ("REDE", NAMEOF('MDB_D_CLIENTE_C'[REDE]), 6),
+				    ("CLIENTE", NAMEOF('MDB_D_CLIENTE_C'[NOME_CLIENTE]), 7),
+				    ("AREA", NAMEOF('TAB_VENDEDORES'[NOME_DIRETOR]), 8),
+				    ("REGIONAL", NAMEOF('TAB_VENDEDORES'[NOME_GR]), 9),
+				    ("GER. COML", NAMEOF('TAB_VENDEDORES'[NOME_GC]), 10),
+				    ("GER. VEND", NAMEOF('TAB_VENDEDORES'[NOME_GV]), 11),
+				    ("SUPERV.", NAMEOF('TAB_VENDEDORES'[NOM_SUPERVISOR]), 12),
+				    ("VEND.", NAMEOF('TAB_VENDEDORES'[NOME_VENDEDOR]), 13)
+				}
+
+	annotation PBI_Id = 22a74d7c3abd4778a641e8645d88d266
+

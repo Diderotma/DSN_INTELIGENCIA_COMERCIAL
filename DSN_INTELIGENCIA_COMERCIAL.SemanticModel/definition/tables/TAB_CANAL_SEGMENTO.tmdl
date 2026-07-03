@@ -1,0 +1,45 @@
+table TAB_CANAL_SEGMENTO
+	lineageTag: c8b1d6da-842c-4999-b1c7-db1e4a47b0b4
+
+	column CANAL
+		dataType: string
+		lineageTag: 6527911d-75f2-4123-9100-c698338f0863
+		summarizeBy: none
+		sourceColumn: CANAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MACRO CANAL'
+		dataType: string
+		lineageTag: 7d1e7168-f611-4c72-985b-f731aef55e87
+		summarizeBy: none
+		sourceColumn: MACRO CANAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column CANAL_ESTRATEGICO
+		dataType: string
+		lineageTag: 2952761e-dc72-4b04-8be6-c29ade1a1653
+		summarizeBy: none
+		sourceColumn: CANAL_ESTRATEGICO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TAB_CANAL_SEGMENTO = m
+		mode: import
+		queryGroup: Dimensoes
+		source = ```
+				let
+				    Source = Value.NativeQuery(
+				        Snowflake.Databases(ServidorTorre,WarehouseTorre,[CommandTimeout=360]){[Name=RoleTorre]}[Data], 
+				        "SELECT CANAL, MACRO_CANAL AS ""MACRO CANAL"", CANAL_ESTRATEGICO
+				        FROM PRD_COE_DB.COM_DADOS_MANUAIS.CANAL_SEGMENTO", 
+				        null, [EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

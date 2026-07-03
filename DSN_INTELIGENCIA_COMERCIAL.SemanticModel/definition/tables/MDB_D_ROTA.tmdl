@@ -1,0 +1,65 @@
+table MDB_D_ROTA
+	lineageTag: 102c70a9-b453-4a05-8086-afda5d64454a
+
+	column COD_CHAVE
+		dataType: string
+		lineageTag: 296ef152-a1a9-40bc-b7b5-a05790c108ce
+		summarizeBy: none
+		sourceColumn: COD_CHAVE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DB_ROTA_CODIGO
+		dataType: double
+		lineageTag: 23f7c228-97bb-4cb9-b7bf-3132cee10b5c
+		summarizeBy: sum
+		sourceColumn: DB_ROTA_CODIGO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DB_ROTA_REPRES
+		dataType: double
+		lineageTag: f0570b60-c9c5-4ad2-bfd2-04d1ddfb31c5
+		summarizeBy: sum
+		sourceColumn: DB_ROTA_REPRES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DB_ROTAL_CLIENTE
+		dataType: double
+		lineageTag: 5965ec9d-b15f-4dfe-9587-82bfee36c066
+		summarizeBy: sum
+		sourceColumn: DB_ROTAL_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition MDB_D_ROTA = m
+		mode: import
+		queryGroup: Dimensoes
+		source = ```
+				let
+				Source = Value.NativeQuery(
+				    Snowflake.Databases(ServidorTorre,WarehouseTorre,[CommandTimeout=360]){[Name="PRD_COE_DB"]}[Data], 
+				" SELECT
+				        cod_repres || cod_rota || id_cliente AS COD_CHAVE,
+				        MAX(cod_rota)  AS DB_ROTA_CODIGO,
+				        MAX(cod_repres)  AS DB_ROTA_REPRES,
+				        MAX(id_cliente) AS DB_ROTAL_CLIENTE
+				    FROM PRD_COE_DB.MERCADOR.DIM_COM_ROTAS_VISITAS
+				    GROUP BY
+				        cod_repres || cod_rota || id_cliente", 
+				    null,[EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
